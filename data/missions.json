@@ -1,0 +1,2515 @@
+[
+  {
+    "id": "math_01",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "math_challenge",
+    "questKind": "Main Quest",
+    "title": "Menghitung Apel Keranjang",
+    "story": "Kak Laras memetik apel untuk sarapan warga desa.",
+    "learningGoal": "Penjumlahan bilangan cacah sampai 20.",
+    "instruction": "Hitung total apel di keranjang dan masukkan angkanya.",
+    "challenge": {
+      "prompt": "Di keranjang pertama ada 7 apel merah, lalu ditambah 6 apel hijau. Berapa jumlah seluruh apel?",
+      "answer": 13
+    },
+    "explanation": "7 apel + 6 apel = 13 apel. Kamu bisa menghitung maju dari 7 sebanyak 6 langkah.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "math_02",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "multiple_choice",
+    "questKind": "Daily Mission",
+    "title": "Kue Ulang Tahun Raka",
+    "story": "Ibu memotong kue bolu menjadi 10 potong sama besar.",
+    "learningGoal": "Pengurangan sederhana dalam kehidupan sehari-hari.",
+    "instruction": "Pilih jawaban sisa kue yang benar.",
+    "challenge": {
+      "prompt": "Dari 10 potong kue, dimakan 4 potong oleh teman-teman. Berapa sisa kue sekarang?",
+      "options": [
+        "5 potong",
+        "6 potong",
+        "7 potong",
+        "4 potong"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "10 dikurangi 4 sama dengan 6 potong kue.",
+    "rewards": {
+      "stars": 3,
+      "xp": 30,
+      "gp": 10,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "math_03",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Side Quest",
+    "title": "Pasangan Angka & Benda",
+    "story": "Prof. Kancil merapikan kartu angka di meja perpustakaan.",
+    "learningGoal": "Mencocokkan operasi hitung sederhana dengan hasilnya.",
+    "instruction": "Klik pasangan soal dan hasil yang tepat.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "4 + 5",
+          "right": "9"
+        },
+        {
+          "left": "12 - 3",
+          "right": "9"
+        },
+        {
+          "left": "3 + 8",
+          "right": "11"
+        },
+        {
+          "left": "15 - 5",
+          "right": "10"
+        }
+      ]
+    },
+    "explanation": "4+5=9, 12-3=9, 3+8=11, dan 15-5=10.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "card_math"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "logic": 1
+    }
+  },
+  {
+    "id": "math_04",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "difficulty": "Medium",
+    "miniGameType": "drag_drop",
+    "questKind": "Challenge",
+    "title": "Urutkan Bilangan Loncat 2",
+    "story": "Batu loncatan di sungai desa perlu disusun berurutan.",
+    "learningGoal": "Mengenal pola bilangan loncat 2.",
+    "instruction": "Susun kartu angka dari yang terkecil hingga terbesar.",
+    "challenge": {
+      "items": [
+        "8",
+        "2",
+        "6",
+        "4"
+      ],
+      "correctOrder": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ]
+    },
+    "explanation": "Bilangan loncat 2 bertambah 2 setiap langkah: 2, 4, 6, 8.",
+    "rewards": {
+      "stars": 4,
+      "xp": 40,
+      "gp": 12,
+      "item": "stone"
+    },
+    "statBoost": {
+      "logic": 2
+    }
+  },
+  {
+    "id": "math_05",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "math_challenge",
+    "questKind": "Main Quest",
+    "title": "Kotak Pensil Perpustakaan",
+    "story": "Perpustakaan menerima 4 kotak pensil warna baru.",
+    "learningGoal": "Perkalian dasar sebagai penjumlahan berulang.",
+    "instruction": "Hitung total pensil dan ketik jawabannya.",
+    "challenge": {
+      "prompt": "Ada 4 kotak pensil. Setiap kotak berisi 8 pensil. Berapa jumlah seluruh pensil?",
+      "answer": 32
+    },
+    "explanation": "4 × 8 = 32 pensil (8 + 8 + 8 + 8 = 32).",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "card_math"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "math_06",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Story Quest",
+    "title": "Membagi Roti Petualang",
+    "story": "Sari membawa 24 roti untuk dibagikan rata kepada 6 teman.",
+    "learningGoal": "Pembagian bilangan bulat secara adil.",
+    "instruction": "Pilih berapa roti yang diterima setiap teman.",
+    "challenge": {
+      "prompt": "Jika 24 roti dibagi rata kepada 6 anak, masing-masing mendapat berapa roti?",
+      "options": [
+        "3 roti",
+        "4 roti",
+        "5 roti",
+        "6 roti"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "24 ÷ 6 = 4 roti untuk setiap anak.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "social": 1
+    }
+  },
+  {
+    "id": "math_07",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "matching_pairs",
+    "questKind": "Side Quest",
+    "title": "Satuan Waktu & Panjang",
+    "story": "Menara jam kerajaan perlu dicocokkan ukurannya.",
+    "learningGoal": "Konversi satuan waktu dan panjang dasar.",
+    "instruction": "Pasangkan satuan dengan nilai yang setara.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "1 Jam",
+          "right": "60 Menit"
+        },
+        {
+          "left": "1 Meter",
+          "right": "100 Cm"
+        },
+        {
+          "left": "2 Minggu",
+          "right": "14 Hari"
+        },
+        {
+          "left": "1 Kg",
+          "right": "1.000 Gram"
+        }
+      ]
+    },
+    "explanation": "1 jam = 60 menit, 1 meter = 100 cm, 2 minggu = 14 hari, 1 kg = 1.000 gram.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "math_08",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "difficulty": "Hard",
+    "miniGameType": "math_challenge",
+    "questKind": "Challenge",
+    "title": "Keliling Kebun Persegi",
+    "story": "Warga desa ingin memasang pagar kayu di sekeliling kebun.",
+    "learningGoal": "Menghitung keliling bangun datar persegi.",
+    "instruction": "Hitung panjang pagar yang dibutuhkan.",
+    "challenge": {
+      "prompt": "Sebuah kebun berbentuk persegi memiliki panjang sisi 9 meter. Berapa meter keliling kebun tersebut?",
+      "answer": 36
+    },
+    "explanation": "Keliling persegi = 4 × sisi = 4 × 9 = 36 meter.",
+    "rewards": {
+      "stars": 5,
+      "xp": 55,
+      "gp": 18,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "logic": 1
+    }
+  },
+  {
+    "id": "math_09",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "math_challenge",
+    "questKind": "Main Quest",
+    "title": "Luas Taman Segitiga",
+    "story": "Arsitek desa merancang taman bunga berbentuk segitiga.",
+    "learningGoal": "Menghitung luas segitiga.",
+    "instruction": "Masukkan hasil perhitungan luas taman dalam m².",
+    "challenge": {
+      "prompt": "Taman segitiga memiliki alas 12 meter dan tinggi 8 meter. Berapa m² luas taman tersebut?",
+      "answer": 48
+    },
+    "explanation": "Luas segitiga = ½ × alas × tinggi = ½ × 12 × 8 = 48 m².",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "card_math"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "math_10",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Story Quest",
+    "title": "Pecahan & Persentase Panen",
+    "story": "Kebun desa memanen 100 kg jagung dan 25% dibagikan ke warga.",
+    "learningGoal": "Menghubungkan persen dengan pecahan dan jumlah.",
+    "instruction": "Pilih berat jagung yang dibagikan.",
+    "challenge": {
+      "prompt": "25% dari 100 kg jagung sama dengan berapa kilogram?",
+      "options": [
+        "15 kg",
+        "20 kg",
+        "25 kg",
+        "50 kg"
+      ],
+      "answerIndex": 2
+    },
+    "explanation": "25% berarti 25/100 = ¼. ¼ dari 100 kg adalah 25 kg.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "logic": 1
+    }
+  },
+  {
+    "id": "math_11",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "math_challenge",
+    "questKind": "Challenge",
+    "title": "Kecepatan Sepeda Bima",
+    "story": "Bima bersepeda menuju Kota Perdagangan dengan kecepatan tetap.",
+    "learningGoal": "Hubungan jarak, kecepatan, dan waktu.",
+    "instruction": "Hitung jarak tempuh Bima dalam kilometer.",
+    "challenge": {
+      "prompt": "Jika Bima bersepeda dengan kecepatan 15 km/jam selama 2 jam, berapa km jarak yang ditempuh?",
+      "answer": 30
+    },
+    "explanation": "Jarak = Kecepatan × Waktu = 15 km/jam × 2 jam = 30 km.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "stone"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "logic": 2
+    }
+  },
+  {
+    "id": "math_12",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "matching_pairs",
+    "questKind": "Side Quest",
+    "title": "Pecahan Senilai",
+    "story": "Pustakawan Agung menguji ketelitian pecahan senilai.",
+    "learningGoal": "Mengenali pecahan dan desimal yang bernilai sama.",
+    "instruction": "Pasangkan pecahan dengan bentuk desimal atau senilainya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "1/2",
+          "right": "0,5"
+        },
+        {
+          "left": "1/4",
+          "right": "0,25"
+        },
+        {
+          "left": "3/4",
+          "right": "0,75"
+        },
+        {
+          "left": "1/5",
+          "right": "0,2"
+        }
+      ]
+    },
+    "explanation": "1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; dan 1/5 = 0,2.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "lang_01",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "word_arrangement",
+    "questKind": "Main Quest",
+    "title": "Susun Kalimat Sapaan",
+    "story": "Burung pos membawa kartu kata yang teracak di kerajaan.",
+    "learningGoal": "Menyusun kalimat sederhana berpola SPO.",
+    "instruction": "Klik kata-kata secara berurutan membentuk kalimat yang benar.",
+    "challenge": {
+      "words": [
+        "buku",
+        "membaca",
+        "Sari"
+      ],
+      "correctSentence": "Sari membaca buku"
+    },
+    "explanation": "Kalimat yang baik diawali subjek (Sari), predikat (membaca), dan objek (buku).",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "lang_02",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Daily Mission",
+    "title": "Kosakata Bahasa Inggris Dasar",
+    "story": "Belajar nama benda di sekitar rumah dalam bahasa Inggris.",
+    "learningGoal": "Mengenal kosakata bahasa Inggris dasar.",
+    "instruction": "Pasangkan kata bahasa Indonesia dengan bahasa Inggrisnya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Buku",
+          "right": "Book"
+        },
+        {
+          "left": "Pohon",
+          "right": "Tree"
+        },
+        {
+          "left": "Air",
+          "right": "Water"
+        },
+        {
+          "left": "Matahari",
+          "right": "Sun"
+        }
+      ]
+    },
+    "explanation": "Buku = Book, Pohon = Tree, Air = Water, Matahari = Sun.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "lang_03",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "reading_comprehension",
+    "questKind": "Side Quest",
+    "title": "Cerita Kancil dan Kura-Kura",
+    "story": "Membaca kisah pendek tentang kejujuran dan kesabaran.",
+    "learningGoal": "Memahami isi bacaan pendek.",
+    "instruction": "Baca cerita singkat lalu jawab pertanyaannya.",
+    "challenge": {
+      "passage": "Pagi hari, Kura-kura menyiram bunga mawar di taman. Ia merawat tanaman itu setiap hari agar tumbuh subur dan harum.",
+      "prompt": "Apa yang dilakukan Kura-kura pada pagi hari?",
+      "options": [
+        "Tidur di bawah pohon",
+        "Menyiram bunga mawar",
+        "Bermain layangan",
+        "Mencari ikan"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Dalam bacaan dijelaskan bahwa pagi hari Kura-kura menyiram bunga mawar di taman.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "lang_04",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "word_arrangement",
+    "questKind": "Main Quest",
+    "title": "Kalimat Santun Meminta Tolong",
+    "story": "Warga kerajaan selalu berbicara sopan saat bekerja sama.",
+    "learningGoal": "Menyusun kalimat permohonan yang santun.",
+    "instruction": "Susun kata berikut menjadi kalimat yang sopan.",
+    "challenge": {
+      "words": [
+        "membawa",
+        "Tolong",
+        "ini",
+        "bantu",
+        "buku"
+      ],
+      "correctSentence": "Tolong bantu membawa buku ini"
+    },
+    "explanation": "Kata 'Tolong' digunakan di awal saat meminta bantuan dengan sopan.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "social": 1
+    }
+  },
+  {
+    "id": "lang_05",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Side Quest",
+    "title": "Sinonim & Antonim Kata",
+    "story": "Ujian kosakata di Menara Perpustakaan Kerajaan.",
+    "learningGoal": "Memahami persamaan kata (sinonim).",
+    "instruction": "Pilih kata yang memiliki arti sama dengan 'Gembira'.",
+    "challenge": {
+      "prompt": "Apa sinonim (persamaan kata) dari kata 'Gembira'?",
+      "options": [
+        "Sedih",
+        "Senang",
+        "Marah",
+        "Takut"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Sinonim dari gembira adalah senang atau bahagia.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "lang_06",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "matching_pairs",
+    "questKind": "Daily Mission",
+    "title": "English Daily Activities",
+    "story": "Mencocokkan aktivitas harian dalam bahasa Inggris.",
+    "learningGoal": "Memperkaya kosakata kata kerja bahasa Inggris.",
+    "instruction": "Pasangkan frasa bahasa Inggris dengan artinya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Read a book",
+          "right": "Membaca buku"
+        },
+        {
+          "left": "Drink water",
+          "right": "Minum air"
+        },
+        {
+          "left": "Plant a tree",
+          "right": "Menanam pohon"
+        },
+        {
+          "left": "Help friends",
+          "right": "Membantu teman"
+        }
+      ]
+    },
+    "explanation": "Read = membaca, Drink = minum, Plant = menanam, Help = membantu.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "lang_07",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "reading_comprehension",
+    "questKind": "Story Quest",
+    "title": "Rahasia Perpustakaan Tua",
+    "story": "Menemukan gagasan utama dari paragraf informasi.",
+    "learningGoal": "Menemukan ide pokok bacaan.",
+    "instruction": "Baca teks berikut dan tentukan gagasan utamanya.",
+    "challenge": {
+      "passage": "Perpustakaan desa menyimpan ratusan buku cerita, ensiklopedia alam, dan panduan berkebun. Anak-anak sering datang untuk membaca bersama dan bertukar pengetahuan baru.",
+      "prompt": "Apa isi utama dari bacaan di atas?",
+      "options": [
+        "Cara memasak sayur",
+        "Manfaat perpustakaan desa bagi anak-anak",
+        "Lomba lari di gunung",
+        "Harga buah di pasar"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Paragraf tersebut menceritakan koleksi dan manfaat perpustakaan desa bagi anak-anak.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "lang_08",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "word_arrangement",
+    "questKind": "Main Quest",
+    "title": "Menyusun Kalimat Majemuk",
+    "story": "Menulis laporan perjalanan petualangan dengan struktur efektif.",
+    "learningGoal": "Menyusun kalimat majemuk bertingkat.",
+    "instruction": "Susun potongan frasa menjadi kalimat efektif.",
+    "challenge": {
+      "words": [
+        "agar",
+        "Rajinlah",
+        "cerdas",
+        "membaca",
+        "semakin",
+        "wawasan"
+      ],
+      "correctSentence": "Rajinlah membaca agar wawasan semakin cerdas"
+    },
+    "explanation": "Kata penghubung 'agar' menyatakan tujuan dari kegiatan membaca.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "lang_09",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "reading_comprehension",
+    "questKind": "Story Quest",
+    "title": "Menyimpulkan Pesan Cerita",
+    "story": "Menganalisis pesan moral dalam kisah kerja sama.",
+    "learningGoal": "Menarik kesimpulan dan pesan moral teks.",
+    "instruction": "Baca kisah singkat dan pilih simpulan yang paling tepat.",
+    "challenge": {
+      "passage": "Saat jembatan kayu desa rusak setelah hujan deras, warga tidak saling menyalahkan. Mereka bergotong royong mengumpulkan kayu dan memperbaikinya bersama sebelum matahari terbenam.",
+      "prompt": "Pesan moral apa yang dapat dipetik dari cerita tersebut?",
+      "options": [
+        "Hujan selalu merusak desa",
+        "Gotong royong mempercepat penyelesaian masalah",
+        "Jembatan tidak perlu diperbaiki",
+        "Menunggu orang lain bekerja"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Kerja sama dan gotong royong membuat masalah berat terselesaikan lebih cepat.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "social": 2
+    }
+  },
+  {
+    "id": "lang_10",
+    "worldId": "kerajaan_pengetahuan",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Challenge",
+    "title": "Penggunaan Kata Baku",
+    "story": "Menyunting surat resmi untuk Kepala Desa.",
+    "learningGoal": "Membedakan kata baku dan tidak baku.",
+    "instruction": "Pilih penulisan kata baku yang tepat sesuai EYD.",
+    "challenge": {
+      "prompt": "Manakah penulisan kata baku yang benar?",
+      "options": [
+        "Aktifitas",
+        "Aktivitas",
+        "Nafas",
+        "Apotik"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Bentuk baku yang benar adalah 'aktivitas' (bukan aktifitas), 'napas', dan 'apotek'.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "logic_01",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "memory_game",
+    "questKind": "Daily Mission",
+    "title": "Memori Simbol Alam",
+    "story": "Melatih daya ingat visual di Pegunungan Keberanian.",
+    "learningGoal": "Melatih konsentrasi dan memori jangka pendek.",
+    "instruction": "Buka dua kartu yang sama hingga semua pasangan terbuka.",
+    "challenge": {
+      "symbols": [
+        "🌟",
+        "🌿",
+        "💧",
+        "☀️"
+      ]
+    },
+    "explanation": "Mengingat posisi kartu membantu melatih fokus dan daya ingat.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "stone"
+    },
+    "statBoost": {
+      "logic": 2
+    }
+  },
+  {
+    "id": "logic_02",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "logic_challenge",
+    "questKind": "Main Quest",
+    "title": "Tebak Pola Warna Lentera",
+    "story": "Lentera jalan setapak menyala dengan pola berulang.",
+    "learningGoal": "Mengenali pola berulang (ABAB).",
+    "instruction": "Pilih warna lentera berikutnya sesuai pola.",
+    "challenge": {
+      "prompt": "Pola lentera: Merah, Kuning, Merah, Kuning, ... Warna apa selanjutnya?",
+      "options": [
+        "Biru",
+        "Merah",
+        "Hijau",
+        "Ungu"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Polanya bergantian Merah lalu Kuning. Setelah Kuning pasti Merah.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 2
+    }
+  },
+  {
+    "id": "logic_03",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "puzzle",
+    "questKind": "Side Quest",
+    "title": "Urutan Berangkat Sekolah",
+    "story": "Bantu Raka bersiap-siap sebelum berangkat belajar.",
+    "learningGoal": "Berpikir runtut (algoritma sederhana).",
+    "instruction": "Susun langkah kegiatan pagi dari awal sampai akhir.",
+    "challenge": {
+      "items": [
+        "Berangkat ke sekolah",
+        "Bangun tidur",
+        "Sarapan pagi",
+        "Mandi dan berpakaian"
+      ],
+      "correctOrder": [
+        "Bangun tidur",
+        "Mandi dan berpakaian",
+        "Sarapan pagi",
+        "Berangkat ke sekolah"
+      ]
+    },
+    "explanation": "Urutan logis dimulai dari bangun tidur, mandi, sarapan, lalu berangkat.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "wood"
+    },
+    "statBoost": {
+      "logic": 2,
+      "independence": 1
+    }
+  },
+  {
+    "id": "logic_04",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "logic_challenge",
+    "questKind": "Main Quest",
+    "title": "Teka-Teki Tinggi Badan",
+    "story": "Tiga sahabat berdiri berjajar untuk mengukur tinggi badan.",
+    "learningGoal": "Penalaran deduktif perbandingan.",
+    "instruction": "Analisis petunjuk dan pilih jawaban yang benar.",
+    "challenge": {
+      "prompt": "Raka lebih tinggi dari Bima. Sari lebih tinggi dari Raka. Siapakah yang paling tinggi?",
+      "options": [
+        "Raka",
+        "Bima",
+        "Sari",
+        "Sama tinggi"
+      ],
+      "answerIndex": 2
+    },
+    "explanation": "Urutannya: Sari > Raka > Bima. Jadi Sari yang paling tinggi.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "stone"
+    },
+    "statBoost": {
+      "logic": 3
+    }
+  },
+  {
+    "id": "logic_05",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "memory_game",
+    "questKind": "Side Quest",
+    "title": "Memori Simbol Petualang",
+    "story": "Ujian ketajaman ingatan di Pos Pengamat.",
+    "learningGoal": "Memori visual dengan 6 pasangan simbol.",
+    "instruction": "Temukan semua 6 pasangan simbol yang sama.",
+    "challenge": {
+      "symbols": [
+        "🦉",
+        "🧭",
+        "⛺",
+        "🔥",
+        "🏔️",
+        "🌲"
+      ]
+    },
+    "explanation": "Strategi terbaik adalah membuka kartu secara teratur dari baris atas.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 3
+    }
+  },
+  {
+    "id": "logic_06",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "puzzle",
+    "questKind": "Challenge",
+    "title": "Langkah Menanam Pohon",
+    "story": "Susun prosedur menanam bibit pohon yang benar.",
+    "learningGoal": "Urutan logis pemecahan masalah.",
+    "instruction": "Urutkan langkah menanam dari pertama hingga terakhir.",
+    "challenge": {
+      "items": [
+        "Siram dengan air secukupnya",
+        "Gali lubang di tanah",
+        "Masukkan bibit pohon",
+        "Tutup kembali dengan tanah gembur"
+      ],
+      "correctOrder": [
+        "Gali lubang di tanah",
+        "Masukkan bibit pohon",
+        "Tutup kembali dengan tanah gembur",
+        "Siram dengan air secukupnya"
+      ]
+    },
+    "explanation": "Lubang harus digali dulu, bibit dimasukkan, ditutup tanah, lalu disiram.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "logic": 2,
+      "creativity": 1
+    }
+  },
+  {
+    "id": "logic_07",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "logic_challenge",
+    "questKind": "Story Quest",
+    "title": "Pola Deret Angka Gunung",
+    "story": "Pintu batu kuno memiliki ukiran deret angka.",
+    "learningGoal": "Menemukan pola pertambahan bertingkat.",
+    "instruction": "Tentukan angka yang tepat untuk melengkapi deret.",
+    "challenge": {
+      "prompt": "Lengkapilah pola angka berikut: 3, 6, 12, 24, ...",
+      "options": [
+        "30",
+        "36",
+        "48",
+        "42"
+      ],
+      "answerIndex": 2
+    },
+    "explanation": "Setiap angka dikalikan 2 dari angka sebelumnya (24 × 2 = 48).",
+    "rewards": {
+      "stars": 4,
+      "xp": 50,
+      "gp": 16,
+      "item": "stone"
+    },
+    "statBoost": {
+      "logic": 3
+    }
+  },
+  {
+    "id": "logic_08",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "logic_challenge",
+    "questKind": "Main Quest",
+    "title": "Kode Rahasia Kotak Harta",
+    "story": "Pecahkan kode 3 petunjuk logika untuk membuka peti ilmu.",
+    "learningGoal": "Eliminasi kemungkinan berdasarkan syarat logika.",
+    "instruction": "Pilih angka kode yang memenuhi semua syarat.",
+    "challenge": {
+      "prompt": "Aku adalah bilangan genap antara 20 dan 30. Jumlah kedua angka penyusunku adalah 6. Bilangan berapakah aku?",
+      "options": [
+        "22",
+        "24",
+        "26",
+        "28"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Antara 20–30 yang genap: 22, 24, 26, 28. Yang jumlah digitnya 6 adalah 24 (2 + 4 = 6).",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 4
+    }
+  },
+  {
+    "id": "logic_09",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "decision_making",
+    "questKind": "Story Quest",
+    "title": "Strategi Menyeberangi Sungai",
+    "story": "Tim ekspedisi harus membawa perbekalan melewati sungai kecil.",
+    "learningGoal": "Berpikir kritis dan perencanaan sumber daya.",
+    "instruction": "Pilih keputusan paling aman dan efisien.",
+    "challenge": {
+      "prompt": "Perahu hanya muat 2 orang. Hujan mulai turun. Apa keputusan terbaik?",
+      "options": [
+        "Memaksa 4 orang naik sekaligus",
+        "Menyeberang bergantian 2 orang per perjalanan memakai pelampung",
+        "Berenang melawan arus deras",
+        "Meninggalkan teman di seberang"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Mematuhi kapasitas perahu dan memakai pelampung menjaga keselamatan seluruh tim.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "wood"
+    },
+    "statBoost": {
+      "logic": 3,
+      "health": 2
+    }
+  },
+  {
+    "id": "logic_10",
+    "worldId": "pegunungan_keberanian",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "puzzle",
+    "questKind": "Challenge",
+    "title": "Alur Eksperimen Ilmiah",
+    "story": "Susun metode ilmiah dari pengamatan hingga kesimpulan.",
+    "learningGoal": "Berpikir sistematis dalam metode ilmiah.",
+    "instruction": "Urutkan tahapan metode ilmiah yang benar.",
+    "challenge": {
+      "items": [
+        "Menarik kesimpulan",
+        "Mengamati masalah",
+        "Melakukan percobaan",
+        "Membuat hipotesis (dugaan sementara)"
+      ],
+      "correctOrder": [
+        "Mengamati masalah",
+        "Membuat hipotesis (dugaan sementara)",
+        "Melakukan percobaan",
+        "Menarik kesimpulan"
+      ]
+    },
+    "explanation": "Metode ilmiah dimulai dari pengamatan, hipotesis, eksperimen, lalu kesimpulan.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 4
+    }
+  },
+  {
+    "id": "sci_01",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "multiple_choice",
+    "questKind": "Main Quest",
+    "title": "Kebutuhan Utama Tumbuhan",
+    "story": "Dr. Maya merawat bibit bunga matahari di Hutan Penemuan.",
+    "learningGoal": "Mengenal kebutuhan dasar makhluk hidup.",
+    "instruction": "Pilih apa yang dibutuhkan tumbuhan agar dapat tumbuh subur.",
+    "challenge": {
+      "prompt": "Agar tidak layu dan bisa tumbuh subur, tumbuhan membutuhkan...",
+      "options": [
+        "Air dan cahaya matahari",
+        "Permen dan es krim",
+        "Batu dan plastik",
+        "Kegelapan total"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Tumbuhan memerlukan air, cahaya matahari, udara, dan tanah yang subur.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "sci_02",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Daily Mission",
+    "title": "Hewan & Makanannya",
+    "story": "Mengamati jenis makanan hewan di sekitar hutan.",
+    "learningGoal": "Mengelompokkan hewan berdasarkan makanannya.",
+    "instruction": "Pasangkan hewan dengan makanan utamanya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Kelinci",
+          "right": "Wortel & rumput"
+        },
+        {
+          "left": "Kucing",
+          "right": "Ikan"
+        },
+        {
+          "left": "Lebah",
+          "right": "Nektar bunga"
+        },
+        {
+          "left": "Burung pipit",
+          "right": "Biji-bijian"
+        }
+      ]
+    },
+    "explanation": "Setiap hewan memiliki makanan alami sesuai bentuk tubuh dan habitatnya.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "card_science"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "sci_03",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "science_exploration",
+    "questKind": "Side Quest",
+    "title": "Eksperimen Es Batu Mencair",
+    "story": "Melihat perubahan wujud air di laboratorium hutan.",
+    "learningGoal": "Memahami perubahan wujud benda padat ke cair.",
+    "instruction": "Pilih kondisi yang membuat es batu paling cepat mencair.",
+    "challenge": {
+      "prompt": "Jika kita meletakkan es batu di bawah sinar matahari hangat, apa yang terjadi?",
+      "options": [
+        "Es berubah menjadi batu keras",
+        "Es mencair menjadi air",
+        "Es berubah menjadi kayu",
+        "Es menghilang tanpa bekas"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Panas dari sinar matahari membuat es (padat) mencair menjadi air (cair).",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "creativity": 1
+    }
+  },
+  {
+    "id": "sci_04",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "science_exploration",
+    "questKind": "Main Quest",
+    "title": "Bagian Tubuh Tumbuhan",
+    "story": "Mempelajari fungsi akar, batang, dan daun bersama Dr. Maya.",
+    "learningGoal": "Memahami fungsi organ tumbuhan.",
+    "instruction": "Pilih fungsi utama dari akar tumbuhan.",
+    "challenge": {
+      "prompt": "Bagian tumbuhan yang berfungsi menyerap air dan mineral dari dalam tanah adalah...",
+      "options": [
+        "Bunga",
+        "Akar",
+        "Buah",
+        "Biji"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Akar berada di dalam tanah untuk menyerap air serta memperkokoh berdirinya tumbuhan.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "sci_05",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "matching_pairs",
+    "questKind": "Side Quest",
+    "title": "Sumber Energi Terbarukan",
+    "story": "Hutan Penemuan menggunakan energi ramah lingkungan.",
+    "learningGoal": "Mengenal sumber energi alam.",
+    "instruction": "Pasangkan sumber energi dengan alat pemanfaatnya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Cahaya Matahari",
+          "right": "Panel Surya"
+        },
+        {
+          "left": "Angin",
+          "right": "Kincir Angin"
+        },
+        {
+          "left": "Aliran Air",
+          "right": "Turbin Air"
+        },
+        {
+          "left": "Makanan Sehat",
+          "right": "Energi Tubuh"
+        }
+      ]
+    },
+    "explanation": "Matahari, angin, dan air adalah energi terbarukan yang bersih dan tidak habis.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "sci_06",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "drag_drop",
+    "questKind": "Challenge",
+    "title": "Urutan Daur Hidup Kupu-Kupu",
+    "story": "Mengamati metamorfosis sempurna di taman kupu-kupu.",
+    "learningGoal": "Memahami tahapan metamorfosis kupu-kupu.",
+    "instruction": "Susun tahapan daur hidup kupu-kupu dari awal.",
+    "challenge": {
+      "items": [
+        "Kupu-kupu dewasa",
+        "Telur",
+        "Kepompong (Pupa)",
+        "Ulat (Larva)"
+      ],
+      "correctOrder": [
+        "Telur",
+        "Ulat (Larva)",
+        "Kepompong (Pupa)",
+        "Kupu-kupu dewasa"
+      ]
+    },
+    "explanation": "Daur hidup kupu-kupu: Telur -> Ulat -> Kepompong -> Kupu-kupu.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "card_science"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "sci_07",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Daily Mission",
+    "title": "Gaya Magnet di Bengkel",
+    "story": "Menguji benda mana yang ditarik oleh magnet.",
+    "learningGoal": "Sifat kemagnetan benda.",
+    "instruction": "Pilih benda yang dapat ditarik kuat oleh magnet.",
+    "challenge": {
+      "prompt": "Manakah benda berikut yang dapat ditarik oleh magnet?",
+      "options": [
+        "Penghapus karet",
+        "Paku besi",
+        "Penggaris kayu",
+        "Sedotan plastik"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Magnet menarik benda-benda logam feromagnetik seperti besi dan baja.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "stone"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "sci_08",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "science_exploration",
+    "questKind": "Main Quest",
+    "title": "Proses Fotosintesis",
+    "story": "Meneliti cara daun membuat makanan dengan cahaya matahari.",
+    "learningGoal": "Memahami proses fotosintesis tumbuhan hijau.",
+    "instruction": "Pilih gas yang dihasilkan tumbuhan saat fotosintesis.",
+    "challenge": {
+      "prompt": "Dalam proses fotosintesis, tumbuhan menyerap karbon dioksida dan menghasilkan...",
+      "options": [
+        "Asap kendaraan",
+        "Oksigen dan glukosa",
+        "Minyak bumi",
+        "Gas beracun"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Fotosintesis menghasilkan oksigen yang dibutuhkan manusia dan hewan untuk bernapas.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "card_science"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "sci_09",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "drag_drop",
+    "questKind": "Story Quest",
+    "title": "Siklus Air di Alam",
+    "story": "Melacak perjalanan air dari laut menjadi hujan.",
+    "learningGoal": "Memahami siklus hidrologi (penguapan, kondensasi, presipitasi).",
+    "instruction": "Urutkan proses terjadinya hujan dari awal.",
+    "challenge": {
+      "items": [
+        "Air hujan jatuh ke bumi",
+        "Air laut menguap terkena panas matahari",
+        "Uap air membentuk awan",
+        "Air mengalir kembali ke sungai dan laut"
+      ],
+      "correctOrder": [
+        "Air laut menguap terkena panas matahari",
+        "Uap air membentuk awan",
+        "Air hujan jatuh ke bumi",
+        "Air mengalir kembali ke sungai dan laut"
+      ]
+    },
+    "explanation": "Siklus air dimulai dari evaporasi (penguapan), kondensasi (awan), presipitasi (hujan).",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "sci_10",
+    "worldId": "hutan_penemuan",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Challenge",
+    "title": "Rantai Makanan Ekosistem Hutan",
+    "story": "Menjaga keseimbangan ekosistem agar semua makhluk hidup lestari.",
+    "learningGoal": "Peran produsen dan konsumen dalam rantai makanan.",
+    "instruction": "Pilih peran padi/tumbuhan hijau dalam rantai makanan.",
+    "challenge": {
+      "prompt": "Dalam rantai makanan: Padi -> Tikus -> Ular -> Elang. Apa peran Padi?",
+      "options": [
+        "Konsumen puncak",
+        "Produsen",
+        "Pengurai",
+        "Pemangsa"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Tumbuhan hijau disebut produsen karena mampu membuat makanannya sendiri.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "seed"
+    },
+    "statBoost": {
+      "knowledge": 4
+    }
+  },
+  {
+    "id": "fin_01",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "multiple_choice",
+    "questKind": "Main Quest",
+    "title": "Kebutuhan vs Keinginan",
+    "story": "Pak Danu mengajak memilih barang penting saat belanja.",
+    "learningGoal": "Membedakan kebutuhan pokok dan keinginan.",
+    "instruction": "Pilih barang yang termasuk kebutuhan utama sekolah.",
+    "challenge": {
+      "prompt": "Manakah yang merupakan KEBUTUHAN penting untuk belajar di sekolah?",
+      "options": [
+        "Buku tulis dan pensil",
+        "Mainan robot mahal",
+        "Permen warna-warni",
+        "Stiker game"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Buku tulis dan pensil adalah kebutuhan belajar, sedangkan mainan adalah keinginan.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "card_finance"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "independence": 1
+    }
+  },
+  {
+    "id": "fin_02",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "budget_simulation",
+    "questKind": "Daily Mission",
+    "title": "Uang Saku Harian Raka",
+    "story": "Raka mendapat uang saku Rp10.000 hari ini.",
+    "learningGoal": "Mengatur pembagian uang untuk jajan dan menabung.",
+    "instruction": "Pilih alokasi uang saku yang paling bijak.",
+    "challenge": {
+      "budget": 10000,
+      "prompt": "Uang sakumu Rp10.000. Pilihan mana yang menyisakan tabungan dengan sehat?",
+      "choices": [
+        {
+          "label": "Beli roti sehat Rp5.000 + Tabung Rp5.000",
+          "valid": true,
+          "feedback": "Hebat! Kamu kenyang dan berhasil menabung Rp5.000."
+        },
+        {
+          "label": "Beli permen dan mainan Rp10.000 habis semua",
+          "valid": false,
+          "feedback": "Uang langsung habis tanpa sisa tabungan dan kurang sehat."
+        },
+        {
+          "label": "Pinjam uang teman Rp5.000 lagi untuk jajan",
+          "valid": false,
+          "feedback": "Sebaiknya belanja sesuai uang yang kita miliki."
+        }
+      ]
+    },
+    "explanation": "Menyisihkan sebagian uang saku untuk ditabung melatih disiplin sejak dini.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "wood"
+    },
+    "statBoost": {
+      "independence": 2
+    }
+  },
+  {
+    "id": "fin_03",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Side Quest",
+    "title": "Mengenal Nilai Pecahan Rupiah",
+    "story": "Menghitung uang koin dan kertas di toko desa.",
+    "learningGoal": "Mengenali kesetaraan nilai uang.",
+    "instruction": "Pasangkan kumpulan uang dengan total nilainya.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "2 lembar Rp1.000",
+          "right": "Rp2.000"
+        },
+        {
+          "left": "1 lembar Rp5.000",
+          "right": "Rp5.000"
+        },
+        {
+          "left": "2 lembar Rp5.000",
+          "right": "Rp10.000"
+        },
+        {
+          "left": "5 koin Rp1.000",
+          "right": "Rp5.000"
+        }
+      ]
+    },
+    "explanation": "Menghitung nilai uang membantu kita bertransaksi dengan jujur dan teliti.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "stone"
+    },
+    "statBoost": {
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "fin_04",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "budget_simulation",
+    "questKind": "Main Quest",
+    "title": "Belanja Perlengkapan Sekolah",
+    "story": "Sari memiliki anggaran Rp25.000 untuk membeli alat tulis.",
+    "learningGoal": "Perencanaan belanja sesuai anggaran.",
+    "instruction": "Pilih kombinasi belanja yang cukup dengan anggaran Rp25.000.",
+    "challenge": {
+      "budget": 25000,
+      "prompt": "Anggaranmu Rp25.000. Pilih paket belanja yang tidak melebihi anggaran dan tetap bisa menabung!",
+      "choices": [
+        {
+          "label": "Buku gambar Rp10.000 + Pensil warna Rp12.000 (Sisa Rp3.000 ditabung)",
+          "valid": true,
+          "feedback": "Tepat sekali! Total Rp22.000, masih ada sisa Rp3.000 untuk celengan."
+        },
+        {
+          "label": "Tas baru Rp30.000 + Buku Rp10.000 (Total Rp40.000)",
+          "valid": false,
+          "feedback": "Total Rp40.000 melebihi anggaran Rp25.000."
+        },
+        {
+          "label": "Beli 5 mainan plastik seharga Rp25.000",
+          "valid": false,
+          "feedback": "Perlengkapan sekolah belum terbeli."
+        }
+      ]
+    },
+    "explanation": "Membuat daftar belanja sesuai anggaran mencegah pemborosan.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "card_finance"
+    },
+    "statBoost": {
+      "knowledge": 2,
+      "independence": 2
+    }
+  },
+  {
+    "id": "fin_05",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "math_challenge",
+    "questKind": "Side Quest",
+    "title": "Target Menabung Sepeda",
+    "story": "Bima menabung Rp5.000 setiap minggu untuk membeli helm sepeda.",
+    "learningGoal": "Menghitung waktu pencapaian target tabungan.",
+    "instruction": "Hitung berapa minggu Bima harus menabung.",
+    "challenge": {
+      "prompt": "Harga helm sepeda Rp40.000. Jika Bima menabung Rp5.000 per minggu, berapa minggu yang dibutuhkan?",
+      "answer": 8
+    },
+    "explanation": "Rp40.000 ÷ Rp5.000 = 8 minggu menabung secara rutin.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "fin_06",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Daily Mission",
+    "title": "Menghitung Uang Kembalian",
+    "story": "Membantu menjaga kasir kecil di Pasar Kota Perdagangan.",
+    "learningGoal": "Operasi pengurangan dalam transaksi jual beli.",
+    "instruction": "Pilih jumlah uang kembalian yang benar.",
+    "challenge": {
+      "prompt": "Harga buku cerita Rp13.500. Pembeli membayar dengan uang Rp20.000. Berapa uang kembaliannya?",
+      "options": [
+        "Rp5.500",
+        "Rp6.500",
+        "Rp7.500",
+        "Rp6.000"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Rp20.000 - Rp13.500 = Rp6.500.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "stone"
+    },
+    "statBoost": {
+      "knowledge": 3
+    }
+  },
+  {
+    "id": "fin_07",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "decision_making",
+    "questKind": "Story Quest",
+    "title": "Barang Rusak atau Merawat Barang",
+    "story": "Merawat barang milik sendiri juga menghemat pengeluaran.",
+    "learningGoal": "Memahami nilai perawatan barang.",
+    "instruction": "Pilih tindakan yang paling bijak.",
+    "challenge": {
+      "prompt": "Sepatumu sedikit kotor setelah bermain di taman. Apa yang sebaiknya dilakukan?",
+      "options": [
+        "Meminta dibelikan sepatu baru",
+        "Membersihkan dan menjemur sepatu agar awet",
+        "Membiarkannya sampai rusak",
+        "Membuang sepatu ke gudang"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Merawat barang membuat barang tahan lama sehingga uang bisa ditabung untuk hal lebih penting.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "independence": 3
+    }
+  },
+  {
+    "id": "fin_08",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "budget_simulation",
+    "questKind": "Main Quest",
+    "title": "Mengelola Bazar Jus Buah",
+    "story": "Kelompok belajar membuka stan jus buah sehat di festival desa.",
+    "learningGoal": "Memahami modal, pendapatan, dan keuntungan sederhana.",
+    "instruction": "Pilih rencana usaha bazar yang sehat.",
+    "challenge": {
+      "budget": 50000,
+      "prompt": "Modal awal Rp50.000 untuk membeli buah dan gelas. Jika terjual 15 gelas seharga Rp5.000/gelas (Rp75.000), apa langkah terbaik?",
+      "choices": [
+        {
+          "label": "Sisihkan Rp50.000 untuk modal berikutnya, Rp15.000 ditabung, Rp10.000 berbagi",
+          "valid": true,
+          "feedback": "Luar biasa! Modal usaha terjaga dan keuntungan Rp25.000 dikelola bijak."
+        },
+        {
+          "label": "Habiskan seluruh Rp75.000 untuk jajan hari ini",
+          "valid": false,
+          "feedback": "Jika modal ikut habis, besok tidak bisa berjualan lagi."
+        },
+        {
+          "label": "Naikkan harga menjadi Rp50.000 per gelas",
+          "valid": false,
+          "feedback": "Harga terlalu mahal sehingga pembeli tidak mampu membeli."
+        }
+      ]
+    },
+    "explanation": "Memisahkan uang modal dan keuntungan adalah prinsip dasar kewirausahaan.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "card_finance"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "logic": 2
+    }
+  },
+  {
+    "id": "fin_09",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Challenge",
+    "title": "Membandingkan Harga Satuan",
+    "story": "Memilih kemasan paling hemat saat belanja kebutuhan kelompok.",
+    "learningGoal": "Berpikir kritis membandingkan harga dan isi.",
+    "instruction": "Pilih paket pensil yang paling hemat per batangnya.",
+    "challenge": {
+      "prompt": "Paket A berisi 5 pensil seharga Rp10.000. Paket B berisi 10 pensil seharga Rp18.000. Mana yang lebih hemat per pensil?",
+      "options": [
+        "Paket A (Rp2.000/pensil)",
+        "Paket B (Rp1.800/pensil)",
+        "Keduanya sama mahal",
+        "Tidak bisa dihitung"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Paket A = Rp2.000/pensil, sedangkan Paket B = Rp1.800/pensil. Paket B lebih hemat Rp200 per pensil.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 3,
+      "knowledge": 2
+    }
+  },
+  {
+    "id": "fin_10",
+    "worldId": "kota_perdagangan",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "decision_making",
+    "questKind": "Story Quest",
+    "title": "Waspada Tawaran Terlalu Muluk",
+    "story": "Belajar berhati-hati terhadap janji hadiah instan.",
+    "learningGoal": "Keamanan finansial dan berpikir kritis.",
+    "instruction": "Pilih sikap yang paling aman.",
+    "challenge": {
+      "prompt": "Ada poster bertuliskan 'Kirim uang Rp20.000 sekarang, pasti dapat hadiah sepeda emas besok!'. Apa sikap yang benar?",
+      "options": [
+        "Langsung mengirim uang tanpa bertanya",
+        "Tidak percaya begitu saja dan berdiskusi dengan orang tua",
+        "Meminjam uang teman untuk ikut",
+        "Menyebarkan poster ke semua orang"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Tawaran hadiah instan yang meminta uang di awal berisiko penipuan. Selalu tanyakan pada orang tua.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "wood"
+    },
+    "statBoost": {
+      "logic": 3,
+      "independence": 2
+    }
+  },
+  {
+    "id": "soc_01",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Main Quest",
+    "title": "Mengenal Ekspresi Perasaan",
+    "story": "Kak Melati mengajak mengenali berbagai perasaan hati.",
+    "learningGoal": "Mengenali emosi dasar manusia.",
+    "instruction": "Pasangkan situasi dengan perasaan yang biasanya muncul.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Mendapat bantuan teman",
+          "right": "Senang & bersyukur"
+        },
+        {
+          "left": "Mainan kesayangan rusak",
+          "right": "Sedih"
+        },
+        {
+          "left": "Mendengar suara petir keras",
+          "right": "Terkejut / takut"
+        },
+        {
+          "left": "Antrean diserobot",
+          "right": "Kesal"
+        }
+      ]
+    },
+    "explanation": "Semua perasaan wajar dirasakan, yang penting adalah cara kita mengekspresikannya dengan baik.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "card_empathy"
+    },
+    "statBoost": {
+      "social": 3
+    }
+  },
+  {
+    "id": "soc_02",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "decision_making",
+    "questKind": "Daily Mission",
+    "title": "Teman Baru di Taman",
+    "story": "Ada anak baru yang duduk sendirian di bangku taman pulau.",
+    "learningGoal": "Menunjukkan empati dan keramahan.",
+    "instruction": "Pilih tindakan yang membuat teman baru merasa diterima.",
+    "challenge": {
+      "prompt": "Kamu melihat teman baru duduk sendirian saat istirahat. Apa yang kamu lakukan?",
+      "options": [
+        "Menyapa dengan senyum dan mengajaknya bermain bersama",
+        "Menertawakannya dari jauh",
+        "Pura-pura tidak melihat",
+        "Menyuruhnya pulang"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Menyapa dengan ramah membuat teman baru merasa nyaman dan tidak kesepian.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "seed"
+    },
+    "statBoost": {
+      "social": 3
+    }
+  },
+  {
+    "id": "soc_03",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "multiple_choice",
+    "questKind": "Side Quest",
+    "title": "Tiga Kata Ajaib",
+    "story": "Menggunakan kata santun dalam percakapan sehari-hari.",
+    "learningGoal": "Komunikasi positif sejak usia dini.",
+    "instruction": "Pilih kata yang tepat saat tidak sengaja menyenggol teman.",
+    "challenge": {
+      "prompt": "Jika kamu tidak sengaja menjatuhkan buku temanmu, kata apa yang harus segera diucapkan?",
+      "options": [
+        "Maaf, aku tidak sengaja. Mari kubantu merapikan",
+        "Bukan salahku!",
+        "Biarkan saja di lantai",
+        "Pergi berlari"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Mengucapkan maaf dengan tulus dan membantu memperbaiki keadaan adalah sikap bertanggung jawab.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "wood"
+    },
+    "statBoost": {
+      "social": 2,
+      "independence": 1
+    }
+  },
+  {
+    "id": "soc_04",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "decision_making",
+    "questKind": "Main Quest",
+    "title": "Menenangkan Diri Saat Marah",
+    "story": "Belajar mengelola emosi ketika kalah dalam permainan.",
+    "learningGoal": "Regulasi emosi dan sportivitas.",
+    "instruction": "Pilih cara terbaik saat merasa kesal karena kalah lomba.",
+    "challenge": {
+      "prompt": "Tim kamu kalah dalam lomba estafet. Kamu merasa kecewa. Apa langkah terbaik?",
+      "options": [
+        "Menarik napas dalam, memberi selamat kepada pemenang, dan berlatih lagi",
+        "Menyalahkan anggota tim lain",
+        "Merusak alat permainan",
+        "Menangis sambil berteriak marah"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Menarik napas dalam membantu menenangkan diri, dan sportivitas membuat kita dihormati.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "card_empathy"
+    },
+    "statBoost": {
+      "social": 3,
+      "health": 1
+    }
+  },
+  {
+    "id": "soc_05",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Side Quest",
+    "title": "Mendengarkan dengan Aktif",
+    "story": "Temanmu sedang bercerita tentang pengalamannya.",
+    "learningGoal": "Keterampilan mendengarkan saat berkomunikasi.",
+    "instruction": "Pilih sikap pendengar yang baik.",
+    "challenge": {
+      "prompt": "Saat teman sedang berbicara, sikap yang menunjukkan rasa hormat adalah...",
+      "options": [
+        "Memperhatikan dengan baik dan tidak memotong pembicaraan",
+        "Sibuk bermain sendiri",
+        "Langsung mengganti topik pembicaraan",
+        "Mengejek ceritanya"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Tidak memotong pembicaraan menunjukkan bahwa kita menghargai perasaan dan pendapat teman.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "social": 3
+    }
+  },
+  {
+    "id": "soc_06",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "drag_drop",
+    "questKind": "Story Quest",
+    "title": "Langkah Menyelesaikan Pertengkaran",
+    "story": "Dua sahabat berebut giliran memakai ayunan taman.",
+    "learningGoal": "Resolusi konflik secara damai.",
+    "instruction": "Susun langkah penyelesaian masalah secara adil.",
+    "challenge": {
+      "items": [
+        "Bersepakat bergantian masing-masing 10 menit",
+        "Berhenti berebut dan tenangkan diri",
+        "Dengarkan keinginan masing-masing",
+        "Bermain bersama dengan gembira"
+      ],
+      "correctOrder": [
+        "Berhenti berebut dan tenangkan diri",
+        "Dengarkan keinginan masing-masing",
+        "Bersepakat bergantian masing-masing 10 menit",
+        "Bermain bersama dengan gembira"
+      ]
+    },
+    "explanation": "Konflik selesai saat kedua pihak mau tenang, saling mendengar, dan membuat kesepakatan adil.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "social": 3,
+      "logic": 1
+    }
+  },
+  {
+    "id": "soc_07",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "decision_making",
+    "questKind": "Daily Mission",
+    "title": "Kerja Kelompok yang Adil",
+    "story": "Membagi tugas membuat poster lingkungan bersama 3 teman.",
+    "learningGoal": "Kerja sama dan pembagian peran.",
+    "instruction": "Pilih cara membagi tugas kelompok yang adil.",
+    "challenge": {
+      "prompt": "Agar poster kelompok selesai tepat waktu dan semua senang, bagaimana pembagian tugasnya?",
+      "options": [
+        "Membagi tugas sesuai kemampuan: ada yang menggambar, menulis, dan mewarnai",
+        "Satu orang mengerjakan semuanya sendirian",
+        "Semua hanya mengobrol sampai waktu habis",
+        "Saling menyuruh tanpa bekerja"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Kerja sama berhasil bila setiap anggota mendapat peran yang jelas dan saling membantu.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "social": 3
+    }
+  },
+  {
+    "id": "soc_08",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "decision_making",
+    "questKind": "Main Quest",
+    "title": "Menghadapi Ejekan Terhadap Teman",
+    "story": "Melihat seorang teman diejek karena penampilan atau logatnya.",
+    "learningGoal": "Empati aktif dan keberanian membela kebaikan.",
+    "instruction": "Pilih tindakan yang paling bijak dan aman.",
+    "challenge": {
+      "prompt": "Beberapa anak mengejek teman sekelasmu. Apa yang sebaiknya kamu lakukan?",
+      "options": [
+        "Ikut tertawa agar dianggap keren",
+        "Mendampingi teman yang diejek, menegur dengan tenang, atau melapor ke guru",
+        "Merekamnya untuk ditertawakan",
+        "Membalas dengan mengejek balik"
+      ],
+      "answerIndex": 1
+    },
+    "explanation": "Mendukung teman yang diejek dan melibatkan guru menghentikan perundungan secara aman.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "card_empathy"
+    },
+    "statBoost": {
+      "social": 4,
+      "logic": 1
+    }
+  },
+  {
+    "id": "soc_09",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Story Quest",
+    "title": "Menghargai Perbedaan Pendapat",
+    "story": "Diskusi kelas menentukan tujuan kunjungan belajar.",
+    "learningGoal": "Toleransi dan pengambilan keputusan demokratis.",
+    "instruction": "Pilih cara terbaik saat pendapatmu berbeda dengan mayoritas teman.",
+    "challenge": {
+      "prompt": "Usulanmu tidak terpilih saat musyawarah kelas. Bagaimana sikap dewasa yang tepat?",
+      "options": [
+        "Menerima hasil musyawarah dengan lapang dada dan tetap berpartisipasi",
+        "Menolak ikut kegiatan kelas",
+        "Marah kepada ketua kelas",
+        "Mengganggu jalannya acara"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Dalam musyawarah, kita bebas berpendapat namun tetap menghormati keputusan bersama.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "social": 4
+    }
+  },
+  {
+    "id": "soc_10",
+    "worldId": "pulau_persahabatan",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "decision_making",
+    "questKind": "Challenge",
+    "title": "Komunikasi Asertif Tanpa Marah",
+    "story": "Menyampaikan keberatan kepada teman dengan bahasa yang baik.",
+    "learningGoal": "Komunikasi asertif (jujur namun tetap santun).",
+    "instruction": "Pilih kalimat penyampaian keberatan yang paling tepat.",
+    "challenge": {
+      "prompt": "Temanmu meminjam penggarismu dan belum mengembalikannya. Bagaimana cara mengingatkannya?",
+      "options": [
+        "'Boleh aku minta penggarisku kembali? Aku membutuhkannya untuk tugas sekarang.'",
+        "'Kamu pencuri penggaris!'",
+        "Diam saja lalu merusak bukunya",
+        "Berteriak di depan semua orang"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Kalimat asertif menyampaikan kebutuhan dengan jelas tanpa menuduh atau menyakiti.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "wood"
+    },
+    "statBoost": {
+      "social": 4
+    }
+  },
+  {
+    "id": "life_01",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "multiple_choice",
+    "questKind": "Main Quest",
+    "title": "Kebiasaan Cuci Tangan",
+    "story": "Kak Laras mengingatkan pentingnya kebersihan sebelum makan.",
+    "learningGoal": "Perilaku hidup bersih dan sehat (PHBS).",
+    "instruction": "Pilih waktu wajib mencuci tangan dengan sabun.",
+    "challenge": {
+      "prompt": "Kapan kita wajib mencuci tangan menggunakan sabun dan air mengalir?",
+      "options": [
+        "Sebelum makan dan setelah bermain di luar",
+        "Hanya saat tangan terkena cat",
+        "Setahun sekali",
+        "Tidak perlu jika tangan terlihat bersih"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Mencuci tangan dengan sabun sebelum makan mencegah kuman masuk ke tubuh.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 10,
+      "item": "seed"
+    },
+    "statBoost": {
+      "health": 3
+    }
+  },
+  {
+    "id": "life_02",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "matching_pairs",
+    "questKind": "Daily Mission",
+    "title": "Memilah Sampah Desa",
+    "story": "Menjaga lingkungan desa tetap bersih dan bebas banjir.",
+    "learningGoal": "Memilah sampah organik dan anorganik.",
+    "instruction": "Pasangkan jenis sampah dengan tempat sampah yang benar.",
+    "challenge": {
+      "pairs": [
+        {
+          "left": "Kulit pisang & daun kering",
+          "right": "Sampah Organik"
+        },
+        {
+          "left": "Botol plastik",
+          "right": "Sampah Anorganik"
+        },
+        {
+          "left": "Kertas bekas",
+          "right": "Daur Ulang Kertas"
+        },
+        {
+          "left": "Baterai bekas",
+          "right": "Sampah Khusus B3"
+        }
+      ]
+    },
+    "explanation": "Memilah sampah memudahkan proses daur ulang dan pembuatan kompos.",
+    "rewards": {
+      "stars": 3,
+      "xp": 35,
+      "gp": 12,
+      "item": "wood"
+    },
+    "statBoost": {
+      "independence": 2,
+      "health": 1
+    }
+  },
+  {
+    "id": "life_03",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "difficulty": "Easy",
+    "miniGameType": "offline_challenge",
+    "questKind": "Offline Challenge",
+    "title": "Aksi Nyata: Merapikan Tempat Tidur",
+    "story": "Petualang hebat memulai hari dengan merapikan tempat tidurnya sendiri!",
+    "learningGoal": "Kemandirian dan tanggung jawab di rumah.",
+    "instruction": "Lakukan aktivitas nyata merapikan bantal dan selimut di kamarmu, lalu minta orang tua memeriksa.",
+    "challenge": {
+      "task": "Rapikan bantal, guling, dan lipat selimut di tempat tidurmu pagi ini.",
+      "parentCheck": true
+    },
+    "explanation": "Merapikan tempat tidur sendiri melatih kedisiplinan dan kemandirian sejak pagi.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "independence": 4
+    }
+  },
+  {
+    "id": "life_04",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "decision_making",
+    "questKind": "Main Quest",
+    "title": "Keselamatan Menyeberang Jalan",
+    "story": "Berjalan kaki menuju sekolah dengan aman dan waspada.",
+    "learningGoal": "Keselamatan lalu lintas bagi pejalan kaki.",
+    "instruction": "Pilih cara paling aman saat hendak menyeberang jalan.",
+    "challenge": {
+      "prompt": "Saat akan menyeberang jalan raya, langkah paling aman adalah...",
+      "options": [
+        "Menyeberang di zebra cross sambil menengok kanan-kiri",
+        "Berlari menyeberang sambil melihat layar ponsel",
+        "Menyeberang di tikungan tajam",
+        "Berjalan di tengah jalan raya"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Zebra cross adalah jalur penyeberangan resmi, dan menengok kanan-kiri memastikan jalan aman.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "stone"
+    },
+    "statBoost": {
+      "health": 3,
+      "independence": 1
+    }
+  },
+  {
+    "id": "life_05",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "multiple_choice",
+    "questKind": "Daily Mission",
+    "title": "Piring Makan Bergizi Seimbang",
+    "story": "Mengisi energi tubuh dengan makanan sehat dan air putih.",
+    "learningGoal": "Gizi seimbang untuk pertumbuhan anak.",
+    "instruction": "Pilih menu makan siang yang paling seimbang gizinya.",
+    "challenge": {
+      "prompt": "Manakah pilihan menu makan siang yang paling bergizi seimbang?",
+      "options": [
+        "Nasi, ikan panggang, sayur bayam, buah jeruk, dan air putih",
+        "Keripik kentang dan minuman bersoda saja",
+        "Permen dan cokelat sepiring penuh",
+        "Mi instan tanpa sayur setiap hari"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Tubuh membutuhkan karbohidrat (nasi), protein (ikan), vitamin & serat (sayur dan buah), serta air.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "seed"
+    },
+    "statBoost": {
+      "health": 3
+    }
+  },
+  {
+    "id": "life_06",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "offline_challenge",
+    "questKind": "Offline Challenge",
+    "title": "Aksi Nyata: Membaca Buku 15 Menit",
+    "story": "Perpustakaan desa menantangmu membaca buku cetak di dunia nyata!",
+    "learningGoal": "Membangun kebiasaan literasi di luar layar.",
+    "instruction": "Ambil satu buku cerita atau pengetahuan di rumah, baca selama 15 menit, lalu ceritakan isinya ke orang tua.",
+    "challenge": {
+      "task": "Baca buku fisik selama minimal 15 menit dan ceritakan 1 hal baru yang kamu pelajari.",
+      "parentCheck": true
+    },
+    "explanation": "Membaca buku secara rutin memperkaya kosakata dan imajinasi tanpa membuat mata lelah.",
+    "rewards": {
+      "stars": 4,
+      "xp": 50,
+      "gp": 18,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "knowledge": 3,
+      "independence": 2
+    }
+  },
+  {
+    "id": "life_07",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "difficulty": "Medium",
+    "miniGameType": "drag_drop",
+    "questKind": "Side Quest",
+    "title": "Manajemen Waktu Sepulang Sekolah",
+    "story": "Mengatur jadwal sore agar belajar, bermain, dan istirahat seimbang.",
+    "learningGoal": "Pengelolaan waktu harian secara mandiri.",
+    "instruction": "Susun urutan kegiatan sepulang sekolah yang seimbang.",
+    "challenge": {
+      "items": [
+        "Tidur malam tepat waktu",
+        "Ganti pakaian & makan siang",
+        "Mengerjakan PR & belajar",
+        "Bermain & membantu orang tua"
+      ],
+      "correctOrder": [
+        "Ganti pakaian & makan siang",
+        "Mengerjakan PR & belajar",
+        "Bermain & membantu orang tua",
+        "Tidur malam tepat waktu"
+      ]
+    },
+    "explanation": "Menyelesaikan tugas lebih awal membuat waktu bermain terasa lebih tenang.",
+    "rewards": {
+      "stars": 4,
+      "xp": 45,
+      "gp": 15,
+      "item": "wood"
+    },
+    "statBoost": {
+      "independence": 3
+    }
+  },
+  {
+    "id": "life_08",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "decision_making",
+    "questKind": "Main Quest",
+    "title": "Pertolongan Pertama Luka Gores",
+    "story": "Teman terjatuh saat bersepeda dan lututnya tergores ringan.",
+    "learningGoal": "Pengetahuan dasar P3K dan keselamatan.",
+    "instruction": "Pilih langkah pertolongan pertama yang tepat.",
+    "challenge": {
+      "prompt": "Lutut teman tergores ringan dan sedikit berdarah. Apa tindakan P3K pertama yang benar?",
+      "options": [
+        "Bersihkan luka dengan air bersih mengalir lalu beri antiseptik dan plester",
+        "Oleskan tanah atau pasir ke luka",
+        "Biarkan kotor tanpa dibersihkan",
+        "Panik dan berlari meninggalkan teman"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Membersihkan luka dengan air mengalir mencegah infeksi sebelum ditutup plester bersih.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "stone"
+    },
+    "statBoost": {
+      "health": 4,
+      "social": 1
+    }
+  },
+  {
+    "id": "life_09",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "offline_challenge",
+    "questKind": "Offline Challenge",
+    "title": "Aksi Nyata: Membantu Pekerjaan Rumah",
+    "story": "Warga Desa Kehidupan saling meringankan beban keluarga di rumah.",
+    "learningGoal": "Tanggung jawab dan kepedulian keluarga.",
+    "instruction": "Bantu orang tua di rumah hari ini (menyapu, mencuci piring, atau menyiram tanaman), lalu konfirmasi bersama orang tua.",
+    "challenge": {
+      "task": "Lakukan 1 pekerjaan rumah membantu orang tua dengan tulus hari ini.",
+      "parentCheck": true
+    },
+    "explanation": "Membantu pekerjaan rumah melatih kemandirian dan mempererat kasih sayang keluarga.",
+    "rewards": {
+      "stars": 5,
+      "xp": 65,
+      "gp": 22,
+      "item": "seed"
+    },
+    "statBoost": {
+      "independence": 4,
+      "social": 2
+    }
+  },
+  {
+    "id": "life_10",
+    "worldId": "desa_kehidupan",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "difficulty": "Hard",
+    "miniGameType": "multiple_choice",
+    "questKind": "Challenge",
+    "title": "Keamanan Digital & Privasi Anak",
+    "story": "Menjaga data diri tetap aman saat menggunakan internet.",
+    "learningGoal": "Literasi keamanan digital.",
+    "instruction": "Pilih informasi yang TIDAK boleh dibagikan ke orang asing di internet.",
+    "challenge": {
+      "prompt": "Informasi manakah yang bersifat pribadi dan harus dijaga kerahasiaannya di internet?",
+      "options": [
+        "Alamat rumah lengkap, nomor telepon, dan kata sandi",
+        "Hobi membaca buku cerita",
+        "Warna favorit",
+        "Judul dongeng kesukaan"
+      ],
+      "answerIndex": 0
+    },
+    "explanation": "Alamat rumah, nomor telepon, sekolah, dan kata sandi harus selalu dirahasiakan demi keamanan.",
+    "rewards": {
+      "stars": 5,
+      "xp": 60,
+      "gp": 20,
+      "item": "crystal"
+    },
+    "statBoost": {
+      "logic": 2,
+      "independence": 3
+    }
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "desa_kehidupan",
+    "name": "Desa Kehidupan",
+    "subtitle": "Kemandirian, Kebersihan, Rutinitas & Pengelolaan Waktu",
+    "category": "life_skills",
+    "npc": "Kak Laras (Penjaga Desa)",
+    "npcQuote": "Halo petualang kecil! Kebiasaan baik setiap hari membuat kita kuat dan mandiri.",
+    "background": "./assets/backgrounds/bg-desa.svg",
+    "color": "#10B981",
+    "rewardBuilding": "rumah"
+  },
+  {
+    "id": "kerajaan_pengetahuan",
+    "name": "Kerajaan Pengetahuan",
+    "subtitle": "Bahasa Indonesia, Bahasa Inggris, Matematika & Logika",
+    "category": "literasi_numerasi",
+    "npc": "Prof. Kancil (Pustakawan Agung)",
+    "npcQuote": "Membaca dan berhitung adalah kunci membuka semua rahasia dunia!",
+    "background": "./assets/backgrounds/bg-kerajaan.svg",
+    "color": "#4F46E5",
+    "rewardBuilding": "perpustakaan"
+  },
+  {
+    "id": "hutan_penemuan",
+    "name": "Hutan Penemuan",
+    "subtitle": "Sains, Alam, Eksperimen & Kreativitas",
+    "category": "sains",
+    "npc": "Dr. Maya (Peneliti Alam)",
+    "npcQuote": "Ayo amati tumbuhan, hewan, dan eksperimen seru di Hutan Penemuan!",
+    "background": "./assets/backgrounds/bg-hutan.svg",
+    "color": "#059669",
+    "rewardBuilding": "laboratorium"
+  },
+  {
+    "id": "kota_perdagangan",
+    "name": "Kota Perdagangan",
+    "subtitle": "Literasi Keuangan, Menabung, Kebutuhan vs Keinginan",
+    "category": "keuangan",
+    "npc": "Pak Danu (Pedagang Bijak)",
+    "npcQuote": "Belajar membedakan kebutuhan dan keinginan sejak kecil adalah keahlian hebat!",
+    "background": "./assets/backgrounds/bg-kota.svg",
+    "color": "#D97706",
+    "rewardBuilding": "kebun"
+  },
+  {
+    "id": "pulau_persahabatan",
+    "name": "Pulau Persahabatan",
+    "subtitle": "Empati, Komunikasi, Kerja Sama & Pengenalan Emosi",
+    "category": "sosial_emosional",
+    "npc": "Kak Melati (Sahabat Pulau)",
+    "npcQuote": "Mendengarkan teman dengan tulus membuat persahabatan semakin hangat.",
+    "background": "./assets/backgrounds/bg-pulau.svg",
+    "color": "#EC4899",
+    "rewardBuilding": "taman"
+  },
+  {
+    "id": "pegunungan_keberanian",
+    "name": "Pegunungan Keberanian",
+    "subtitle": "Kesehatan, Keselamatan, Olahraga & Berpikir Kritis",
+    "category": "kesehatan_logika",
+    "npc": "Kakak Bara (Pemandu Gunung)",
+    "npcQuote": "Tubuh yang sehat dan pikiran yang tenang membantu kita melewati tantangan!",
+    "background": "./assets/backgrounds/bg-pegunungan.svg",
+    "color": "#7C3AED",
+    "rewardBuilding": "rumah"
+  }
+]

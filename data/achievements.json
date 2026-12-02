@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ach_first_quest",
+    "title": "Langkah Pertama",
+    "desc": "Menyelesaikan misi pertama di dunia TUMBUH.",
+    "icon": "./assets/icons/icon-star.svg",
+    "target": 1,
+    "metric": "completedCount"
+  },
+  {
+    "id": "ach_five_quests",
+    "title": "Penjelajah Rajin",
+    "desc": "Menyelesaikan 5 misi pembelajaran.",
+    "icon": "./assets/icons/icon-xp.svg",
+    "target": 5,
+    "metric": "completedCount"
+  },
+  {
+    "id": "ach_ten_quests",
+    "title": "Bintang Desa",
+    "desc": "Menyelesaikan 10 misi dari berbagai wilayah.",
+    "icon": "./assets/icons/icon-gp.svg",
+    "target": 10,
+    "metric": "completedCount"
+  },
+  {
+    "id": "ach_builder",
+    "title": "Arsitek Cilik",
+    "desc": "Membangun atau meningkatkan minimal 2 bangunan desa.",
+    "icon": "./assets/icons/icon-wood.svg",
+    "target": 2,
+    "metric": "buildingsCount"
+  },
+  {
+    "id": "ach_offline_hero",
+    "title": "Pahlawan Dunia Nyata",
+    "desc": "Menyelesaikan 1 tantangan aktivitas nyata (Offline Challenge).",
+    "icon": "./assets/icons/icon-heart.svg",
+    "target": 1,
+    "metric": "offlineCount"
+  },
+  {
+    "id": "ach_scholar",
+    "title": "Kolektor Ilmu",
+    "desc": "Mengumpulkan 30 Bintang Pengetahuan.",
+    "icon": "./assets/icons/icon-book.svg",
+    "target": 30,
+    "metric": "stars"
+  }
+]

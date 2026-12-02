@@ -1,0 +1,506 @@
+[
+  {
+    "missionId": "math_01",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "title": "Menghitung Apel Keranjang",
+    "explanation": "7 apel + 6 apel = 13 apel. Kamu bisa menghitung maju dari 7 sebanyak 6 langkah."
+  },
+  {
+    "missionId": "math_02",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "title": "Kue Ulang Tahun Raka",
+    "explanation": "10 dikurangi 4 sama dengan 6 potong kue."
+  },
+  {
+    "missionId": "math_03",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "title": "Pasangan Angka & Benda",
+    "explanation": "4+5=9, 12-3=9, 3+8=11, dan 15-5=10."
+  },
+  {
+    "missionId": "math_04",
+    "category": "matematika",
+    "ageGroup": "6-8",
+    "title": "Urutkan Bilangan Loncat 2",
+    "explanation": "Bilangan loncat 2 bertambah 2 setiap langkah: 2, 4, 6, 8."
+  },
+  {
+    "missionId": "math_05",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "title": "Kotak Pensil Perpustakaan",
+    "explanation": "4 × 8 = 32 pensil (8 + 8 + 8 + 8 = 32)."
+  },
+  {
+    "missionId": "math_06",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "title": "Membagi Roti Petualang",
+    "explanation": "24 ÷ 6 = 4 roti untuk setiap anak."
+  },
+  {
+    "missionId": "math_07",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "title": "Satuan Waktu & Panjang",
+    "explanation": "1 jam = 60 menit, 1 meter = 100 cm, 2 minggu = 14 hari, 1 kg = 1.000 gram."
+  },
+  {
+    "missionId": "math_08",
+    "category": "matematika",
+    "ageGroup": "9-10",
+    "title": "Keliling Kebun Persegi",
+    "explanation": "Keliling persegi = 4 × sisi = 4 × 9 = 36 meter."
+  },
+  {
+    "missionId": "math_09",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "title": "Luas Taman Segitiga",
+    "explanation": "Luas segitiga = ½ × alas × tinggi = ½ × 12 × 8 = 48 m²."
+  },
+  {
+    "missionId": "math_10",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "title": "Pecahan & Persentase Panen",
+    "explanation": "25% berarti 25/100 = ¼. ¼ dari 100 kg adalah 25 kg."
+  },
+  {
+    "missionId": "math_11",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "title": "Kecepatan Sepeda Bima",
+    "explanation": "Jarak = Kecepatan × Waktu = 15 km/jam × 2 jam = 30 km."
+  },
+  {
+    "missionId": "math_12",
+    "category": "matematika",
+    "ageGroup": "11-12",
+    "title": "Pecahan Senilai",
+    "explanation": "1/2 = 0,5; 1/4 = 0,25; 3/4 = 0,75; dan 1/5 = 0,2."
+  },
+  {
+    "missionId": "lang_01",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "title": "Susun Kalimat Sapaan",
+    "explanation": "Kalimat yang baik diawali subjek (Sari), predikat (membaca), dan objek (buku)."
+  },
+  {
+    "missionId": "lang_02",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "title": "Kosakata Bahasa Inggris Dasar",
+    "explanation": "Buku = Book, Pohon = Tree, Air = Water, Matahari = Sun."
+  },
+  {
+    "missionId": "lang_03",
+    "category": "bahasa",
+    "ageGroup": "6-8",
+    "title": "Cerita Kancil dan Kura-Kura",
+    "explanation": "Dalam bacaan dijelaskan bahwa pagi hari Kura-kura menyiram bunga mawar di taman."
+  },
+  {
+    "missionId": "lang_04",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "title": "Kalimat Santun Meminta Tolong",
+    "explanation": "Kata 'Tolong' digunakan di awal saat meminta bantuan dengan sopan."
+  },
+  {
+    "missionId": "lang_05",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "title": "Sinonim & Antonim Kata",
+    "explanation": "Sinonim dari gembira adalah senang atau bahagia."
+  },
+  {
+    "missionId": "lang_06",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "title": "English Daily Activities",
+    "explanation": "Read = membaca, Drink = minum, Plant = menanam, Help = membantu."
+  },
+  {
+    "missionId": "lang_07",
+    "category": "bahasa",
+    "ageGroup": "9-10",
+    "title": "Rahasia Perpustakaan Tua",
+    "explanation": "Paragraf tersebut menceritakan koleksi dan manfaat perpustakaan desa bagi anak-anak."
+  },
+  {
+    "missionId": "lang_08",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "title": "Menyusun Kalimat Majemuk",
+    "explanation": "Kata penghubung 'agar' menyatakan tujuan dari kegiatan membaca."
+  },
+  {
+    "missionId": "lang_09",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "title": "Menyimpulkan Pesan Cerita",
+    "explanation": "Kerja sama dan gotong royong membuat masalah berat terselesaikan lebih cepat."
+  },
+  {
+    "missionId": "lang_10",
+    "category": "bahasa",
+    "ageGroup": "11-12",
+    "title": "Penggunaan Kata Baku",
+    "explanation": "Bentuk baku yang benar adalah 'aktivitas' (bukan aktifitas), 'napas', dan 'apotek'."
+  },
+  {
+    "missionId": "logic_01",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "title": "Memori Simbol Alam",
+    "explanation": "Mengingat posisi kartu membantu melatih fokus dan daya ingat."
+  },
+  {
+    "missionId": "logic_02",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "title": "Tebak Pola Warna Lentera",
+    "explanation": "Polanya bergantian Merah lalu Kuning. Setelah Kuning pasti Merah."
+  },
+  {
+    "missionId": "logic_03",
+    "category": "logika",
+    "ageGroup": "6-8",
+    "title": "Urutan Berangkat Sekolah",
+    "explanation": "Urutan logis dimulai dari bangun tidur, mandi, sarapan, lalu berangkat."
+  },
+  {
+    "missionId": "logic_04",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "title": "Teka-Teki Tinggi Badan",
+    "explanation": "Urutannya: Sari > Raka > Bima. Jadi Sari yang paling tinggi."
+  },
+  {
+    "missionId": "logic_05",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "title": "Memori Simbol Petualang",
+    "explanation": "Strategi terbaik adalah membuka kartu secara teratur dari baris atas."
+  },
+  {
+    "missionId": "logic_06",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "title": "Langkah Menanam Pohon",
+    "explanation": "Lubang harus digali dulu, bibit dimasukkan, ditutup tanah, lalu disiram."
+  },
+  {
+    "missionId": "logic_07",
+    "category": "logika",
+    "ageGroup": "9-10",
+    "title": "Pola Deret Angka Gunung",
+    "explanation": "Setiap angka dikalikan 2 dari angka sebelumnya (24 × 2 = 48)."
+  },
+  {
+    "missionId": "logic_08",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "title": "Kode Rahasia Kotak Harta",
+    "explanation": "Antara 20–30 yang genap: 22, 24, 26, 28. Yang jumlah digitnya 6 adalah 24 (2 + 4 = 6)."
+  },
+  {
+    "missionId": "logic_09",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "title": "Strategi Menyeberangi Sungai",
+    "explanation": "Mematuhi kapasitas perahu dan memakai pelampung menjaga keselamatan seluruh tim."
+  },
+  {
+    "missionId": "logic_10",
+    "category": "logika",
+    "ageGroup": "11-12",
+    "title": "Alur Eksperimen Ilmiah",
+    "explanation": "Metode ilmiah dimulai dari pengamatan, hipotesis, eksperimen, lalu kesimpulan."
+  },
+  {
+    "missionId": "sci_01",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "title": "Kebutuhan Utama Tumbuhan",
+    "explanation": "Tumbuhan memerlukan air, cahaya matahari, udara, dan tanah yang subur."
+  },
+  {
+    "missionId": "sci_02",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "title": "Hewan & Makanannya",
+    "explanation": "Setiap hewan memiliki makanan alami sesuai bentuk tubuh dan habitatnya."
+  },
+  {
+    "missionId": "sci_03",
+    "category": "sains",
+    "ageGroup": "6-8",
+    "title": "Eksperimen Es Batu Mencair",
+    "explanation": "Panas dari sinar matahari membuat es (padat) mencair menjadi air (cair)."
+  },
+  {
+    "missionId": "sci_04",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "title": "Bagian Tubuh Tumbuhan",
+    "explanation": "Akar berada di dalam tanah untuk menyerap air serta memperkokoh berdirinya tumbuhan."
+  },
+  {
+    "missionId": "sci_05",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "title": "Sumber Energi Terbarukan",
+    "explanation": "Matahari, angin, dan air adalah energi terbarukan yang bersih dan tidak habis."
+  },
+  {
+    "missionId": "sci_06",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "title": "Urutan Daur Hidup Kupu-Kupu",
+    "explanation": "Daur hidup kupu-kupu: Telur -> Ulat -> Kepompong -> Kupu-kupu."
+  },
+  {
+    "missionId": "sci_07",
+    "category": "sains",
+    "ageGroup": "9-10",
+    "title": "Gaya Magnet di Bengkel",
+    "explanation": "Magnet menarik benda-benda logam feromagnetik seperti besi dan baja."
+  },
+  {
+    "missionId": "sci_08",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "title": "Proses Fotosintesis",
+    "explanation": "Fotosintesis menghasilkan oksigen yang dibutuhkan manusia dan hewan untuk bernapas."
+  },
+  {
+    "missionId": "sci_09",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "title": "Siklus Air di Alam",
+    "explanation": "Siklus air dimulai dari evaporasi (penguapan), kondensasi (awan), presipitasi (hujan)."
+  },
+  {
+    "missionId": "sci_10",
+    "category": "sains",
+    "ageGroup": "11-12",
+    "title": "Rantai Makanan Ekosistem Hutan",
+    "explanation": "Tumbuhan hijau disebut produsen karena mampu membuat makanannya sendiri."
+  },
+  {
+    "missionId": "fin_01",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "title": "Kebutuhan vs Keinginan",
+    "explanation": "Buku tulis dan pensil adalah kebutuhan belajar, sedangkan mainan adalah keinginan."
+  },
+  {
+    "missionId": "fin_02",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "title": "Uang Saku Harian Raka",
+    "explanation": "Menyisihkan sebagian uang saku untuk ditabung melatih disiplin sejak dini."
+  },
+  {
+    "missionId": "fin_03",
+    "category": "keuangan",
+    "ageGroup": "6-8",
+    "title": "Mengenal Nilai Pecahan Rupiah",
+    "explanation": "Menghitung nilai uang membantu kita bertransaksi dengan jujur dan teliti."
+  },
+  {
+    "missionId": "fin_04",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "title": "Belanja Perlengkapan Sekolah",
+    "explanation": "Membuat daftar belanja sesuai anggaran mencegah pemborosan."
+  },
+  {
+    "missionId": "fin_05",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "title": "Target Menabung Sepeda",
+    "explanation": "Rp40.000 ÷ Rp5.000 = 8 minggu menabung secara rutin."
+  },
+  {
+    "missionId": "fin_06",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "title": "Menghitung Uang Kembalian",
+    "explanation": "Rp20.000 - Rp13.500 = Rp6.500."
+  },
+  {
+    "missionId": "fin_07",
+    "category": "keuangan",
+    "ageGroup": "9-10",
+    "title": "Barang Rusak atau Merawat Barang",
+    "explanation": "Merawat barang membuat barang tahan lama sehingga uang bisa ditabung untuk hal lebih penting."
+  },
+  {
+    "missionId": "fin_08",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "title": "Mengelola Bazar Jus Buah",
+    "explanation": "Memisahkan uang modal dan keuntungan adalah prinsip dasar kewirausahaan."
+  },
+  {
+    "missionId": "fin_09",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "title": "Membandingkan Harga Satuan",
+    "explanation": "Paket A = Rp2.000/pensil, sedangkan Paket B = Rp1.800/pensil. Paket B lebih hemat Rp200 per pensil."
+  },
+  {
+    "missionId": "fin_10",
+    "category": "keuangan",
+    "ageGroup": "11-12",
+    "title": "Waspada Tawaran Terlalu Muluk",
+    "explanation": "Tawaran hadiah instan yang meminta uang di awal berisiko penipuan. Selalu tanyakan pada orang tua."
+  },
+  {
+    "missionId": "soc_01",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "title": "Mengenal Ekspresi Perasaan",
+    "explanation": "Semua perasaan wajar dirasakan, yang penting adalah cara kita mengekspresikannya dengan baik."
+  },
+  {
+    "missionId": "soc_02",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "title": "Teman Baru di Taman",
+    "explanation": "Menyapa dengan ramah membuat teman baru merasa nyaman dan tidak kesepian."
+  },
+  {
+    "missionId": "soc_03",
+    "category": "sosial_emosional",
+    "ageGroup": "6-8",
+    "title": "Tiga Kata Ajaib",
+    "explanation": "Mengucapkan maaf dengan tulus dan membantu memperbaiki keadaan adalah sikap bertanggung jawab."
+  },
+  {
+    "missionId": "soc_04",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "title": "Menenangkan Diri Saat Marah",
+    "explanation": "Menarik napas dalam membantu menenangkan diri, dan sportivitas membuat kita dihormati."
+  },
+  {
+    "missionId": "soc_05",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "title": "Mendengarkan dengan Aktif",
+    "explanation": "Tidak memotong pembicaraan menunjukkan bahwa kita menghargai perasaan dan pendapat teman."
+  },
+  {
+    "missionId": "soc_06",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "title": "Langkah Menyelesaikan Pertengkaran",
+    "explanation": "Konflik selesai saat kedua pihak mau tenang, saling mendengar, dan membuat kesepakatan adil."
+  },
+  {
+    "missionId": "soc_07",
+    "category": "sosial_emosional",
+    "ageGroup": "9-10",
+    "title": "Kerja Kelompok yang Adil",
+    "explanation": "Kerja sama berhasil bila setiap anggota mendapat peran yang jelas dan saling membantu."
+  },
+  {
+    "missionId": "soc_08",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "title": "Menghadapi Ejekan Terhadap Teman",
+    "explanation": "Mendukung teman yang diejek dan melibatkan guru menghentikan perundungan secara aman."
+  },
+  {
+    "missionId": "soc_09",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "title": "Menghargai Perbedaan Pendapat",
+    "explanation": "Dalam musyawarah, kita bebas berpendapat namun tetap menghormati keputusan bersama."
+  },
+  {
+    "missionId": "soc_10",
+    "category": "sosial_emosional",
+    "ageGroup": "11-12",
+    "title": "Komunikasi Asertif Tanpa Marah",
+    "explanation": "Kalimat asertif menyampaikan kebutuhan dengan jelas tanpa menuduh atau menyakiti."
+  },
+  {
+    "missionId": "life_01",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "title": "Kebiasaan Cuci Tangan",
+    "explanation": "Mencuci tangan dengan sabun sebelum makan mencegah kuman masuk ke tubuh."
+  },
+  {
+    "missionId": "life_02",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "title": "Memilah Sampah Desa",
+    "explanation": "Memilah sampah memudahkan proses daur ulang dan pembuatan kompos."
+  },
+  {
+    "missionId": "life_03",
+    "category": "life_skills",
+    "ageGroup": "6-8",
+    "title": "Aksi Nyata: Merapikan Tempat Tidur",
+    "explanation": "Merapikan tempat tidur sendiri melatih kedisiplinan dan kemandirian sejak pagi."
+  },
+  {
+    "missionId": "life_04",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "title": "Keselamatan Menyeberang Jalan",
+    "explanation": "Zebra cross adalah jalur penyeberangan resmi, dan menengok kanan-kiri memastikan jalan aman."
+  },
+  {
+    "missionId": "life_05",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "title": "Piring Makan Bergizi Seimbang",
+    "explanation": "Tubuh membutuhkan karbohidrat (nasi), protein (ikan), vitamin & serat (sayur dan buah), serta air."
+  },
+  {
+    "missionId": "life_06",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "title": "Aksi Nyata: Membaca Buku 15 Menit",
+    "explanation": "Membaca buku secara rutin memperkaya kosakata dan imajinasi tanpa membuat mata lelah."
+  },
+  {
+    "missionId": "life_07",
+    "category": "life_skills",
+    "ageGroup": "9-10",
+    "title": "Manajemen Waktu Sepulang Sekolah",
+    "explanation": "Menyelesaikan tugas lebih awal membuat waktu bermain terasa lebih tenang."
+  },
+  {
+    "missionId": "life_08",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "title": "Pertolongan Pertama Luka Gores",
+    "explanation": "Membersihkan luka dengan air mengalir mencegah infeksi sebelum ditutup plester bersih."
+  },
+  {
+    "missionId": "life_09",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "title": "Aksi Nyata: Membantu Pekerjaan Rumah",
+    "explanation": "Membantu pekerjaan rumah melatih kemandirian dan mempererat kasih sayang keluarga."
+  },
+  {
+    "missionId": "life_10",
+    "category": "life_skills",
+    "ageGroup": "11-12",
+    "title": "Keamanan Digital & Privasi Anak",
+    "explanation": "Alamat rumah, nomor telepon, sekolah, dan kata sandi harus selalu dirahasiakan demi keamanan."
+  }
+]

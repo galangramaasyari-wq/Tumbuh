@@ -1,0 +1,250 @@
+/* Hero & Character Selection */
+.home-hero {
+  text-align: center;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.avatar-card {
+  background: #F8FAFC;
+  border: 3px solid #CBD5E1;
+  border-radius: 18px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.avatar-card.selected {
+  border-color: var(--primary);
+  background: #ECFDF5;
+  transform: translateY(-3px);
+}
+
+.avatar-card img {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 8px;
+}
+
+/* World Map Cards */
+.world-card {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.world-card img.world-bg {
+  width: 100%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+}
+
+.world-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Progress Bars */
+.progress-wrap {
+  width: 100%;
+  height: 12px;
+  background: #E2E8F0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #34D399, #10B981);
+  transition: width 0.3s ease;
+}
+
+/* Mini-Game Interactive Elements */
+.minigame-box {
+  background: #F0FDF4;
+  border: 2px solid #6EE7B7;
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 12px;
+}
+
+.option-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.option-btn {
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.option-btn:hover {
+  border-color: var(--secondary);
+  background: #EEF2FF;
+}
+
+.option-btn.selected {
+  border-color: var(--secondary);
+  background: #E0E7FF;
+}
+
+.match-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.match-btn {
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.match-btn.active {
+  border-color: #F59E0B;
+  background: #FEF3C7;
+}
+
+.match-btn.matched {
+  border-color: #10B981;
+  background: #DCFCE7;
+  color: #065F46;
+  cursor: default;
+}
+
+.word-bank, .word-answer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 2px dashed #94A3B8;
+  margin-top: 10px;
+}
+
+.word-chip {
+  background: #E0E7FF;
+  color: #1E1B4B;
+  border: 2px solid #818CF8;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.order-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 2px solid #CBD5E1;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 420px;
+  margin: 14px auto;
+}
+
+.memory-card {
+  height: 76px;
+  border-radius: 14px;
+  border: 2px solid #818CF8;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font-size: 1.8rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.memory-card.flipped, .memory-card.solved {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #10B981;
+}
+
+.feedback-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+}
+
+.feedback-ok {
+  background: #DCFCE7;
+  border: 2px solid #10B981;
+  color: #065F46;
+}
+
+.feedback-retry {
+  background: #FEF3C7;
+  border: 2px solid #F59E0B;
+  color: #78350F;
+}
+
+/* Village Map */
+.village-banner {
+  background: linear-gradient(135deg, #BAE6FD 0%, #BBF7D0 100%);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 16px;
+  border: 2px solid #34D399;
+}
+
+.stat-row {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}

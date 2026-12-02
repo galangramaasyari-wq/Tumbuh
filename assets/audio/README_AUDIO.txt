@@ -1,0 +1,1 @@
+TUMBUH menggunakan Web Audio API synthesizer lokal untuk menghasilkan musik latar lembut dan efek suara interaktif tanpa ketergantungan file MP3 eksternal yang berat.
