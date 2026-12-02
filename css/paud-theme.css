@@ -1,0 +1,47 @@
+:root {
+  --bg-top: #bceeff;
+  --bg-bottom: #e9fbe9;
+  --card-bg: #ffffff;
+  --border-soft: #bfe6ff;
+  --text-main: #23374d;
+  --text-sub: #5c7288;
+  --c-red: #ff6b6b;
+  --c-red-s: #d64545;
+  --c-blue: #38bdf8;
+  --c-blue-s: #0284c7;
+  --c-green: #2ecc71;
+  --c-green-s: #219653;
+  --c-orange: #ff9f43;
+  --c-orange-s: #d97b24;
+  --c-purple: #a55eea;
+  --c-purple-s: #7d3cb8;
+  --c-pink: #ff6b81;
+  --c-pink-s: #d6455d;
+  --c-teal: #1abc9c;
+  --c-teal-s: #128c74;
+  --c-indigo: #5c7cfa;
+  --c-indigo-s: #3b5bdb;
+  --c-emerald: #10b981;
+  --c-emerald-s: #047857;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  min-height: 100%;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--text-main);
+  font-family: 'Comic Sans MS', 'Trebuchet MS', 'Rounded Mplus 1c', system-ui, sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(8px, 2vw, 18px);
+}
