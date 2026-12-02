@@ -1,0 +1,216 @@
+.book-container {
+  background: var(--paper-bg);
+  border: 2px solid var(--paper-border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 760px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px dashed var(--paper-border);
+  background: #f7f2e7;
+}
+
+.chapter-badge {
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--accent-leaf);
+  letter-spacing: 0.4px;
+}
+
+.header-actions button {
+  background: transparent;
+  border: 1px solid var(--paper-border);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  font-size: 0.85rem;
+  margin-left: 6px;
+  transition: all 0.2s;
+}
+
+.header-actions button:hover {
+  background: var(--paper-border);
+  color: var(--ink-primary);
+}
+
+/* Area Adegan Interaktif */
+.scene-viewport {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: linear-gradient(180deg, #dce8e2 0%, #f3ebd9 100%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--paper-border);
+  user-select: none;
+}
+
+.scene-artwork {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: opacity 0.4s ease;
+}
+
+/* Hotspot Point-and-Click */
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+  z-index: 5;
+}
+
+.hotspot:hover {
+  transform: translate(-50%, -54%) scale(1.08);
+}
+
+.hotspot-icon {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+  animation: floatPulse 3s infinite ease-in-out;
+}
+
+.hotspot-label {
+  background: rgba(252, 249, 242, 0.92);
+  border: 1px solid var(--paper-border);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: var(--ink-primary);
+  margin-top: 4px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hotspot:hover .hotspot-label {
+  opacity: 1;
+}
+
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.floating-feedback {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(59, 51, 43, 0.88);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 10;
+}
+
+.floating-feedback.show {
+  opacity: 1;
+}
+
+/* Kotak Narasi */
+.story-box {
+  padding: 22px 24px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.narration-text {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  margin-bottom: 16px;
+}
+
+.choices-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.choice-btn {
+  background: var(--accent-leaf);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.choice-btn:hover {
+  background: var(--accent-leaf-hover);
+}
+
+.choice-btn:active {
+  transform: scale(0.98);
+}
+
+/* Inventaris */
+.inventory-bar {
+  background: var(--slot-bg);
+  padding: 12px 20px;
+  border-top: 1px solid var(--paper-border);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.inventory-label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--ink-secondary);
+}
+
+.inventory-slots {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inv-item {
+  background: var(--paper-bg);
+  border: 1.5px solid var(--paper-border);
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.inv-item.selected {
+  border-color: var(--accent-leaf);
+  background: #e6f0e9;
+  box-shadow: 0 0 0 2px rgba(91, 130, 102, 0.25);
+}
+
+.empty-slot {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-secondary);
+}

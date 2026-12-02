@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumbuh — Interactive Storybook</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/storybook-ui.css" />
+</head>
+<body>
+  <div class="book-container">
+    <!-- Header Buku -->
+    <header class="book-header">
+      <div class="chapter-badge" id="chapter-title">Bab 1: Halaman yang Terlupakan</div>
+      <div class="header-actions">
+        <button id="btn-audio" title="Suara Efek">🔊</button>
+        <button id="btn-reset" title="Ulangi Cerita">↺ Reset</button>
+      </div>
+    </header>
+
+    <!-- Kanvas Adegan Point-and-Click -->
+    <main class="scene-viewport" id="scene-viewport">
+      <div class="scene-artwork" id="scene-artwork">
+        <!-- Ilustrasi & Hotspot dirender secara dinamis -->
+      </div>
+      <div class="floating-feedback" id="floating-feedback"></div>
+    </main>
+
+    <!-- Kotak Narasi & Pilihan Buku Cerita -->
+    <section class="story-box">
+      <p class="narration-text" id="narration-text">Memuat halaman...</p>
+      <div class="choices-container" id="choices-container"></div>
+    </section>
+
+    <!-- Bar Inventaris Benda (Point-and-Click) -->
+    <footer class="inventory-bar">
+      <span class="inventory-label">Tas Kecil:</span>
+      <div class="inventory-slots" id="inventory-slots">
+        <div class="empty-slot">Belum ada benda yang ditemukan</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/sound-fx.js"></script>
+  <script src="js/story-data.js"></script>
+  <script src="js/storybook-engine.js"></script>
+</body>
+</html>

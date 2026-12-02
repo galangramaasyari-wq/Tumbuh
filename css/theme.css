@@ -1,0 +1,29 @@
+:root {
+  --bg-desk: #e9e2d6;
+  --paper-bg: #fcf9f2;
+  --paper-border: #dfd3be;
+  --ink-primary: #3b332b;
+  --ink-secondary: #6e6256;
+  --accent-leaf: #5b8266;
+  --accent-leaf-hover: #466850;
+  --accent-warm: #d49a6a;
+  --slot-bg: #f1ebe0;
+  --shadow-soft: 0 12px 30px rgba(59, 51, 43, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-desk);
+  color: var(--ink-primary);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
