@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tumbuh PAUD Ceria v9.1 • Bermain & Belajar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/paud-ui.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD -->
+    <header class="top-hud">
+      <button id="btnHome" class="hud-btn" aria-label="Beranda" title="Beranda">🏠</button>
+      <div class="hud-badge">
+        <span id="hudWorldTitle">Tumbuh PAUD Ceria</span>
+      </div>
+      <div class="hud-stats">
+        <span class="star-pill">⭐ <b id="starCount">0</b></span>
+        <button id="btnParentMode" class="hud-btn small" aria-label="Mode Orang Tua" title="Mode Orang Tua">👨‍👩‍👧</button>
+      </div>
+    </header>
+
+    <!-- Main Screen Container -->
+    <main id="screenContainer" class="screen-container">
+      <!-- Home / World Map View -->
+      <section id="homeView" class="view active">
+        <div class="hero-banner">
+          <div class="hero-mascot">🧸</div>
+          <div>
+            <h1>Halo, Anak Hebat!</h1>
+            <p>Pilih dunia bermain dan belajar hari ini</p>
+          </div>
+        </div>
+        <div id="worldGrid" class="world-grid"></div>
+      </section>
+
+      <!-- World Gameplay View -->
+      <section id="playView" class="view">
+        <div class="play-topbar">
+          <button id="btnBackWorlds" class="pill-btn">⬅️ Dunia</button>
+          <div id="levelProgressPill" class="level-pill">Level 1</div>
+          <button id="btnRepeatAudio" class="pill-btn accent">🔊 Dengar</button>
+        </div>
+
+        <div id="stageCard" class="stage-card"></div>
+
+        <div class="bottom-nav">
+          <button id="btnBottomPrev" class="nav-btn secondary">⬅️ Sebelumnya</button>
+          <button id="btnBottomNext" class="nav-btn primary">Lanjut ➡️</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Feedback Overlay -->
+    <div id="feedbackToast" class="feedback-toast" aria-live="polite"></div>
+
+    <!-- Parent Dashboard Modal -->
+    <div id="parentModal" class="modal-backdrop hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📊 Laporan Belajar Anak</h2>
+          <button id="btnCloseParent" class="hud-btn small">✕</button>
+        </div>
+        <div id="parentReportBody" class="modal-body"></div>
+        <div class="modal-footer">
+          <button id="btnResetProgress" class="danger-btn">Reset Progres</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/paud-curriculum.js"></script>
+  <script src="js/paud-creative-modules.js"></script>
+  <script src="js/paud-audio.js"></script>
+  <script src="js/paud-app.js"></script>
+</body>
+</html>
