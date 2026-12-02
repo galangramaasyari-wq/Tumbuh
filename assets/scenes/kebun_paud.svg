@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320">
+  <defs>
+    <linearGradient id="paudSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9be7ff"/>
+      <stop offset="100%" stop-color="#e3f9ff"/>
+    </linearGradient>
+    <linearGradient id="paudGrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#95e878"/>
+      <stop offset="100%" stop-color="#65c94d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#paudSky)"/>
+  <g transform="translate(700, 68)">
+    <circle cx="0" cy="0" r="38" fill="#ffe047"/>
+    <circle cx="-11" cy="-5" r="3.5" fill="#5a3e1b"/>
+    <circle cx="11" cy="-5" r="3.5" fill="#5a3e1b"/>
+    <path d="M-9 7 Q0 16 9 7" stroke="#5a3e1b" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </g>
+  <g fill="#ffffff" opacity="0.92">
+    <circle cx="140" cy="65" r="22"/>
+    <circle cx="168" cy="60" r="28"/>
+    <circle cx="198" cy="66" r="20"/>
+    <circle cx="440" cy="52" r="18"/>
+    <circle cx="465" cy="48" r="24"/>
+    <circle cx="490" cy="54" r="17"/>
+  </g>
+  <path d="M0 215 Q220 180 440 210 T800 195 L800 320 L0 320 Z" fill="url(#paudGrass)"/>
+</svg>
