@@ -1,299 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NecroQuest — Anime Pixel Shadow Shinobi RPG (v7)</title>
-  <link rel="stylesheet" href="./css/theme-v7.css" />
-  <link rel="stylesheet" href="./css/ui-components-v7.css" />
+  <title>TUMBUH — The Little World Adventure (Game Edukasi Anak)</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/game.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
 </head>
 <body>
-  <main class="app-shell">
-    <!-- Top HUD with Live Anime Character Portrait -->
-    <section class="panel top-bar">
-      <div class="brand-wrap">
-        <div class="anime-portrait pixelated" id="hero-portrait"></div>
+  <div class="app-container">
+    <!-- Pengingat Istirahat Sehat -->
+    <div id="rest-banner" class="banner-alert hidden" role="alert">
+      <span>🌿 Waktunya istirahat sejenak! Regangkan tubuh dan istirahatkan mata selama 5–10 menit ya.</span>
+      <button class="btn btn-outline" style="min-height:36px;padding:4px 12px;" onclick="document.getElementById('rest-banner').classList.add('hidden')">Tutup</button>
+    </div>
+
+    <div id="boot-status" class="banner-alert">Memuat dunia petualangan TUMBUH...</div>
+
+    <!-- Top Player HUD -->
+    <header class="topbar">
+      <div class="topbar-profile">
+        <img id="hud-avatar" class="topbar-avatar" src="./assets/characters/char-raka.svg" alt="Avatar Pemain" />
         <div>
-          <h1>NECROQUEST <span style="font-size:0.75rem;color:#D4AF37;">ANIME PIXEL v7</span></h1>
-          <small id="level-summary">Lv.1 Shadow Shinobi · XP 0/100</small>
+          <div id="hud-name" style="font-weight:900;font-size:1.05rem;">Petualang Cilik (Lv.1)</div>
+          <small id="hud-age" style="color:#047857;font-weight:700;">Kelompok Usia 6–8 th</small>
         </div>
       </div>
-      <div class="chip-row">
-        <span class="chip"><img src="./assets/ui/svg/icon_currency_gold.svg" alt="Gold" width="16" height="16" /> <span id="gold-val">1,800</span></span>
-        <span class="chip"><img src="./assets/ui/svg/icon_currency_mana_crystal.svg" alt="Mana" width="16" height="16" /> <span id="mana-val">65</span></span>
-        <span class="chip"><img src="./assets/ui/svg/icon_currency_soul_essence.svg" alt="Souls" width="16" height="16" /> <span id="soul-val">15</span></span>
-        <span class="chip"><img src="./assets/ui/svg/icon_stat_atk.svg" alt="ATK" width="16" height="16" /> <span id="atk-val">ATK 45</span></span>
-        <span class="chip"><img src="./assets/ui/svg/icon_stat_def.svg" alt="DEF" width="16" height="16" /> <span id="guard-val">Guard: Off</span></span>
-        <button class="ctrl-btn" id="btn-auto">Auto-Battle: OFF</button>
-        <button class="ctrl-btn" id="btn-sound"><img src="./assets/ui/svg/icon_audio.svg" alt="SFX" width="14" height="14" /> <span id="sound-txt">SFX: ON</span></button>
-        <button class="ctrl-btn" id="btn-save"><img src="./assets/ui/svg/icon_save.svg" alt="Save" width="14" height="14" /> Save</button>
-      </div>
-    </section>
 
-    <!-- Main Navigation Tabs -->
-    <nav class="nav-tabs">
-      <button class="tab-btn active" data-tab="tab-combat">1. Combat Arena</button>
-      <button class="tab-btn" data-tab="tab-gacha">2. Gacha & Armory Loadout</button>
-      <button class="tab-btn" data-tab="tab-quests">3. Dungeons, Quests & Shop</button>
+      <div class="hud-badges">
+        <span class="hud-pill"><img src="./assets/icons/icon-star.svg" width="18" height="18" alt="Bintang" /> <span id="hud-stars">0</span></span>
+        <span class="hud-pill"><img src="./assets/icons/icon-xp.svg" width="18" height="18" alt="XP" /> <span id="hud-xp">0/100</span></span>
+        <span class="hud-pill"><img src="./assets/icons/icon-gp.svg" width="18" height="18" alt="Growth Points" /> <span id="hud-gp">20</span></span>
+      </div>
+    </header>
+
+    <!-- Primary Navigation Bar -->
+    <nav class="nav-bar" aria-label="Menu Utama TUMBUH">
+      <button class="nav-btn active" data-nav="screen-home">🏠 Beranda</button>
+      <button class="nav-btn" data-nav="screen-character">🧒 Karakter</button>
+      <button class="nav-btn" data-nav="screen-world">🗺️ Peta Dunia</button>
+      <button class="nav-btn" data-nav="screen-quests">📜 Misi</button>
+      <button class="nav-btn" data-nav="screen-village">🏡 Desa</button>
+      <button class="nav-btn" data-nav="screen-profile">📊 Profil</button>
+      <button class="nav-btn" data-nav="screen-inventory">🎒 Tas</button>
+      <button class="nav-btn" data-nav="screen-book">📖 Buku Ilmu</button>
+      <button class="nav-btn" data-nav="screen-achievements">🏅 Lencana</button>
+      <button class="nav-btn" data-nav="screen-parent">👨‍👩‍👧 Orang Tua</button>
+      <button class="nav-btn" data-nav="screen-settings">⚙️ Pengaturan</button>
     </nav>
 
-    <!-- TAB 1: COMBAT ARENA -->
-    <section class="panel tab-pane active" id="tab-combat">
-      <div class="path-bar">
-        <span id="equip-summary">Weapon: Iron Kunai Blade | Jutsu: Shadow Step Scroll</span>
-        <div class="path-btns">
-          <button class="path-btn active" data-path="shadow">Shadow Path</button>
-          <button class="path-btn" data-path="frost">Frost Path</button>
-          <button class="path-btn" data-path="flame">Flame Path</button>
-        </div>
+    <!-- 12 Screens -->
+    <section id="screen-home" class="screen active"></section>
+    <section id="screen-character" class="screen"></section>
+    <section id="screen-world" class="screen"></section>
+    <section id="screen-quests" class="screen"></section>
+    <section id="screen-play" class="screen">
+      <div style="margin-bottom:10px;">
+        <button class="btn btn-outline" data-nav="screen-quests">⬅️ Kembali ke Daftar Misi</button>
       </div>
-
-      <div class="combat-hud">
-        <div class="unit-box">
-          <div class="unit-header">
-            <span id="hero-title-txt">Lv.1 Shadow Shinobi</span>
-            <span id="hero-hp-txt">180/180 HP</span>
-          </div>
-          <div class="bar-track"><div class="bar-hp" id="hero-hp-bar" style="width:100%"></div></div>
-          <div class="bar-track"><div class="bar-mp" id="hero-mp-bar" style="width:100%"></div></div>
-          <div class="bar-track"><div class="bar-atb" id="hero-atb-bar" style="width:100%"></div></div>
-          <div class="bar-track"><div class="bar-xp" id="hero-xp-bar" style="width:0%"></div></div>
-        </div>
-
-        <div class="unit-box">
-          <div class="unit-header">
-            <span id="enemy-name-txt">Cartenon Stone Knight</span>
-            <span id="enemy-hp-txt">240/240 HP</span>
-          </div>
-          <div class="bar-track"><div class="bar-hp" id="enemy-hp-bar" style="width:100%"></div></div>
-          <div class="bar-track"><div class="bar-atb" id="enemy-atb-bar" style="width:25%"></div></div>
-        </div>
-      </div>
-
-      <canvas id="battle-canvas" width="1120" height="235" class="pixelated" style="width:100%;border-radius:8px;border:1px solid rgba(168,85,247,0.3);"></canvas>
-
-      <div class="skill-dock">
-        <button class="skill-btn" id="btn-strike">
-          <span class="skill-title">1. Twin Kunai Strike</span>
-          <span class="skill-meta">ATB 100 | +12 MP | Crit 25%</span>
-        </button>
-        <button class="skill-btn" id="btn-burst">
-          <span class="skill-title" id="title-burst">2. Shadow Crescent</span>
-          <span class="skill-meta" id="meta-burst">25 MP | CD 2t | Heavy</span>
-        </button>
-        <button class="skill-btn" id="btn-arise">
-          <span class="skill-title">3. Arise Shadow Knight</span>
-          <span class="skill-meta" id="meta-arise">35 MP + 1 Soul | Max 3</span>
-        </button>
-        <button class="skill-btn" id="btn-guard">
-          <span class="skill-title">4. Shadow Substitute</span>
-          <span class="skill-meta">+20 MP | -60% Next Hit</span>
-        </button>
-        <button class="skill-btn" id="btn-pill">
-          <span class="skill-title">5. Recovery Pill (<span id="pill-count">3</span>)</span>
-          <span class="skill-meta" id="meta-pill">+42% HP | CD 2t</span>
-        </button>
-        <button class="skill-btn" id="btn-reset">
-          <span class="skill-title">Reset Battle</span>
-          <span class="skill-meta">Restart Wave 1</span>
-        </button>
-      </div>
-
-      <div class="battle-log" id="battle-log">NecroQuest Anime Pixel v7 siap dimainkan!</div>
+      <div id="minigame-host"></div>
     </section>
+    <section id="screen-village" class="screen"></section>
+    <section id="screen-profile" class="screen"></section>
+    <section id="screen-inventory" class="screen"></section>
+    <section id="screen-book" class="screen"></section>
+    <section id="screen-achievements" class="screen"></section>
+    <section id="screen-parent" class="screen"></section>
+    <section id="screen-settings" class="screen"></section>
+  </div>
 
-    <!-- TAB 2: GACHA & ARMORY -->
-    <section class="panel tab-pane" id="tab-gacha">
-      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-        <div>
-          <h2>Gacha Summon & Armory Loadout</h2>
-          <small id="pity-txt">Pity Legendary/Mythic: 0/10 Summons</small>
-        </div>
-        <div class="gacha-controls">
-          <button class="action-sm" id="btn-gacha-1">1x Summon (200 Gold)</button>
-          <button class="action-sm" id="btn-gacha-10">10x Summon (1,800 Gold + 20 Crystal)</button>
-        </div>
-      </div>
-      <div class="inventory-grid" id="inventory-grid"></div>
-    </section>
-
-    <!-- TAB 3: DUNGEONS, QUESTS & SHOP -->
-    <section class="panel tab-pane" id="tab-quests">
-      <h2>Dungeon Stages</h2>
-      <div class="list-grid" id="dungeon-grid"></div>
-
-      <h2 style="margin-top:16px;">Daily & Milestone Quests</h2>
-      <div class="list-grid" id="quest-grid"></div>
-
-      <h2 style="margin-top:16px;">Supply Shop & Save Management</h2>
-      <div class="gacha-controls" style="margin-top:8px;">
-        <button class="action-sm" id="btn-buy-pill">Beli Recovery Pill (150 Gold)</button>
-        <button class="action-sm" id="btn-hard-reset" style="background:#B91C1C;border-color:#EF4444;">Reset Save Data</button>
-      </div>
-    </section>
-  </main>
-
-  <script type="module">
-    import { loadGameSheets } from "./js/asset-loader-v7.js";
-    import { ELEMENT_PATHS, DUNGEON_STAGES, NinjaSagaAnimeEngine } from "./js/ninjasaga-engine-v7.js";
-
-    const logEl = document.getElementById("battle-log");
-    function pushLog(msg) {
-      const line = document.createElement("div");
-      line.textContent = `> ${msg}`;
-      logEl.prepend(line);
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    const sheets = await loadGameSheets();
-    const canvas = document.getElementById("battle-canvas");
-    const engine = new NinjaSagaAnimeEngine(canvas, canvas.getContext("2d"), sheets, syncUI, pushLog);
-
-    document.querySelectorAll(".path-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".path-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        engine.setElementPath(btn.dataset.path);
-      });
-    });
-
-    function syncUI(st, totalAtk, quests) {
-      const ready = !st.gameOver && st.hero.atb >= 100;
-      const path = ELEMENT_PATHS[st.element] || ELEMENT_PATHS.shadow;
-
-      // Update live anime portrait in HUD header based on selected element path
-      const portraitEl = document.getElementById("hero-portrait");
-      portraitEl.style.backgroundPosition = `${path.spriteCol * -56}px ${path.spriteRow * -56}px`;
-      portraitEl.style.borderColor = path.accent;
-
-      document.getElementById("level-summary").textContent = `Lv.${st.level} Anime Shinobi · XP ${st.xp}/${st.xpNext} · Kills: ${st.stats.kills}`;
-      document.getElementById("gold-val").textContent = st.gold.toLocaleString();
-      document.getElementById("mana-val").textContent = st.manaCrystal;
-      document.getElementById("soul-val").textContent = st.souls;
-      document.getElementById("atk-val").textContent = `ATK ${totalAtk}`;
-      document.getElementById("guard-val").textContent = st.hero.guardTurns > 0 ? "Guard: Active" : "Guard: Off";
-      document.getElementById("btn-auto").textContent = `Auto-Battle: ${st.autoBattle ? "ON" : "OFF"}`;
-      document.getElementById("sound-txt").textContent = `SFX: ${engine.sfx.enabled ? "ON" : "OFF"}`;
-      document.getElementById("equip-summary").textContent = `Weapon: ${st.equipped.weapon?.name || "-"} | Jutsu: ${st.equipped.jutsu?.name || "-"}`;
-      document.getElementById("pity-txt").textContent = `Pity Legendary/Mythic: ${st.pityCounter}/10 Summons`;
-
-      document.getElementById("hero-title-txt").textContent = `Lv.${st.level} Anime Shinobi`;
-      document.getElementById("hero-hp-txt").textContent = `${st.hero.hp}/${st.hero.maxHp} HP`;
-      document.getElementById("hero-hp-bar").style.width = `${(st.hero.hp / st.hero.maxHp) * 100}%`;
-      document.getElementById("hero-mp-bar").style.width = `${(st.hero.mp / st.hero.maxMp) * 100}%`;
-      document.getElementById("hero-atb-bar").style.width = `${st.hero.atb}%`;
-      document.getElementById("hero-xp-bar").style.width = `${Math.min(100, (st.xp / st.xpNext) * 100)}%`;
-
-      document.getElementById("enemy-name-txt").textContent = st.enemy.name;
-      document.getElementById("enemy-hp-txt").textContent = `${st.enemy.hp}/${st.enemy.maxHp} HP`;
-      document.getElementById("enemy-hp-bar").style.width = `${(st.enemy.hp / st.enemy.maxHp) * 100}%`;
-      document.getElementById("enemy-atb-bar").style.width = `${Math.min(100, st.enemy.atb)}%`;
-
-      document.getElementById("title-burst").textContent = `2. ${path.burstName}`;
-      document.getElementById("pill-count").textContent = st.potions;
-      document.getElementById("btn-strike").disabled = !ready;
-      document.getElementById("btn-burst").disabled = !ready || st.hero.mp < 25 || st.cooldowns.shadowBurst > 0;
-      document.getElementById("btn-arise").disabled = !ready || st.hero.mp < 35 || st.souls <= 0 || st.shadows.length >= 3 || st.cooldowns.arise > 0;
-      document.getElementById("btn-guard").disabled = !ready;
-      document.getElementById("btn-pill").disabled = !ready || st.potions <= 0 || st.cooldowns.potion > 0;
-
-      document.getElementById("meta-burst").textContent = st.cooldowns.shadowBurst > 0 ? `CD ${st.cooldowns.shadowBurst}t` : "25 MP | CD 2t | Heavy";
-      document.getElementById("meta-arise").textContent = st.cooldowns.arise > 0 ? `CD ${st.cooldowns.arise}t` : `35 MP + 1 Soul (${st.shadows.length}/3)`;
-      document.getElementById("meta-pill").textContent = st.cooldowns.potion > 0 ? `CD ${st.cooldowns.potion}t` : "+42% HP | CD 2t";
-
-      // Render Inventory
-      const grid = document.getElementById("inventory-grid");
-      grid.innerHTML = "";
-      st.inventory.forEach((item) => {
-        const isEq = st.equipped[item.slot]?.uid === item.uid;
-        const rCol = (item.rarityIdx % 3) * -64;
-        const rRow = Math.floor(item.rarityIdx / 3) * -64;
-        const gCol = (item.iconIdx % 4) * -64;
-        const gRow = Math.floor(item.iconIdx / 4) * -64;
-        const card = document.createElement("div");
-        card.className = "gear-card";
-        card.innerHTML = `
-          <div class="gear-top">
-            <div class="icon-stack">
-              <div class="gear-sprite-layer pixelated" style="background-position:${gCol}px ${gRow}px;"></div>
-              <div class="rarity-frame-layer pixelated" style="background-position:${rCol}px ${rRow}px;"></div>
-            </div>
-            <div>
-              <div class="gear-name">${item.name}</div>
-              <div class="gear-sub">${item.rarity.toUpperCase()} · ${item.slot.toUpperCase()} · +${item.atk} ATK</div>
-            </div>
-          </div>
-          <div class="card-actions">
-            <button class="equip-btn ${isEq ? "equipped" : ""}">${isEq ? "EQUIPPED" : "EQUIP"}</button>
-            ${isEq ? "" : `<button class="salvage-btn">SALVAGE</button>`}
-          </div>
-        `;
-        card.querySelector(".equip-btn").addEventListener("click", () => engine.equipItem(item.uid));
-        const salvBtn = card.querySelector(".salvage-btn");
-        if (salvBtn) salvBtn.addEventListener("click", () => engine.salvageItem(item.uid));
-        grid.appendChild(card);
-      });
-
-      // Render Dungeons
-      const dGrid = document.getElementById("dungeon-grid");
-      dGrid.innerHTML = "";
-      DUNGEON_STAGES.forEach((dg, idx) => {
-        const active = st.dungeonIdx === idx;
-        const dCard = document.createElement("div");
-        dCard.className = "quest-card";
-        dCard.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>${dg.name}</strong>
-            <span class="badge">${dg.rank} · ${dg.goldMult}x Gold</span>
-          </div>
-          <button class="action-sm" style="margin-top:4px;">${active ? "Sedang Aktif" : "Masuk Dungeon"}</button>
-        `;
-        dCard.querySelector("button").addEventListener("click", () => engine.setDungeonStage(idx));
-        dGrid.appendChild(dCard);
-      });
-
-      // Render Quests
-      const qGrid = document.getElementById("quest-grid");
-      qGrid.innerHTML = "";
-      quests.forEach((q) => {
-        const claimed = !!st.claimedQuests[q.id];
-        const done = q.progress >= q.target;
-        const qCard = document.createElement("div");
-        qCard.className = "quest-card";
-        qCard.innerHTML = `
-          <div style="display:flex;justify-content:space-between;">
-            <strong>${q.title}</strong>
-            <span class="badge">${q.progress}/${q.target}</span>
-          </div>
-          <small style="color:#A1A1AA;">${q.desc} (${q.rewardText})</small>
-          <button class="action-sm" ${claimed || !done ? "disabled" : ""}>${claimed ? "CLAIMED" : done ? "CLAIM REWARD" : "IN PROGRESS"}</button>
-        `;
-        qCard.querySelector("button").addEventListener("click", () => engine.claimQuest(q.id));
-        qGrid.appendChild(qCard);
-      });
-    }
-
-    document.getElementById("btn-strike").addEventListener("click", () => engine.basicStrike());
-    document.getElementById("btn-burst").addEventListener("click", () => engine.elementBurstSkill());
-    document.getElementById("btn-arise").addEventListener("click", () => engine.ariseShadowAlly());
-    document.getElementById("btn-guard").addEventListener("click", () => engine.substituteGuard());
-    document.getElementById("btn-pill").addEventListener("click", () => engine.useHealingPill());
-    document.getElementById("btn-reset").addEventListener("click", () => engine.resetBattle());
-    document.getElementById("btn-auto").addEventListener("click", () => engine.toggleAutoBattle());
-    document.getElementById("btn-sound").addEventListener("click", () => engine.toggleSound());
-    document.getElementById("btn-save").addEventListener("click", () => engine.saveGame(false));
-    document.getElementById("btn-gacha-1").addEventListener("click", () => engine.rollGacha(1));
-    document.getElementById("btn-gacha-10").addEventListener("click", () => engine.rollGacha(10));
-    document.getElementById("btn-buy-pill").addEventListener("click", () => engine.buyPotion());
-    document.getElementById("btn-hard-reset").addEventListener("click", () => engine.hardResetSave());
-  </script>
+  <script type="module" src="./js/main.js"></script>
 </body>
 </html>
