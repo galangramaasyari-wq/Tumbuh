@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tumbuh Cilik — Game Edukasi Interaktif Anak</title>
+  <link rel="stylesheet" href="css/kids-theme.css" />
+  <link rel="stylesheet" href="css/kids-ui.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top HUD Ramah Anak -->
+    <header class="top-hud">
+      <div class="brand-pill">
+        <span>🌱</span>
+        <span>Tumbuh Cilik</span>
+      </div>
+
+      <div class="star-counter" title="Total Bintang yang Dikumpulkan">
+        <span>⭐</span>
+        <span id="star-count">0</span>
+        <span>Bintang</span>
+      </div>
+
+      <div class="hud-buttons">
+        <button class="chunky-btn purple" id="btn-stickers">🏅 Buku Stiker</button>
+        <button class="chunky-btn blue" id="btn-audio">🔊 Suara</button>
+        <button class="chunky-btn orange" id="btn-home" style="display:none;">🏠 Menu</button>
+      </div>
+    </header>
+
+    <!-- Layar Utama: Pilih Dunia Belajar -->
+    <main class="screen active" id="home-screen">
+      <div class="hero-banner">
+        <div class="hero-card">
+          <h1>Ayo Bermain & Belajar Bersama! 🌈</h1>
+          <p>Pilih petualangan serimu di bawah ini dan kumpulkan semua stiker bintang!</p>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <div class="mode-card" data-mode="counting">
+          <span class="mode-emoji">🍎</span>
+          <div class="mode-title">Berhitung & Panen Kebun</div>
+          <div class="mode-desc">Sentuh buah dan hewan untuk belajar berhitung 1–10 secara interaktif.</div>
+          <button class="chunky-btn green">Mainkan ▶</button>
+        </div>
+
+        <div class="mode-card" data-mode="nature_story">
+          <span class="mode-emoji">🦋</span>
+          <div class="mode-title">Cerita Sains & Alam</div>
+          <div class="mode-desc">Kenali proses tumbuhnya tanaman, lebah madu, dan kupu-kupu.</div>
+          <button class="chunky-btn blue">Mainkan ▶</button>
+        </div>
+
+        <div class="mode-card" data-mode="logic_sequence">
+          <span class="mode-emoji">🤖</span>
+          <div class="mode-title">Logika & Coding Cilik</div>
+          <div class="mode-desc">Susun urutan langkah dan pola warna untuk melatih logika anak.</div>
+          <button class="chunky-btn orange">Mainkan ▶</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Layar Permainan Interaktif -->
+    <section class="screen" id="game-screen">
+      <div class="stage-header">
+        <span class="brand-pill" id="stage-badge">🍎 Berhitung</span>
+        <span class="star-counter" id="level-progress" style="background:#eef8ff; border-color:#90cdf4; color:#2b6cb0;">Tantangan 1</span>
+      </div>
+
+      <div class="voice-prompt-box">
+        <div class="prompt-text" id="prompt-text">Memuat pertanyaan...</div>
+        <button class="chunky-btn blue" id="btn-speak" title="Dengarkan Suara Pertanyaan">🔊 Dengar</button>
+      </div>
+
+      <div class="interactive-arena" id="interactive-arena"></div>
+      <div class="celebration-toast" id="celebration-toast"></div>
+    </section>
+  </div>
+
+  <!-- Modal Koleksi Buku Stiker -->
+  <div class="modal-backdrop" id="sticker-modal">
+    <div class="sticker-book-card">
+      <h2 style="color:#d97706;">🏅 Buku Stiker & Prestasi Anak</h2>
+      <p style="color:#64748b; font-size:0.9rem; margin-top:4px;">Selesaikan tantangan untuk membuka semua stiker!</p>
+      <div class="sticker-grid" id="sticker-grid"></div>
+      <button class="chunky-btn green" id="btn-close-stickers">Tutup Buku Stiker ✓</button>
+    </div>
+  </div>
+
+  <script src="js/kids-audio.js"></script>
+  <script src="js/edu-curriculum.js"></script>
+  <script src="js/kids-game-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,367 @@
+.app-shell {
+  background: var(--card-bg);
+  border: 5px solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 18px 40px rgba(44, 62, 80, 0.15);
+  width: 100%;
+  max-width: 860px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Bar Anak: Bintang, Usia/Level, Suara, Buku Stiker */
+.top-hud {
+  background: #f4fbff;
+  padding: 12px 20px;
+  border-bottom: 4px dashed var(--card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #27ae60;
+}
+
+.star-counter {
+  background: #fff8d6;
+  border: 3px solid #ffd93d;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: #b7791f;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Chunky 3D Tactile Buttons */
+.chunky-btn {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chunky-btn:active {
+  transform: translateY(4px);
+}
+
+.chunky-btn.green {
+  background: var(--btn-green);
+  box-shadow: 0 5px 0 var(--btn-green-shadow);
+}
+
+.chunky-btn.blue {
+  background: var(--btn-blue);
+  box-shadow: 0 5px 0 var(--btn-blue-shadow);
+}
+
+.chunky-btn.orange {
+  background: var(--btn-orange);
+  box-shadow: 0 5px 0 var(--btn-orange-shadow);
+}
+
+.chunky-btn.purple {
+  background: var(--btn-purple);
+  box-shadow: 0 5px 0 var(--btn-purple-shadow);
+}
+
+/* Screen Containers */
+.screen {
+  display: none;
+  padding: 20px;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* Home Hub: Pilih Petualangan Belajar */
+.hero-banner {
+  background: url('../assets/scenes/kebun_belajar.svg') center/cover no-repeat;
+  border-radius: var(--radius-lg);
+  border: 4px solid #b8e994;
+  padding: 24px 20px;
+  text-align: center;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+.hero-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 20px;
+  padding: 16px 20px;
+  display: inline-block;
+  max-width: 540px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.hero-card h1 {
+  font-size: 1.55rem;
+  color: #218c74;
+  margin-bottom: 6px;
+}
+
+.hero-card p {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.mode-card {
+  background: #f9fcff;
+  border: 4px solid #d6eeff;
+  border-radius: 22px;
+  padding: 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+  border-color: #74b9ff;
+}
+
+.mode-emoji {
+  font-size: 3.1rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.mode-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+  color: var(--text-dark);
+}
+
+.mode-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* Game Stage */
+.stage-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.voice-prompt-box {
+  background: #fff9e6;
+  border: 3px solid #ffeaa7;
+  border-radius: 20px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.prompt-text {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #2d3436;
+}
+
+.interactive-arena {
+  background: #f2fbff;
+  border: 4px dashed #bae1ff;
+  border-radius: 22px;
+  min-height: 250px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* Visual Counting Objects & Drag/Tap Cards */
+.objects-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  font-size: 3rem;
+}
+
+.count-item {
+  cursor: pointer;
+  transition: transform 0.15s;
+  user-select: none;
+  padding: 6px;
+  border-radius: 16px;
+}
+
+.count-item.tapped {
+  transform: scale(1.22) rotate(-6deg);
+  background: #dff9fb;
+}
+
+.options-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.answer-tile {
+  background: #ffffff;
+  border: 4px solid #a3d8ff;
+  box-shadow: 0 6px 0 #7ec4f8;
+  border-radius: 20px;
+  padding: 14px 24px;
+  min-width: 110px;
+  font-family: inherit;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: transform 0.1s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.answer-tile:active {
+  transform: translateY(4px);
+}
+
+.answer-tile.correct {
+  background: #d4f8e8;
+  border-color: #2ecc71;
+  box-shadow: 0 6px 0 #219653;
+}
+
+.answer-tile.wrong {
+  background: #ffe3e3;
+  border-color: #ff7675;
+  box-shadow: 0 6px 0 #d63031;
+}
+
+/* Sequence Coding Blocks (Lightbot / Scratch Jr style) */
+.sequence-slots {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 64px;
+  background: #ffffff;
+  border: 3px solid #cbe7ff;
+  border-radius: 18px;
+  padding: 10px 16px;
+  width: 100%;
+  max-width: 540px;
+}
+
+.seq-step {
+  background: #e3f2fd;
+  border: 2px solid #64b5f6;
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Confetti / Celebration Banner */
+.celebration-toast {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #218c74;
+  min-height: 32px;
+  margin-top: 10px;
+}
+
+/* Sticker Book Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.55);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 99;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.sticker-book-card {
+  background: #fffdf5;
+  border: 5px solid #ffd93d;
+  border-radius: 26px;
+  max-width: 560px;
+  width: 100%;
+  padding: 22px;
+  text-align: center;
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.sticker-slot {
+  background: #f4f6f8;
+  border: 3px dashed #cbd5e1;
+  border-radius: 18px;
+  padding: 14px 8px;
+  opacity: 0.5;
+}
+
+.sticker-slot.unlocked {
+  background: #fff9db;
+  border: 3px solid #ffd93d;
+  opacity: 1;
+}
+
+.sticker-slot span {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 4px;
+}

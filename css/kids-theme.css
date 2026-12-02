@@ -1,0 +1,36 @@
+:root {
+  --bg-sky: #dff6ff;
+  --card-bg: #ffffff;
+  --card-border: #bfe6ff;
+  --text-dark: #2c3e50;
+  --text-muted: #5f7387;
+  --btn-green: #2ecc71;
+  --btn-green-shadow: #219653;
+  --btn-blue: #3498db;
+  --btn-blue-shadow: #217dbb;
+  --btn-orange: #ff9f43;
+  --btn-orange-shadow: #d97b24;
+  --btn-purple: #9b59b6;
+  --btn-purple-shadow: #763c8f;
+  --gold-star: #ffd93d;
+  --radius-xl: 26px;
+  --radius-lg: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: linear-gradient(180deg, #b8ebff 0%, #e8f9e9 100%);
+  color: var(--text-dark);
+  font-family: 'Comic Sans MS', 'Trebuchet MS', 'Rounded Mplus 1c', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px;
+}
