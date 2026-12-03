@@ -1,0 +1,228 @@
+"warna": {
+    "title": "🎨 Dunia Warna",
+    "emoji": "🎨",
+    "btnColor": "red",
+    "desc": "Kenali 20 kartu warna lengkap beserta contoh benda dan kombinasi warnanya.",
+    "levels": [
+      {
+        "id": 1,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Merah",
+        "exampleText": "Contoh benda: Apel, Stroberi, dan Mobil Pemadam.",
+        "comboText": "Kombinasi warna: Merah + Kuning = Oranye; Merah + Putih = Merah Muda.",
+        "prompt": "Ini warna Merah! Contohnya Apel. Campuran Merah dan Kuning menjadi Oranye.",
+        "emoji": "🍎",
+        "swatch": "#ef4444"
+      },
+      {
+        "id": 2,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Kuning",
+        "exampleText": "Contoh benda: Pisang, Matahari, dan Bintang.",
+        "comboText": "Kombinasi warna: Kuning + Merah = Oranye; Kuning + Biru = Hijau.",
+        "prompt": "Ini warna Kuning! Contohnya Pisang. Campuran Kuning dan Biru menjadi Hijau.",
+        "emoji": "🍌",
+        "swatch": "#facc15"
+      },
+      {
+        "id": 3,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Biru",
+        "exampleText": "Contoh benda: Laut, Langit cerah, dan Paus.",
+        "comboText": "Kombinasi warna: Biru + Kuning = Hijau; Biru + Merah = Ungu.",
+        "prompt": "Ini warna Biru! Contohnya Laut. Campuran Biru dan Merah menjadi Ungu.",
+        "emoji": "🐳",
+        "swatch": "#38bdf8"
+      },
+      {
+        "id": 4,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Hijau",
+        "exampleText": "Contoh benda: Daun, Rumput, dan Katak.",
+        "comboText": "Kombinasi warna: Biru + Kuning = Hijau; Hijau + Putih = Hijau Muda.",
+        "prompt": "Ini warna Hijau! Contohnya Daun. Hijau berasal dari campuran Biru dan Kuning.",
+        "emoji": "🍃",
+        "swatch": "#22c55e"
+      },
+      {
+        "id": 5,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Oranye",
+        "exampleText": "Contoh benda: Jeruk, Wortel, dan Bola Basket.",
+        "comboText": "Kombinasi warna: Merah + Kuning = Oranye.",
+        "prompt": "Ini warna Oranye! Contohnya Jeruk. Oranye berasal dari campuran Merah dan Kuning.",
+        "emoji": "🍊",
+        "swatch": "#fb923c"
+      },
+      {
+        "id": 6,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Ungu",
+        "exampleText": "Contoh benda: Anggur, Terong, dan Balon Ungu.",
+        "comboText": "Kombinasi warna: Merah + Biru = Ungu.",
+        "prompt": "Ini warna Ungu! Contohnya Anggur. Ungu berasal dari campuran Merah dan Biru.",
+        "emoji": "🍇",
+        "swatch": "#a855f7"
+      },
+      {
+        "id": 7,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Merah Muda",
+        "exampleText": "Contoh benda: Bunga Sakura, Flamingo, dan Permen Kapas.",
+        "comboText": "Kombinasi warna: Merah + Putih = Merah Muda.",
+        "prompt": "Ini warna Merah Muda! Contohnya Bunga. Merah Muda berasal dari campuran Merah dan Putih.",
+        "emoji": "🌸",
+        "swatch": "#f472b6"
+      },
+      {
+        "id": 8,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Cokelat",
+        "exampleText": "Contoh benda: Boneka Beruang, Batang Kayu, dan Cokelat.",
+        "comboText": "Kombinasi warna: Merah + Kuning + Biru (atau Oranye + Biru).",
+        "prompt": "Ini warna Cokelat! Contohnya Beruang. Cokelat bisa terbentuk dari paduan warna dasar.",
+        "emoji": "🧸",
+        "swatch": "#92400e"
+      },
+      {
+        "id": 9,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Putih",
+        "exampleText": "Contoh benda: Awan, Susu, dan Kelinci Putih.",
+        "comboText": "Kombinasi warna: Putih mencerahkan warna lain, seperti Putih + Merah = Merah Muda.",
+        "prompt": "Ini warna Putih! Contohnya Awan. Putih membuat warna lain tampak lebih cerah.",
+        "emoji": "☁️",
+        "swatch": "#f8fafc"
+      },
+      {
+        "id": 10,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Hitam",
+        "exampleText": "Contoh benda: Roda Mobil, Langit Malam, dan Kucing Hitam.",
+        "comboText": "Kombinasi warna: Hitam + Putih = Abu-Abu.",
+        "prompt": "Ini warna Hitam! Contohnya Roda Mobil. Campuran Hitam dan Putih menjadi Abu-abu.",
+        "emoji": "🛞",
+        "swatch": "#1e293b"
+      },
+      {
+        "id": 11,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Abu-abu",
+        "exampleText": "Contoh benda: Gajah, Batu Kali, dan Awan Mendung.",
+        "comboText": "Kombinasi warna: Hitam + Putih = Abu-abu.",
+        "prompt": "Ini warna Abu-abu! Contohnya Gajah. Abu-abu berasal dari campuran Hitam dan Putih.",
+        "emoji": "🐘",
+        "swatch": "#94a3b8"
+      },
+      {
+        "id": 12,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Emas",
+        "exampleText": "Contoh benda: Mahkota, Medali Emas, dan Piala.",
+        "comboText": "Kombinasi warna: Kuning + sedikit Oranye atau Cokelat hangat.",
+        "prompt": "Ini warna Emas! Contohnya Mahkota. Emas tampak berkilau seperti perpaduan Kuning hangat.",
+        "emoji": "👑",
+        "swatch": "#eab308"
+      },
+      {
+        "id": 13,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Turkis",
+        "exampleText": "Contoh benda: Air Laut Dangkal, Kolam Jernih, dan Batu Pirus.",
+        "comboText": "Kombinasi warna: Biru + Hijau (lebih dominan Biru-kehijauan cerah).",
+        "prompt": "Ini warna Turkis! Contohnya Air Kolam Jernih. Turkis adalah perpaduan Biru dan Hijau.",
+        "emoji": "🌊",
+        "swatch": "#06b6d4"
+      },
+      {
+        "id": 14,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Magenta",
+        "exampleText": "Contoh benda: Bunga Anggrek Cerah, Tulip, dan Pita Kado.",
+        "comboText": "Kombinasi warna: Merah Keunguan + Merah Muda cerah.",
+        "prompt": "Ini warna Magenta! Contohnya Bunga Anggrek. Magenta tampil cerah di antara Merah dan Ungu.",
+        "emoji": "🌷",
+        "swatch": "#d946ef"
+      },
+      {
+        "id": 15,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Lime",
+        "exampleText": "Contoh benda: Jeruk Nipis, Apel Hijau Muda, dan Daun Muda.",
+        "comboText": "Kombinasi warna: Kuning + Hijau.",
+        "prompt": "Ini warna Lime! Contohnya Apel Hijau. Lime berasal dari campuran Kuning dan Hijau.",
+        "emoji": "🍏",
+        "swatch": "#84cc16"
+      },
+      {
+        "id": 16,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Indigo",
+        "exampleText": "Contoh benda: Langit Senja, Malam Berbintang, dan Jeans Gelap.",
+        "comboText": "Kombinasi warna: Biru Tua + Ungu.",
+        "prompt": "Ini warna Indigo! Contohnya Langit Senja. Indigo berada di antara Biru dan Ungu.",
+        "emoji": "🌌",
+        "swatch": "#4f46e5"
+      },
+      {
+        "id": 17,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Coral",
+        "exampleText": "Contoh benda: Kerang Laut, Terumbu Karang, dan Bunga Coral.",
+        "comboText": "Kombinasi warna: Oranye + Merah Muda.",
+        "prompt": "Ini warna Coral! Contohnya Kerang Laut. Coral adalah perpaduan lembut Oranye dan Merah Muda.",
+        "emoji": "🐚",
+        "swatch": "#f87171"
+      },
+      {
+        "id": 18,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Krem",
+        "exampleText": "Contoh benda: Roti Hangat, Pasir Pantai, dan Susu Hangat.",
+        "comboText": "Kombinasi warna: Putih + sedikit Kuning atau Cokelat muda.",
+        "prompt": "Ini warna Krem! Contohnya Roti Hangat. Krem tampak lembut dari paduan Putih dan Kuning muda.",
+        "emoji": "🥐",
+        "swatch": "#fde68a"
+      },
+      {
+        "id": 19,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Zaitun",
+        "exampleText": "Contoh benda: Buah Zaitun, Daun Zaitun, dan Topi Rimba.",
+        "comboText": "Kombinasi warna: Hijau + sedikit Cokelat atau Abu-abu.",
+        "prompt": "Ini warna Zaitun! Contohnya Buah Zaitun. Zaitun adalah hijau hangat yang berpadu sedikit Cokelat.",
+        "emoji": "🫒",
+        "swatch": "#65a30d"
+      },
+      {
+        "id": 20,
+        "diff": "Perkenalan",
+        "introOnly": true,
+        "colorName": "Perunggu",
+        "exampleText": "Contoh benda: Medali Perunggu, Patung Logam, dan Koin Tua.",
+        "comboText": "Kombinasi warna: Cokelat + Oranye kemerahan atau Emas gelap.",
+        "prompt": "Ini warna Perunggu! Contohnya Medali Perunggu. Perunggu memadukan nuansa Cokelat dan Oranye hangat.",
+        "emoji": "🥉",
+        "swatch": "#b45309"
+      }
+    ]
+  },
