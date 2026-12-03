@@ -1,5 +1,3 @@
-2. `js/paud-audio.js`
-
 ```javascript
 class PaudAudioEngine {
   constructor() {
