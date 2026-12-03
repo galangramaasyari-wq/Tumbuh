@@ -1,4 +1,4 @@
-const CACHE = 'tumbuh-paud-v9';
+const CACHE = 'tumbuh-paud-v10';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './css/paud-theme.css', './css/paud-ui.css',
@@ -22,7 +22,6 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Audio murattal & API Al-Qur'an: selalu langsung ke jaringan
   if (url.hostname.includes('everyayah.com') || url.hostname.includes('alquran.cloud')) return;
   e.respondWith(
     caches.match(req).then((hit) => {
