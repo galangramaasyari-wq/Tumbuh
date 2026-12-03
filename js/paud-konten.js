@@ -1,7 +1,10 @@
+### 3. `js/paud-konten.js` (Lengkap dari Awal hingga Akhir)
+
+```javascript
 /* =========================================================
-   TUMBUH PAUD v10 — ISI MATERI "KENALAN & BERMAIN"
+   TUMBUH PAUD v11 — ISI MATERI "KENALAN & BERMAIN"
    Tanpa soal. Setiap kartu: nama + contoh + fakta singkat + suara.
-   Skema kartu: { id, name, chip, visual (html), line, say, ex:[[emoji,teks]], facts:[[ikon,judul,teks]] }
+   Skema kartu: { id, name, chip, visual (html), line, say, ex:[[emoji,teks]], facts:[[ikon,judul,teks]], audio? }
    ========================================================= */
 
 /* ---------- Pembantu kecil ---------- */
@@ -370,20 +373,50 @@ const KEBIASAAN_DATA = [
    11. HURUF HIJAIYAH, HARAKAT, SUKU KATA
    ========================================================= */
 const HIJAIYAH_DATA = [
-  ['ا', 'Alif', 'a'], ['ب', 'Ba', 'ba'], ['ت', 'Ta', 'ta'], ['ث', 'Tsa', 'tsa'], ['ج', 'Jim', 'ja'], ['ح', 'Ha', 'ha'], ['خ', 'Kho', 'kha'],
-  ['د', 'Dal', 'da'], ['ذ', 'Dzal', 'dza'], ['ر', 'Ra', 'ra'], ['ز', 'Zai', 'za'], ['س', 'Sin', 'sa'], ['ش', 'Syin', 'sya'], ['ص', 'Shad', 'sha'],
-  ['ض', 'Dhad', 'dha'], ['ط', 'Tha', 'tha'], ['ظ', 'Zha', 'zha'], ['ع', 'Ain', "'a"], ['غ', 'Ghain', 'gha'], ['ف', 'Fa', 'fa'], ['ق', 'Qaf', 'qa'],
-  ['ك', 'Kaf', 'ka'], ['ل', 'Lam', 'la'], ['م', 'Mim', 'ma'], ['ن', 'Nun', 'na'], ['و', 'Wawu', 'wa'], ['ه', 'Ha (kecil)', 'ha'], ['ي', 'Ya', 'ya']
+  ['ا', 'Alif', 'a', 'sounds/1_alif.mp3'],
+  ['ب', 'Ba', 'ba', 'sounds/2_baa.mp3'],
+  ['ت', 'Ta', 'ta', 'sounds/3_taa.mp3'],
+  ['ث', 'Tsa', 'tsa', 'sounds/4_thaa.mp3'],
+  ['ج', 'Jim', 'ja', 'sounds/5_jeem.mp3'],
+  ['ح', 'Ha', 'ha', 'sounds/6_haa.mp3'],
+  ['خ', 'Kho', 'kha', 'sounds/7_khaa.mp3'],
+  ['د', 'Dal', 'da', 'sounds/8_daal.mp3'],
+  ['ذ', 'Dzal', 'dza', 'sounds/9_zaal.mp3'],
+  ['ر', 'Ra', 'ra', 'sounds/10_raa.mp3'],
+  ['ز', 'Zai', 'za', 'sounds/11_zaa.mp3'],
+  ['س', 'Sin', 'sa', 'sounds/12_seen.mp3'],
+  ['ش', 'Syin', 'sya', 'sounds/13_sheen.mp3'],
+  ['ص', 'Shad', 'sha', 'sounds/14_saad.mp3'],
+  ['ض', 'Dhad', 'dha', 'sounds/15_daad.mp3'],
+  ['ط', 'Tha', 'tha', 'sounds/16_taah.mp3'],
+  ['ظ', 'Zha', 'zha', 'sounds/17_zhaa.mp3'],
+  ['ع', 'Ain', "'a", 'sounds/18_ain.mp3'],
+  ['غ', 'Ghain', 'gha', 'sounds/19_ghain.mp3'],
+  ['ف', 'Fa', 'fa', 'sounds/20_faa.mp3'],
+  ['ق', 'Qaf', 'qa', 'sounds/21_qaaf.mp3'],
+  ['ك', 'Kaf', 'ka', 'sounds/22_kaaf.mp3'],
+  ['ل', 'Lam', 'la', 'sounds/23_laam.mp3'],
+  ['م', 'Mim', 'ma', 'sounds/24_meem.mp3'],
+  ['ن', 'Nun', 'na', 'sounds/25_noon.mp3'],
+  ['ه', 'Ha (kecil)', 'ha', 'sounds/26_haah.mp3'],
+  ['و', 'Wawu', 'wa', 'sounds/27_waw.mp3'],
+  ['ء', 'Hamzah', 'a', 'sounds/28_hamzah.mp3'],
+  ['لا', 'Lam Alif', 'laa', 'sounds/29_laaa.mp3'],
+  ['ي', 'Ya', 'ya', 'sounds/30_yaa.mp3']
 ];
-const hijaiyahCards = HIJAIYAH_DATA.map(([ar, nama], i) => ({
+const hijaiyahCards = HIJAIYAH_DATA.map(([ar, nama, _stem, audio], i) => ({
   id: nama.toLowerCase().replace(/[^a-z]+/g, '-') + '-' + (i + 1),
   name: nama,
+  audio,
   chip: `<span class="chip-arab">${ar}</span>`,
   visual: `<div class="vis-arab">${ar}</div>`,
   line: `Huruf Hijaiyah ke-${i + 1}: ${nama}`,
   say: `Ini huruf Hijaiyah ke-${i + 1}. Namanya ${nama.replace(/\(.*\)/, '')}.`,
   ex: [],
-  facts: [['🔢', 'Urutan', `Huruf ke-${i + 1} dari 28 huruf Hijaiyah.`], ['📖', 'Cara membaca', 'Huruf Arab dibaca dari kanan ke kiri.']]
+  facts: [
+    ['🔢', 'Urutan', `Huruf ke-${i + 1} dari ${HIJAIYAH_DATA.length} huruf Hijaiyah.`],
+    ['📖', 'Cara membaca', 'Huruf Arab dibaca dari kanan ke kiri.']
+  ]
 }));
 
 const HARAKAT_DATA = [
@@ -406,7 +439,8 @@ const harakatCards = HARAKAT_DATA.map(([nama, ar, lat, letak, bunyi]) => ({
 
 const SUKUKATA_CARDS = (() => {
   const FATHAH = '\u064E', KASRAH = '\u0650', DHAMMAH = '\u064F';
-  return HIJAIYAH_DATA.slice(1).map(([ar, nama, stem], i) => {
+  const hurufSuku = HIJAIYAH_DATA.slice(1, 27).concat(HIJAIYAH_DATA.slice(29));
+  return hurufSuku.map(([ar, nama, stem], i) => {
     const base = stem.endsWith('a') ? stem.slice(0, -1) : stem;
     const a = base + 'a', ii = base + 'i', u = base + 'u';
     const glyphs = [ar + FATHAH, ar + KASRAH, ar + DHAMMAH];
@@ -506,3 +540,6 @@ const PAUD_WORLDS = [
     sections: [{ key: 'quran', label: '📗 Murattal', type: 'quran' }]
   }
 ];
+```[cite: 10]
+
+---
