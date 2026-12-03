@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Tumbuh PAUD Ceria v9 — 11 Dunia Belajar, Puzzle Hewan & Juz 30</title>
+  <title>Tumbuh PAUD Ceria v10 — Dunia Eksplorasi & Perkenalan Anak PAUD</title>
   <meta name="theme-color" content="#38bdf8" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
@@ -17,10 +17,10 @@
   <main class="app-shell">
     <!-- Top HUD -->
     <header class="top-hud">
-      <div class="brand-pill">🌱 Tumbuh PAUD Ceria <span style="font-size:0.78rem; background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:999px;">v9</span></div>
+      <div class="brand-pill">🌱 Tumbuh PAUD Ceria <span style="font-size:0.78rem; background:#dcfce7; color:#15803d; padding:2px 8px; border-radius:999px;">v10</span></div>
       <div class="hud-stats">
-        <div class="star-counter" aria-label="Bintang terkumpul">⭐ <span id="starCount">0</span> Bintang</div>
-        <div class="star-counter" style="background:#f0fdf4; border-color:#86efac; color:#166534;" title="Gelar Anak Hebat">🏅 <span id="rankTitle">Bintang Kecil</span></div>
+        <div class="star-counter" aria-label="Bintang eksplorasi">⭐ <span id="starCount">0</span> Bintang</div>
+        <div class="star-counter" style="background:#f0fdf4; border-color:#86efac; color:#166534;">🏅 <span id="rankTitle">Penjelajah Kecil</span></div>
       </div>
       <div class="hud-buttons">
         <button id="btnBackHub" class="chunky-btn orange small" style="display:none;">🏠 Pilih Dunia</button>
@@ -34,57 +34,47 @@
     <section id="hubScreen" class="screen active">
       <div class="hero-banner">
         <div class="hero-card">
-          <h1>Halo Anak Hebat! Mau Belajar Apa Hari Ini? 🎈</h1>
-          <p>Jelajahi 11 Dunia Bermain Edukatif: Puzzle Potong Hewan SVG Tanpa Batas, Mejikuhibiniu, 10 Dunia Tematik (50 Level), dan Hafalan Juz 30 Lengkap!</p>
+          <h1>Halo Anak Hebat! Ayo Jelajahi Dunia Belajar 🎈</h1>
+          <p>Sentuh gambar, warna, huruf, angka, hewan, bentuk, dan ayat suci untuk mendengar suaranya — tanpa soal, tanpa takut salah!</p>
         </div>
       </div>
 
-      <!-- Filter Kategori Dunia -->
       <div class="hub-toolbar">
         <div class="category-pills" id="hubCategoryPills">
-          <button class="cat-pill active" data-cat="all">🌟 Semua Dunia (11)</button>
-          <button class="cat-pill" data-cat="kreatif">🧩 Kreatif & Logika</button>
+          <button class="cat-pill active" data-cat="all">🌟 Semua Dunia (9)</button>
           <button class="cat-pill" data-cat="dasar">🎨 Dasar PAUD</button>
+          <button class="cat-pill" data-cat="kreatif">🦁 Hewan & Kebiasaan</button>
           <button class="cat-pill" data-cat="islami">🕌 Islami & Al-Qur'an</button>
         </div>
-        <div style="font-size:0.86rem; font-weight:800; color:#0f766e;" id="hubTotalProgress">Total Bintang: 0 ⭐</div>
+        <div style="font-size:0.86rem; font-weight:800; color:#0f766e;" id="hubTotalProgress">Bintang Eksplorasi: 0 ⭐</div>
       </div>
 
       <div id="worldGrid" class="world-grid"></div>
     </section>
 
-    <!-- Screen 2: Interactive Stage -->
+    <!-- Screen 2: Interactive Exploration Stage -->
     <section id="stageScreen" class="screen">
       <div class="stage-header">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <span id="stageBadge" class="star-counter">🎨 Dunia Warna • Level 1</span>
-          <span id="diffBadge" class="diff-pill diff-easy">Tahap: Mudah</span>
+          <span id="stageBadge" class="star-counter">🎨 Dunia Warna • 1/10</span>
+          <span id="diffBadge" class="diff-pill diff-intro">✨ Mode Perkenalan</span>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="btnPrevLevel" class="chunky-btn orange small">⬅️ Sebelumnya</button>
-          <button id="btnNextLevel" class="chunky-btn green small">Level Berikutnya ➡️</button>
+          <button id="btnNextLevel" class="chunky-btn green small">Berikutnya ➡️</button>
         </div>
       </div>
 
-      <div id="levelStrip" class="level-strip" aria-label="Pilih Level atau Surat"></div>
+      <div id="levelStrip" class="level-strip" aria-label="Pilih Materi atau Surat"></div>
 
       <div id="promptBox" class="prompt-box">
-        <div id="promptText" class="prompt-text">Memuat petunjuk...</div>
+        <div id="promptText" class="prompt-text">Sentuh gambar di bawah untuk mendengar suaranya!</div>
         <div class="prompt-actions">
           <button id="btnSpeakPrompt" class="chunky-btn teal small">🔊 Dengar Lagi</button>
         </div>
       </div>
 
       <div id="stageArena" class="arena"></div>
-
-      <!-- Bottom Quick Next Bar -->
-      <div id="bottomQuickBar" class="v8-bottom-bar" style="display:none;">
-        <button id="btnBottomNext" class="chunky-btn green" style="width:100%; max-width:440px; font-size:1.1rem;">
-          Level Berikutnya ➡️
-        </button>
-        <div id="bottomDotsContainer" class="level-dots-scroll"></div>
-      </div>
-
       <div id="celebrationToast" class="celebration-toast" role="status"></div>
     </section>
   </main>
@@ -92,9 +82,9 @@
   <!-- Modal Panduan Orang Tua -->
   <div id="parentModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
-      <h2 style="color:#0f766e; margin-bottom:6px;">👨‍👩‍👧 Laporan Capaian Belajar Anak (v9)</h2>
+      <h2 style="color:#0f766e; margin-bottom:6px;">👨‍👩‍👧 Panduan & Catatan Eksplorasi Anak (v10)</h2>
       <p style="font-size:0.92rem; color:#475569;">
-        Tersimpan otomatis di perangkat ini. Mencakup 11 dunia terintegrasi: Puzzle Potong Hewan SVG Tanpa Batas (2–6 potongan & rotasi), Dunia Warna (Mejikuhibiniu + Hitam Putih & Kuis Bertahap), 8 Dunia PAUD 50 Level, serta Hafalan 37 Surat Juz 30 & Al-Fatihah (Qori Syekh Mahmoud Khalil Al-Husary).
+        Dirancang khusus untuk anak usia PAUD dengan pendekatan <strong>perkenalan visual & audio tanpa soal</strong>. Setiap sentuhan pada warna, benda, huruf A–Z, angka 1–10, bentuk, hewan, kebiasaan baik, huruf Hijaiyah, dan Juz 30 langsung mengeluarkan suara interaktif.
       </p>
       <div id="parentSummaryGrid" class="parent-grid"></div>
       <div style="display:flex; justify-content:center; gap:10px; margin-top:14px; flex-wrap:wrap;">
@@ -107,18 +97,7 @@
     </div>
   </div>
 
-  <!-- Modal Contoh Gambar Utuh Puzzle Hewan -->
-  <div id="hintModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:380px;">
-      <h2 style="color:#6E4224; margin-bottom:4px;">💡 Contoh Gambar Utuh</h2>
-      <p style="font-size:0.9rem; color:#64748b;">Perhatikan bentuk hewan ini untuk menyusun potongan puzzle!</p>
-      <div id="hintImgBox" class="hint-img-box wood-frame"></div>
-      <button id="btnCloseHint" class="chunky-btn green" style="width:100%;">✅ Mengerti, Tutup</button>
-    </div>
-  </div>
-
   <script src="js/paud-curriculum.js"></script>
-  <script src="js/paud-creative-modules.js"></script>
   <script src="js/paud-audio.js"></script>
   <script src="js/paud-app.js"></script>
   <script>
