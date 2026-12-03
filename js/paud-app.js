@@ -1,5 +1,3 @@
-4. `js/paud-app.js` (Lengkap dari Awal hingga Akhir)
-
 ```javascript
 /* =========================================================
    TUMBUH PAUD v11 — Kenalan & Bermain
