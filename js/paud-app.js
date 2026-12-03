@@ -1,4 +1,3 @@
-```javascript
 /* =========================================================
    TUMBUH PAUD v11 — Kenalan & Bermain
    Tanpa soal, tanpa jawaban salah. Anak mengenal, mendengar, dan bermain.
@@ -23,7 +22,7 @@ class TumbuhPaudApp {
     this.secIdx = 0;
     this.itemIdx = 0;
 
-    this.token = 0;          // membatalkan proses lama saat pindah halaman
+    this.token = 0;
     this.tourOn = false;
     this.mix = [];
     this.angkaTap = 0;
@@ -32,9 +31,6 @@ class TumbuhPaudApp {
     this.pz = { level: 1, placed: {}, rot: {}, selected: null };
   }
 
-  /* ---------------------------------------------------------
-     DATA TERSIMPAN
-     --------------------------------------------------------- */
   defaultState() {
     return { stars: 0, seen: {}, ayatMemorized: {}, svgPuzzlesCompleted: [], svgHighestLevel: 1, angka: 1 };
   }
@@ -45,7 +41,6 @@ class TumbuhPaudApp {
       const saved = JSON.parse(localStorage.getItem(this.storageKey));
       if (saved && typeof saved === 'object') return Object.assign(base, saved);
     } catch (e) {}
-    // Pindahan dari versi lama (v8/v9): bintang, hafalan ayat, dan progres puzzle ikut terbawa
     try {
       const old = JSON.parse(localStorage.getItem('tumbuh_paud_edu_v8_progress'));
       if (old && typeof old === 'object') {
@@ -98,9 +93,6 @@ class TumbuhPaudApp {
     reader.readAsText(file);
   }
 
-  /* ---------------------------------------------------------
-     BINTANG KENALAN: 1 bintang setiap hal baru yang dikenali
-     --------------------------------------------------------- */
   isSeen(key) { return !!this.state.seen[key]; }
 
   markSeen(key, giveStar = true) {
@@ -169,9 +161,6 @@ class TumbuhPaudApp {
     }
   }
 
-  /* ---------------------------------------------------------
-     MULAI & PERISTIWA
-     --------------------------------------------------------- */
   init() {
     this.updateHud();
     this.renderHub();
@@ -235,9 +224,6 @@ class TumbuhPaudApp {
     $('hintModal').classList.remove('open');
   }
 
-  /* ---------------------------------------------------------
-     HALAMAN UTAMA
-     --------------------------------------------------------- */
   worldTotals(w) {
     let known = 0, total = 0, label = '';
     const prefix = w.key + '.';
@@ -299,9 +285,6 @@ class TumbuhPaudApp {
     $('hubTotalProgress').textContent = `⭐ ${this.state.stars} bintang • ${this.rank(this.state.stars)}`;
   }
 
-  /* ---------------------------------------------------------
-     PANGGUNG (HALAMAN DUNIA)
-     --------------------------------------------------------- */
   openWorld(key, secIdx = 0) {
     this.leaveStage();
     this.world = PAUD_WORLDS.find((w) => w.key === key);
@@ -406,9 +389,6 @@ class TumbuhPaudApp {
     }
   }
 
-  /* ---------------------------------------------------------
-     KARTU KENALAN (warna, bentuk, huruf, hewan, dst.)
-     --------------------------------------------------------- */
   navRow(sec) {
     return `
       <div class="kenal-actions">
@@ -460,7 +440,6 @@ class TumbuhPaudApp {
     if (speak) this.playItemAudio(item);
   }
 
-  /* "Putar Semua": pindah kartu otomatis sambil membacakan/memutar audio */
   toggleTour(sec) {
     if (this.tourOn) {
       this.tourOn = false;
@@ -504,9 +483,6 @@ class TumbuhPaudApp {
     this.playItemAudio(item, advance);
   }
 
-  /* ---------------------------------------------------------
-     LAWAN KATA (besar–kecil, dst.)
-     --------------------------------------------------------- */
   renderPair(sec, speak) {
     const items = sec.items;
     const item = items[this.itemIdx];
@@ -550,9 +526,6 @@ class TumbuhPaudApp {
     this.toggleTour(shim);
   }
 
-  /* ---------------------------------------------------------
-     CERITA KEBIASAAN BAIK
-     --------------------------------------------------------- */
   renderStory(sec, speak) {
     const items = sec.items;
     const item = items[this.itemIdx];
@@ -616,9 +589,6 @@ class TumbuhPaudApp {
     run(0);
   }
 
-  /* ---------------------------------------------------------
-     CAMPUR WARNA
-     --------------------------------------------------------- */
   renderMixer(sec, token) {
     this.renderChips(null);
     const arena = $('stageArena');
@@ -681,9 +651,6 @@ class TumbuhPaudApp {
     $('mixReset').onclick = () => { this.mix = []; paudAudio.playPop(); this.renderMixer(sec, token); };
   }
 
-  /* ---------------------------------------------------------
-     ANGKA TANPA BATAS
-     --------------------------------------------------------- */
   gotoAngka(n) {
     n = Math.max(0, Math.min(999999, Math.floor(Number(n) || 0)));
     this.state.angka = n;
@@ -797,10 +764,6 @@ class TumbuhPaudApp {
     run(0);
   }
 
-  /* ---------------------------------------------------------
-     PUZZLE POTONG HEWAN (level tanpa batas)
-     Ketuk potongan = langsung terpasang. Boleh juga digeser.
-     --------------------------------------------------------- */
   shuffle(arr) {
     const a = arr.slice();
     for (let i = a.length - 1; i > 0; i--) {
@@ -973,9 +936,6 @@ class TumbuhPaudApp {
     }
   }
 
-  /* ---------------------------------------------------------
-     HAFALAN JUZ 30 (dengarkan & ikuti)
-     --------------------------------------------------------- */
   async getSurahAyat(surah) {
     if (surah.ayat && surah.ayat.length === surah.ayatCount) return surah.ayat;
     const cacheKey = `tumbuh_paud_surah_cache_${surah.surahNumber}`;
@@ -1140,9 +1100,6 @@ class TumbuhPaudApp {
     );
   }
 
-  /* ---------------------------------------------------------
-     PANEL ORANG TUA
-     --------------------------------------------------------- */
   renderParentSummary() {
     const grid = $('parentSummaryGrid');
     grid.innerHTML = '';
@@ -1161,12 +1118,3 @@ window.addEventListener('DOMContentLoaded', () => {
   window.paudApp = new TumbuhPaudApp();
   window.paudApp.init();
 });
-```[cite: 8]
-
----
-
-### Catatan Singkat Sebelum Menjalankan
-* Pastikan seluruh 30 file `.mp3` sudah diekstrak ke folder **`sounds/`** di direktori yang sama dengan `index.html` dengan nama persis seperti daftar yang Anda berikan (misalnya `sounds/1_alif.mp3` hingga `sounds/30_yaa.mp3`)[cite: 1, 3, 4, 10].
-* Jika Anda menjalankan di browser dengan Service Worker aktif, lakukan *hard reload* atau *clear site data* sekali agar cache `tumbuh-paud-v11` terpasang bersih[cite: 3].
-
-Jika ada file lain yang menyusul atau ingin disesuaikan lagi, silakan kirimkan saja!
