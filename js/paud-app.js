@@ -1,5 +1,8 @@
+### 4. `js/paud-app.js` (Lengkap dari Awal hingga Akhir)
+
+```javascript
 /* =========================================================
-   TUMBUH PAUD v10 — Kenalan & Bermain
+   TUMBUH PAUD v11 — Kenalan & Bermain
    Tanpa soal, tanpa jawaban salah. Anak mengenal, mendengar, dan bermain.
    ========================================================= */
 const $ = (id) => document.getElementById(id);
@@ -67,7 +70,7 @@ class TumbuhPaudApp {
   }
 
   exportProgress() {
-    const data = JSON.stringify({ app: 'tumbuh-paud', version: 10, exportedAt: new Date().toISOString(), state: this.state }, null, 2);
+    const data = JSON.stringify({ app: 'tumbuh-paud', version: 11, exportedAt: new Date().toISOString(), state: this.state }, null, 2);
     const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
     const a = document.createElement('a');
     a.href = url;
@@ -160,6 +163,14 @@ class TumbuhPaudApp {
 
   say(text, onEnd) { paudAudio.speak(text, 0.88, null, onEnd); }
 
+  playItemAudio(item, onEnd) {
+    if (item && item.audio) {
+      paudAudio.playLocalAudio(item.audio, item.say, onEnd, 0.88);
+    } else {
+      this.say(item.say, onEnd);
+    }
+  }
+
   /* ---------------------------------------------------------
      MULAI & PERISTIWA
      --------------------------------------------------------- */
@@ -230,7 +241,6 @@ class TumbuhPaudApp {
      HALAMAN UTAMA
      --------------------------------------------------------- */
   worldTotals(w) {
-    // { known, total, label }
     let known = 0, total = 0, label = '';
     const prefix = w.key + '.';
     const seenKeys = Object.keys(this.state.seen).filter((k) => k.startsWith(prefix));
@@ -256,7 +266,6 @@ class TumbuhPaudApp {
   }
 
   renderHub() {
-    // Kategori
     const pills = $('hubCategoryPills');
     pills.innerHTML = '';
     KATEGORI.forEach((k) => {
@@ -267,7 +276,6 @@ class TumbuhPaudApp {
       pills.appendChild(b);
     });
 
-    // Dunia
     const grid = $('worldGrid');
     grid.innerHTML = '';
     PAUD_WORLDS.filter((w) => this.activeCategory === 'all' || w.cat === this.activeCategory).forEach((w) => {
@@ -450,11 +458,11 @@ class TumbuhPaudApp {
       el.onclick = () => { paudAudio.playPop(); this.say(`${item.facts[i][1]}. ${item.facts[i][2]}`); };
     });
 
-    this.bindNav(sec, () => this.say(item.say), () => this.toggleTour(sec));
-    if (speak) this.say(item.say);
+    this.bindNav(sec, () => this.playItemAudio(item), () => this.toggleTour(sec));
+    if (speak) this.playItemAudio(item);
   }
 
-  /* "Putar Semua": pindah kartu otomatis sambil membacakan */
+  /* "Putar Semua": pindah kartu otomatis sambil membacakan/memutar audio */
   toggleTour(sec) {
     if (this.tourOn) {
       this.tourOn = false;
@@ -495,7 +503,7 @@ class TumbuhPaudApp {
       }, paudAudio.soundEnabled ? 700 : 2200);
     };
     const guard = setTimeout(advance, 4000 + item.say.length * 90);
-    this.say(item.say, advance);
+    this.playItemAudio(item, advance);
   }
 
   /* ---------------------------------------------------------
@@ -540,7 +548,6 @@ class TumbuhPaudApp {
   }
 
   toggleTourPairs(sec) {
-    // Putar Semua untuk lawan kata: memakai kalimat baris utama
     const shim = { items: sec.items.map((it) => Object.assign({}, it, { say: it.line })) };
     this.toggleTour(shim);
   }
@@ -747,7 +754,7 @@ class TumbuhPaudApp {
     $('aInput').onkeydown = (e) => { if (e.key === 'Enter') this.gotoAngka($('aInput').value); };
 
     const objs = arena.querySelectorAll('.count-obj');
-    objs.forEach((el, i) => {
+    objs.forEach((el) => {
       el.onclick = () => {
         if (el.classList.contains('counted')) return;
         el.classList.add('counted');
@@ -910,7 +917,7 @@ class TumbuhPaudApp {
       el.releasePointerCapture(e.pointerId);
       el.style.zIndex = '';
       el.style.transform = '';
-      if (!moved) return this.placePiece(pid, cfg, animal);       // ketukan = langsung pasang
+      if (!moved) return this.placePiece(pid, cfg, animal);
       const r = board.getBoundingClientRect(), m = 36;
       const inside = e.clientX >= r.left - m && e.clientX <= r.right + m && e.clientY >= r.top - m && e.clientY <= r.bottom + m;
       if (inside) this.placePiece(pid, cfg, animal);
@@ -1156,3 +1163,12 @@ window.addEventListener('DOMContentLoaded', () => {
   window.paudApp = new TumbuhPaudApp();
   window.paudApp.init();
 });
+```[cite: 8]
+
+---
+
+### Catatan Singkat Sebelum Menjalankan
+* Pastikan seluruh 30 file `.mp3` sudah diekstrak ke folder **`sounds/`** di direktori yang sama dengan `index.html` dengan nama persis seperti daftar yang Anda berikan (misalnya `sounds/1_alif.mp3` hingga `sounds/30_yaa.mp3`)[cite: 1, 3, 4, 10].
+* Jika Anda menjalankan di browser dengan Service Worker aktif, lakukan *hard reload* atau *clear site data* sekali agar cache `tumbuh-paud-v11` terpasang bersih[cite: 3].
+
+Jika ada file lain yang menyusul atau ingin disesuaikan lagi, silakan kirimkan saja!
