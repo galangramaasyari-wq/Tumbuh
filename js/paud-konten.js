@@ -1,4 +1,4 @@
-### 3. `js/paud-konten.js` (Lengkap dari Awal hingga Akhir)
+3. `js/paud-konten.js` (Lengkap dari Awal hingga Akhir)
 
 ```javascript
 /* =========================================================
