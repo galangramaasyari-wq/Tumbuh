@@ -33,7 +33,6 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Audio murattal & API Al-Qur'an: selalu langsung ke jaringan
   if (url.hostname.includes('everyayah.com') || url.hostname.includes('alquran.cloud')) return;
   e.respondWith(
     caches.match(req).then((hit) => {
@@ -48,7 +47,3 @@ self.addEventListener('fetch', (e) => {
     })
   );
 });
-```[cite: 3]
-
----
-
