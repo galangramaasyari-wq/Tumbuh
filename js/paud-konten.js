@@ -1,5 +1,3 @@
-3. `js/paud-konten.js` (Lengkap dari Awal hingga Akhir)
-
 ```javascript
 /* =========================================================
    TUMBUH PAUD v11 — ISI MATERI "KENALAN & BERMAIN"
