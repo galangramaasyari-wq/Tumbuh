@@ -1,29 +1,20 @@
 class TumbuhPaudApp {
   constructor() {
-    this.storageKey = 'tumbuh_paud_edu_v8_progress';
+    this.storageKey = 'tumbuh_paud_edu_v10_progress';
     this.state = this.loadState();
     this.activeCategory = 'all';
     this.currentWorldKey = null;
-    this.currentLevelIdx = 0;
+    this.currentItemIdx = 0;
 
-    // Classic stages state
+    // Angka interactive tap-to-count state
     this.tapCount = 0;
-    this.seqProgress = [];
-    this.puzzleState = [];
-    this.selectedPieceIdx = null;
     this.isAutoPlaySurah = false;
 
-    // V8 Integrated SVG Animal Puzzle state
+    // Puzzle Hewan SVG state
     this.svgPuzzleLevel = 1;
     this.svgPlacedMap = {};
     this.svgPieceRotations = {};
     this.svgSelectedPieceId = null;
-
-    // V8 Integrated Mejikuhibiniu Color Mode state
-    this.warnaSubMode = 'cards'; // 'cards' | 'quiz' | 'curriculum'
-    this.colorQuizLevel = this.state.colorQuizLevel || 1;
-    this.colorQuizTarget = null;
-    this.colorLastTargetId = null;
   }
 
   loadState() {
@@ -32,11 +23,10 @@ class TumbuhPaudApp {
       if (saved && typeof saved === 'object') {
         return {
           stars: saved.stars || 0,
-          completed: saved.completed || {},
+          explored: saved.explored || {},
           ayatMemorized: saved.ayatMemorized || {},
           svgPuzzlesCompleted: saved.svgPuzzlesCompleted || [],
           svgHighestLevel: saved.svgHighestLevel || 1,
-          colorQuizLevel: saved.colorQuizLevel || 1,
           lastDailyClaim: saved.lastDailyClaim || '',
           streak: saved.streak || 0,
           bestStreak: saved.bestStreak || 0
@@ -44,22 +34,18 @@ class TumbuhPaudApp {
       }
     } catch (e) {}
 
-    // Migrate stars from v7 or v3 if present
     let migratedStars = 0;
     try {
-      const v7 = JSON.parse(localStorage.getItem('tumbuh_paud_edu_v7_progress'));
-      if (v7 && v7.stars) migratedStars += v7.stars;
-      const v3Stars = parseInt(localStorage.getItem('dc_stars') || '0', 10);
-      if (v3Stars) migratedStars += v3Stars;
+      const v8 = JSON.parse(localStorage.getItem('tumbuh_paud_edu_v8_progress'));
+      if (v8 && v8.stars) migratedStars += v8.stars;
     } catch (e) {}
 
     return {
       stars: migratedStars,
-      completed: {},
+      explored: {},
       ayatMemorized: {},
       svgPuzzlesCompleted: [],
       svgHighestLevel: 1,
-      colorQuizLevel: 1,
       lastDailyClaim: '',
       streak: 0,
       bestStreak: 0
@@ -84,26 +70,36 @@ class TumbuhPaudApp {
     layer.className = 'confetti-layer';
     layer.setAttribute('aria-hidden', 'true');
     const colors = ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
-    for (let i = 0; i < 36; i++) {
+    for (let i = 0; i < 32; i++) {
       const c = document.createElement('i');
       c.style.left = Math.random() * 100 + '%';
       c.style.background = colors[i % colors.length];
-      c.style.animationDelay = (Math.random() * 0.4) + 's';
-      c.style.animationDuration = (1.4 + Math.random() * 1.1) + 's';
+      c.style.animationDelay = (Math.random() * 0.35) + 's';
+      c.style.animationDuration = (1.4 + Math.random() * 1.0) + 's';
       c.style.transform = `rotate(${Math.random() * 360}deg)`;
       layer.appendChild(c);
     }
     document.body.appendChild(layer);
-    setTimeout(() => layer.remove(), 2800);
+    setTimeout(() => layer.remove(), 2600);
+  }
+
+  markExplored(worldKey, itemId) {
+    const key = `${worldKey}_${itemId}`;
+    if (!this.state.explored[key]) {
+      this.state.explored[key] = true;
+      this.state.stars += 1;
+      this.saveState();
+      this.renderNavigationStrip();
+    }
   }
 
   exportProgress() {
-    const data = JSON.stringify({ app: 'tumbuh-paud', version: 9, exportedAt: new Date().toISOString(), state: this.state }, null, 2);
+    const data = JSON.stringify({ app: 'tumbuh-paud', version: 10, exportedAt: new Date().toISOString(), state: this.state }, null, 2);
     const blob = new Blob([data], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `tumbuh-paud-progres-${this.localDateStr()}.json`;
+    a.download = `tumbuh-paud-v10-cadangan-${this.localDateStr()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -117,23 +113,21 @@ class TumbuhPaudApp {
         const parsed = JSON.parse(reader.result);
         const st = parsed && parsed.state;
         if (!st || typeof st !== 'object' || typeof st.stars !== 'number') throw new Error('format');
-        if (!confirm('Timpa progres di perangkat ini dengan data dari file cadangan?')) return;
+        if (!confirm('Pulihkan data eksplorasi dari file cadangan ini?')) return;
         this.state = Object.assign({}, this.state, {
           stars: st.stars || 0,
-          completed: st.completed || {},
+          explored: st.explored || st.completed || {},
           ayatMemorized: st.ayatMemorized || {},
           svgPuzzlesCompleted: Array.isArray(st.svgPuzzlesCompleted) ? st.svgPuzzlesCompleted : [],
           svgHighestLevel: st.svgHighestLevel || 1,
-          colorQuizLevel: st.colorQuizLevel || 1,
           lastDailyClaim: st.lastDailyClaim || '',
           streak: st.streak || 0,
           bestStreak: st.bestStreak || 0
         });
-        this.colorQuizLevel = this.state.colorQuizLevel;
         this.saveState();
         this.renderParentSummary();
         this.renderHub();
-        alert('✅ Progres berhasil dipulihkan!');
+        alert('✅ Data eksplorasi berhasil dipulihkan!');
       } catch (e) {
         alert('⚠️ File tidak valid. Pilih file cadangan Tumbuh PAUD (.json).');
       }
@@ -142,10 +136,10 @@ class TumbuhPaudApp {
   }
 
   getRankTitle(stars) {
-    if (stars >= 200) return 'Juara Utama PAUD 👑';
-    if (stars >= 100) return 'Bintang Pintar 🌟';
-    if (stars >= 40) return 'Anak Rajin 🚀';
-    if (stars >= 10) return 'Penjelajah Ceria 🎈';
+    if (stars >= 180) return 'Penjelajah Utama PAUD 👑';
+    if (stars >= 90) return 'Bintang Pintar 🌟';
+    if (stars >= 35) return 'Anak Ceria 🚀';
+    if (stars >= 10) return 'Penjelajah Kecil 🎈';
     return 'Bintang Kecil 🌱';
   }
 
@@ -174,7 +168,7 @@ class TumbuhPaudApp {
       if (this.state.lastDailyClaim === today) {
         paudAudio.playPop();
         paudAudio.speak('Hadiah harian hari ini sudah diambil. Besok main lagi ya!');
-        alert('🎁 Hadiah harian hari ini sudah kamu klaim! Ayo kumpulkan lebih banyak bintang dengan bermain!');
+        alert('🎁 Hadiah harian hari ini sudah diambil! Ayo jelajahi gambar-gambar seru lainnya!');
         return;
       }
       const yesterday = this.localDateStr(new Date(Date.now() - 86400000));
@@ -186,8 +180,8 @@ class TumbuhPaudApp {
       this.saveState();
       paudAudio.playSuccess();
       this.launchConfetti();
-      paudAudio.speak(`Yeay! Kamu mendapatkan hadiah harian ${bonus} bintang! Sudah ${this.state.streak} hari berturut-turut!`);
-      alert(`🎉 Selamat! +${bonus} ⭐ Hadiah Harian!\n🔥 Beruntun ${this.state.streak} hari (rekor ${this.state.bestStreak}).`);
+      paudAudio.speak(`Yeay! Kamu mendapatkan hadiah harian ${bonus} bintang!`);
+      alert(`🎉 Selamat! +${bonus} ⭐ Hadiah Harian!\n🔥 Bermain ${this.state.streak} hari berturut-turut!`);
       if (document.getElementById('hubScreen').classList.contains('active')) {
         this.renderHub();
       }
@@ -216,20 +210,18 @@ class TumbuhPaudApp {
     };
 
     document.getElementById('btnResetProgress').onclick = () => {
-      if (confirm('Atur ulang semua bintang dan capaian belajar dari awal?')) {
+      if (confirm('Atur ulang semua bintang dan catatan eksplorasi dari awal?')) {
         this.state = {
           stars: 0,
-          completed: {},
+          explored: {},
           ayatMemorized: {},
           svgPuzzlesCompleted: [],
           svgHighestLevel: 1,
-          colorQuizLevel: 1,
           lastDailyClaim: '',
           streak: 0,
           bestStreak: 0
         };
         this.svgPuzzleLevel = 1;
-        this.colorQuizLevel = 1;
         this.saveState();
         this.renderParentSummary();
         this.renderHub();
@@ -247,24 +239,8 @@ class TumbuhPaudApp {
     });
 
     document.getElementById('btnSpeakPrompt').onclick = () => {
-      if (this.currentWorldKey === 'puzzle_hewan_svg') {
-        const cfg = getPuzzleLevelConfig(this.svgPuzzleLevel);
-        const animal = ANIMAL_ART[cfg.animal];
-        paudAudio.speak(`Susun potongan puzzle gambar ${animal.name}!`);
-        return;
-      }
-      if (this.currentWorldKey === 'warna' && this.warnaSubMode !== 'curriculum') {
-        if (this.warnaSubMode === 'quiz' && this.colorQuizTarget) {
-          paudAudio.speak(`Mana warna ${this.colorQuizTarget.name}?`);
-        } else {
-          paudAudio.speak('Klik salah satu kotak warna besar di bawah untuk mendengar suaranya!');
-        }
-        return;
-      }
-      const world = PAUD_CURRICULUM[this.currentWorldKey];
-      if (!world || world.isQuran) return;
-      const lvl = world.levels[this.currentLevelIdx];
-      paudAudio.speak(lvl.prompt);
+      const txt = document.getElementById('promptText').textContent;
+      if (txt) paudAudio.speak(txt);
     };
 
     document.getElementById('btnPrevLevel').onclick = () => {
@@ -277,15 +253,8 @@ class TumbuhPaudApp {
         }
         return;
       }
-      if (this.currentWorldKey === 'warna' && this.warnaSubMode === 'quiz') {
-        if (this.colorQuizLevel > 1) {
-          this.colorQuizLevel--;
-          this.loadStage();
-        }
-        return;
-      }
-      if (this.currentLevelIdx > 0) {
-        this.currentLevelIdx--;
+      if (this.currentItemIdx > 0) {
+        this.currentItemIdx--;
         this.loadStage();
       }
     };
@@ -298,22 +267,9 @@ class TumbuhPaudApp {
         this.loadStage();
         return;
       }
-      if (this.currentWorldKey === 'warna' && this.warnaSubMode === 'cards') {
-        this.warnaSubMode = 'quiz';
-        this.loadStage();
-        return;
-      }
-      if (this.currentWorldKey === 'warna' && this.warnaSubMode === 'quiz') {
-        this.colorQuizLevel++;
-        this.state.colorQuizLevel = this.colorQuizLevel;
-        this.saveState();
-        this.loadStage();
-        return;
-      }
-      const world = PAUD_CURRICULUM[this.currentWorldKey];
-      const total = world.isQuran ? world.surahs.length : world.levels.length;
-      if (this.currentLevelIdx < total - 1) {
-        this.currentLevelIdx++;
+      const total = this.getWorldItemsList(this.currentWorldKey).length;
+      if (this.currentItemIdx < total - 1) {
+        this.currentItemIdx++;
         this.loadStage();
       } else {
         this.showScreen('hubScreen');
@@ -330,7 +286,7 @@ class TumbuhPaudApp {
     document.getElementById('rankTitle').textContent = this.getRankTitle(this.state.stars);
     const hubProgress = document.getElementById('hubTotalProgress');
     if (hubProgress) {
-      hubProgress.textContent = `Total Bintang: ${this.state.stars} ⭐ • ${this.getRankTitle(this.state.stars)}`;
+      hubProgress.textContent = `Bintang Eksplorasi: ${this.state.stars} ⭐ • ${this.getRankTitle(this.state.stars)}`;
     }
   }
 
@@ -340,60 +296,77 @@ class TumbuhPaudApp {
     document.getElementById('btnBackHub').style.display = id === 'stageScreen' ? 'inline-flex' : 'none';
   }
 
-  getWorldCompletedCount(worldKey) {
+  getWorldItemsList(worldKey) {
+    const world = PAUD_CURRICULUM[worldKey];
+    if (!world) return [];
+    if (world.isQuran) return world.surahs;
+    if (world.habitats) return world.habitats;
+    if (world.pairs) return world.pairs;
+    return world.items || [];
+  }
+
+  getWorldExploredCount(worldKey) {
     if (worldKey === 'puzzle_hewan_svg') {
       return this.state.svgPuzzlesCompleted.length;
     }
     const prefix = `${worldKey}_`;
-    return Object.keys(this.state.completed).filter(k => k.startsWith(prefix)).length;
+    return Object.keys(this.state.explored).filter(k => k.startsWith(prefix)).length;
   }
 
   getAllWorldDefinitions() {
-    const list = [
-      {
-        key: 'puzzle_hewan_svg',
-        title: '🦁 Puzzle Potong Hewan',
-        emoji: '🧩',
-        btnColor: 'orange',
-        category: 'kreatif',
-        isNew: true,
-        desc: 'Susun 12 gambar hewan lucu dari 2 hingga 6 potongan + fitur putar tanpa batas level!',
-        totalLabel: `${this.state.svgPuzzlesCompleted.length} Selesai • Level ∞`
-      }
-    ];
-
     const catMap = {
       warna: 'dasar',
+      huruf: 'dasar',
+      angka: 'dasar',
       bentuk: 'dasar',
       ukuran: 'dasar',
-      angka: 'dasar',
-      huruf: 'dasar',
-      puzzle: 'kreatif',
-      hewan: 'kreatif',
       kebiasaan: 'dasar',
+      hewan: 'kreatif',
       hijaiyah: 'islami',
       juz30: 'islami'
     };
 
+    const unitMap = {
+      warna: 'Warna',
+      huruf: 'Huruf',
+      angka: 'Angka',
+      bentuk: 'Bentuk',
+      ukuran: 'Pasangan',
+      kebiasaan: 'Kebiasaan',
+      hewan: 'Habitat',
+      hijaiyah: 'Huruf',
+      juz30: 'Surat'
+    };
+
+    const list = [];
+
     Object.entries(PAUD_CURRICULUM).forEach(([key, world]) => {
-      const done = this.getWorldCompletedCount(key);
-      const total = world.isQuran ? world.surahs.length : world.levels.length;
-      const unit = world.isQuran ? 'Surat' : 'Level';
-      let desc = world.desc;
-      if (key === 'warna') {
-        desc = 'Kartu Suara Mejikuhibiniu + Hitam Putih, Kuis Warna Bertahap, & 50 Level Dunia Warna!';
-      }
+      const items = this.getWorldItemsList(key);
+      const done = this.getWorldExploredCount(key);
+      const unit = unitMap[key] || 'Kartu';
       list.push({
         key,
         title: world.title,
         emoji: world.emoji,
         btnColor: world.btnColor,
         category: catMap[key] || 'dasar',
-        isNew: key === 'warna',
+        isNew: true,
         isQuran: !!world.isQuran,
-        desc,
-        totalLabel: `${done}/${total} ${unit}`
+        desc: world.desc,
+        totalLabel: `${done}/${items.length} ${unit}`
       });
+    });
+
+    list.push({
+      key: 'puzzle_hewan_svg',
+      title: '🧩 Puzzle Potong Hewan',
+      emoji: '🧩',
+      btnColor: 'orange',
+      category: 'kreatif',
+      isNew: false,
+      isQuran: false,
+      desc: 'Susun potongan gambar 12 hewan lucu sambil mengenal bentuk dan nama hewan!',
+      totalLabel: `${this.state.svgPuzzlesCompleted.length} Gambar Disusun`
     });
 
     return list;
@@ -411,16 +384,15 @@ class TumbuhPaudApp {
       const card = document.createElement('div');
       card.className = 'world-card' + (w.isNew ? ' featured-new' : '');
       card.innerHTML = `
-        ${w.isNew ? '<span class="new-ribbon">✨ v8 Baru</span>' : ''}
+        ${w.isNew ? '<span class="new-ribbon">🎈 Eksplorasi Bebas</span>' : ''}
         <span class="progress-pill">${w.totalLabel}</span>
         <span class="world-emoji">${w.emoji}</span>
         <div class="world-title">${w.title}</div>
         <div class="world-desc">${w.desc}</div>
-        <button class="chunky-btn ${w.btnColor}">${w.isQuran ? 'Buka Murattal' : 'Mulai Bermain'}</button>
+        <button class="chunky-btn ${w.btnColor}">${w.isQuran ? 'Buka Murattal' : 'Ayo Jelajahi'}</button>
       `;
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
-      card.setAttribute('aria-label', `${w.title} — ${w.totalLabel}`);
       const openIt = () => {
         paudAudio.playPop();
         this.openWorld(w.key);
@@ -443,27 +415,12 @@ class TumbuhPaudApp {
       return;
     }
 
-    if (worldKey === 'warna') {
-      this.warnaSubMode = 'cards';
-    }
-
-    const world = PAUD_CURRICULUM[worldKey];
-    const total = world.isQuran ? world.surahs.length : world.levels.length;
-
-    let firstUnfinished = 0;
-    for (let i = 0; i < total; i++) {
-      const id = world.isQuran ? world.surahs[i].surahNumber : world.levels[i].id;
-      if (!this.state.completed[`${worldKey}_${id}`]) {
-        firstUnfinished = i;
-        break;
-      }
-    }
-    this.currentLevelIdx = firstUnfinished;
+    this.currentItemIdx = 0;
     this.showScreen('stageScreen');
     this.loadStage();
   }
 
-  renderLevelStrip() {
+  renderNavigationStrip() {
     const strip = document.getElementById('levelStrip');
 
     if (this.currentWorldKey === 'puzzle_hewan_svg') {
@@ -471,27 +428,43 @@ class TumbuhPaudApp {
       return;
     }
 
-    if (this.currentWorldKey === 'warna' && this.warnaSubMode !== 'curriculum') {
-      strip.style.display = 'none';
-      return;
-    }
-
     strip.style.display = 'flex';
     const world = PAUD_CURRICULUM[this.currentWorldKey];
-    strip.className = 'level-strip' + (world.isQuran ? ' quran-grid' : '');
+    const items = this.getWorldItemsList(this.currentWorldKey);
+
+    strip.className = 'level-strip v10-pill-strip' + (world.isQuran ? ' quran-grid' : '');
     strip.innerHTML = '';
 
-    const items = world.isQuran ? world.surahs : world.levels;
     items.forEach((item, idx) => {
-      const itemId = world.isQuran ? item.surahNumber : item.id;
-      const isDone = !!this.state.completed[`${this.currentWorldKey}_${itemId}`];
+      const itemId = world.isQuran ? item.surahNumber : (item.id || item.letter || item.num || idx);
+      const isDone = !!this.state.explored[`${this.currentWorldKey}_${itemId}`];
       const btn = document.createElement('button');
-      btn.className = 'lvl-btn' + (isDone ? ' done' : '') + (idx === this.currentLevelIdx ? ' active' : '');
-      btn.textContent = world.isQuran ? item.name.replace('QS. ', '') : item.id;
+      btn.className = 'lvl-btn v10-nav-pill' + (isDone ? ' done' : '') + (idx === this.currentItemIdx ? ' active' : '');
+
+      if (this.currentWorldKey === 'warna') {
+        btn.innerHTML = `<span class="nav-dot" style="background:${item.hex};"></span> ${item.name}`;
+      } else if (this.currentWorldKey === 'huruf') {
+        btn.textContent = `${item.letter}${item.lower}`;
+      } else if (this.currentWorldKey === 'angka') {
+        btn.textContent = `${item.num}`;
+      } else if (this.currentWorldKey === 'bentuk') {
+        btn.textContent = item.name;
+      } else if (this.currentWorldKey === 'hewan') {
+        btn.textContent = item.name;
+      } else if (this.currentWorldKey === 'ukuran') {
+        btn.textContent = item.title;
+      } else if (this.currentWorldKey === 'kebiasaan') {
+        btn.textContent = `${item.emoji} ${item.title}`;
+      } else if (this.currentWorldKey === 'hijaiyah') {
+        btn.innerHTML = `<span style="font-family:'Amiri',serif; font-size:1.15rem;">${item.arabic}</span> ${item.name}`;
+      } else if (world.isQuran) {
+        btn.textContent = item.name.replace('QS. ', '');
+      }
+
       btn.onclick = () => {
         paudAudio.stopAll();
         this.isAutoPlaySurah = false;
-        this.currentLevelIdx = idx;
+        this.currentItemIdx = idx;
         this.loadStage();
       };
       strip.appendChild(btn);
@@ -500,80 +473,447 @@ class TumbuhPaudApp {
 
   loadStage() {
     this.tapCount = 0;
-    this.seqProgress = [];
-    this.puzzleState = [];
-    this.selectedPieceIdx = null;
     document.getElementById('celebrationToast').textContent = '';
+    document.getElementById('bottomQuickBar').style.display = 'none';
 
-    const bottomQuickBar = document.getElementById('bottomQuickBar');
-    bottomQuickBar.style.display = 'none';
-
-    // SPECIAL INTEGRATED WORLD 1: PUZZLE POTONG HEWAN SVG (UNLIMITED LEVELS)
     if (this.currentWorldKey === 'puzzle_hewan_svg') {
-      this.renderLevelStrip();
+      this.renderNavigationStrip();
       this.renderSvgAnimalPuzzleStage();
       return;
     }
 
-    // SPECIAL INTEGRATED WORLD 2: DUNIA WARNA (MEJIKUHIBINIU + QUIZ + 50 LEVELS)
-    if (this.currentWorldKey === 'warna') {
-      this.renderLevelStrip();
-      this.renderIntegratedWarnaWorld();
-      return;
-    }
-
     const world = PAUD_CURRICULUM[this.currentWorldKey];
-    this.renderLevelStrip();
+    this.renderNavigationStrip();
 
     if (world.isQuran) {
       document.getElementById('btnNextLevel').textContent = 'Surat Berikutnya ➡️';
-      this.renderQuranStage(world, this.currentLevelIdx);
+      this.renderQuranStage(world, this.currentItemIdx);
       return;
     }
 
-    document.getElementById('btnNextLevel').textContent = 'Level Berikutnya ➡️';
-    const lvl = world.levels[this.currentLevelIdx];
-    const total = world.levels.length;
-
-    document.getElementById('stageBadge').textContent = `${world.title} • Level ${lvl.id}/${total}`;
+    document.getElementById('btnNextLevel').textContent = 'Berikutnya ➡️';
     const diffBadge = document.getElementById('diffBadge');
     diffBadge.style.display = 'inline-flex';
-    diffBadge.textContent = `Tahap: ${lvl.diff}`;
-    diffBadge.className = 'diff-pill ' + (
-      lvl.diff === 'Perkenalan' ? 'diff-intro' :
-      lvl.diff === 'Mudah' ? 'diff-easy' :
-      lvl.diff === 'Sedang' ? 'diff-medium' :
-      lvl.diff === 'Tantangan' ? 'diff-hard' : 'diff-expert'
-    );
-
+    diffBadge.textContent = '🎈 Sentuh Gambar untuk Suara';
+    diffBadge.className = 'diff-pill diff-intro';
     document.getElementById('promptBox').style.display = 'flex';
-    document.getElementById('promptText').textContent = lvl.prompt;
-    paudAudio.speak(lvl.prompt);
 
     const arena = document.getElementById('stageArena');
     arena.innerHTML = '';
 
-    if (this.currentWorldKey === 'bentuk') {
-      this.renderBentukStage(arena, lvl);
-    } else if (this.currentWorldKey === 'ukuran') {
-      this.renderUkuranStage(arena, lvl);
-    } else if (this.currentWorldKey === 'angka') {
-      this.renderAngkaStage(arena, lvl);
+    if (this.currentWorldKey === 'warna') {
+      this.renderWarnaExplore(arena, world);
     } else if (this.currentWorldKey === 'huruf') {
-      this.renderHurufStage(arena, lvl);
-    } else if (this.currentWorldKey === 'puzzle') {
-      this.renderPuzzleStage(arena, lvl);
+      this.renderHurufExplore(arena, world);
+    } else if (this.currentWorldKey === 'angka') {
+      this.renderAngkaExplore(arena, world);
+    } else if (this.currentWorldKey === 'bentuk') {
+      this.renderBentukExplore(arena, world);
     } else if (this.currentWorldKey === 'hewan') {
-      this.renderHewanStage(arena, lvl);
+      this.renderHewanExplore(arena, world);
+    } else if (this.currentWorldKey === 'ukuran') {
+      this.renderUkuranExplore(arena, world);
     } else if (this.currentWorldKey === 'kebiasaan') {
-      this.renderKebiasaanStage(arena, lvl);
+      this.renderKebiasaanExplore(arena, world);
     } else if (this.currentWorldKey === 'hijaiyah') {
-      this.renderHijaiyahStage(arena, lvl);
+      this.renderHijaiyahExplore(arena, world);
     }
   }
 
   // =========================================================
-  // V8 MODULE A: PUZZLE POTONG HEWAN SVG (UNLIMITED LEVELS)
+  // 1. DUNIA WARNA (10 WARNA + 10-14 CONTOH BENDA BERSUARA)
+  // =========================================================
+  renderWarnaExplore(arena, world) {
+    const colorItem = world.items[this.currentItemIdx];
+    this.markExplored('warna', colorItem.id);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${colorItem.name} (${this.currentItemIdx + 1}/${world.items.length})`;
+    document.getElementById('promptText').textContent = colorItem.speech;
+    paudAudio.speak(colorItem.speech);
+
+    // Hero Color Card
+    const hero = document.createElement('button');
+    hero.type = 'button';
+    hero.className = 'v10-hero-card' + (colorItem.isLight ? ' light-surface' : '');
+    hero.style.backgroundColor = colorItem.hex;
+    hero.style.color = colorItem.textColor;
+    hero.innerHTML = `
+      <span class="v10-hero-emoji">${colorItem.emoji}</span>
+      <div>
+        <div class="v10-hero-title">Warna ${colorItem.name}</div>
+        <div class="v10-hero-sub">🔊 Sentuh kartu warna atau benda-benda di bawah!</div>
+      </div>
+    `;
+    hero.onclick = () => {
+      paudAudio.playPop();
+      document.getElementById('promptText').textContent = colorItem.speech;
+      paudAudio.speak(colorItem.speech);
+    };
+    arena.appendChild(hero);
+
+    // Rich Gallery of 10-14 Real Objects
+    const gallery = document.createElement('div');
+    gallery.className = 'v10-example-grid';
+
+    colorItem.examples.forEach(ex => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'v10-example-card';
+      card.style.borderColor = colorItem.isLight ? '#cbd5e1' : colorItem.hex;
+      card.innerHTML = `
+        <span class="v10-ex-emoji">${ex.emoji}</span>
+        <span class="v10-ex-label">${ex.label}</span>
+        <span class="v10-ex-sound">🔊</span>
+      `;
+      card.onclick = () => {
+        document.querySelectorAll('.v10-example-card').forEach(c => c.classList.remove('active-pop'));
+        card.classList.add('active-pop');
+        paudAudio.playPop();
+        document.getElementById('promptText').textContent = `🔊 ${ex.speech}`;
+        paudAudio.speak(ex.speech);
+      };
+      gallery.appendChild(card);
+    });
+
+    arena.appendChild(gallery);
+  }
+
+  // =========================================================
+  // 2. DUNIA HURUF A-Z (HURUF BESAR & KECIL + 4-6 CONTOH)
+  // =========================================================
+  renderHurufExplore(arena, world) {
+    const item = world.items[this.currentItemIdx];
+    this.markExplored('huruf', item.letter);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • Huruf ${item.letter}${item.lower} (${this.currentItemIdx + 1}/26)`;
+    document.getElementById('promptText').textContent = item.speech;
+    paudAudio.speak(item.speech);
+
+    const hero = document.createElement('button');
+    hero.type = 'button';
+    hero.className = 'v10-letter-hero';
+    hero.innerHTML = `
+      <div class="v10-big-letters">${item.letter}<span>${item.lower}</span></div>
+      <div class="v10-hero-sub" style="color:#3730a3;">🔊 Huruf ${item.letter} besar dan ${item.lower} kecil — Sentuh gambar di bawah!</div>
+    `;
+    hero.onclick = () => {
+      paudAudio.playPop();
+      paudAudio.speak(item.speech);
+    };
+    arena.appendChild(hero);
+
+    const gallery = document.createElement('div');
+    gallery.className = 'v10-example-grid';
+
+    item.examples.forEach(ex => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'v10-example-card';
+      card.style.borderColor = '#818cf8';
+      card.innerHTML = `
+        <span class="v10-ex-emoji">${ex.emoji}</span>
+        <span class="v10-ex-label">${ex.label}</span>
+        <span class="v10-ex-sound">🔊</span>
+      `;
+      card.onclick = () => {
+        document.querySelectorAll('.v10-example-card').forEach(c => c.classList.remove('active-pop'));
+        card.classList.add('active-pop');
+        paudAudio.playPop();
+        document.getElementById('promptText').textContent = `🔊 ${ex.speech}`;
+        paudAudio.speak(ex.speech);
+      };
+      gallery.appendChild(card);
+    });
+
+    arena.appendChild(gallery);
+  }
+
+  // =========================================================
+  // 3. DUNIA ANGKA 1-10 (SENTUH BENDA UNTUK BERHITUNG BERSAMA)
+  // =========================================================
+  renderAngkaExplore(arena, world) {
+    const item = world.items[this.currentItemIdx];
+    this.markExplored('angka', item.num);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • Angka ${item.num} (${item.word})`;
+    document.getElementById('promptText').textContent = `${item.speech} Ayo sentuh semua ${item.itemName} satu per satu!`;
+    paudAudio.speak(item.speech);
+
+    const hero = document.createElement('button');
+    hero.type = 'button';
+    hero.className = 'v10-number-hero';
+    hero.innerHTML = `
+      <span class="v10-big-num">${item.num}</span>
+      <div>
+        <div class="v10-hero-title" style="color:#0369a1;">Angka ${item.num} (${item.word})</div>
+        <div class="v10-hero-sub" style="color:#0284c7;">Sentuh gambar ${item.itemName} di bawah untuk berhitung bersama!</div>
+      </div>
+    `;
+    hero.onclick = () => {
+      paudAudio.playPop();
+      paudAudio.speak(`Angka ${item.num}, ${item.word}`);
+    };
+    arena.appendChild(hero);
+
+    const objRow = document.createElement('div');
+    objRow.className = 'objects-display';
+
+    for (let i = 0; i < item.num; i++) {
+      const box = document.createElement('button');
+      box.type = 'button';
+      box.className = 'count-item v10-count-card';
+      box.innerHTML = `<span>${item.emoji}</span>`;
+      box.onclick = () => {
+        if (!box.classList.contains('tapped')) {
+          this.tapCount++;
+          box.classList.add('tapped');
+          const badge = document.createElement('span');
+          badge.className = 'tap-badge';
+          badge.textContent = this.tapCount;
+          box.appendChild(badge);
+          paudAudio.playPop();
+
+          if (this.tapCount === item.num) {
+            paudAudio.playSuccess();
+            this.launchConfetti();
+            const doneMsg = `${this.tapCount}! Hebat, semuanya ada ${item.num} ${item.itemName}!`;
+            document.getElementById('celebrationToast').textContent = `🎉 ${doneMsg}`;
+            paudAudio.speak(doneMsg);
+          } else {
+            paudAudio.speak(String(this.tapCount), 1.0);
+          }
+        } else {
+          const numLabel = box.querySelector('.tap-badge')?.textContent || '';
+          paudAudio.playPop();
+          paudAudio.speak(numLabel, 1.0);
+        }
+      };
+      objRow.appendChild(box);
+    }
+
+    arena.appendChild(objRow);
+
+    const resetCountBtn = document.createElement('button');
+    resetCountBtn.type = 'button';
+    resetCountBtn.className = 'chunky-btn teal small';
+    resetCountBtn.textContent = '🔄 Hitung Ulang dari 1';
+    resetCountBtn.onclick = () => {
+      paudAudio.playPop();
+      this.loadStage();
+    };
+    arena.appendChild(resetCountBtn);
+  }
+
+  // =========================================================
+  // 4. DUNIA BENTUK (6 BENTUK DASAR SVG + CONTOH BENDA)
+  // =========================================================
+  renderBentukExplore(arena, world) {
+    const shape = world.items[this.currentItemIdx];
+    this.markExplored('bentuk', shape.id);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${shape.name} (${this.currentItemIdx + 1}/${world.items.length})`;
+    document.getElementById('promptText').textContent = shape.speech;
+    paudAudio.speak(shape.speech);
+
+    const hero = document.createElement('button');
+    hero.type = 'button';
+    hero.className = 'v10-shape-hero';
+    hero.style.borderColor = shape.color;
+    hero.innerHTML = `
+      <svg viewBox="0 0 200 200" width="120" height="120">${shape.svg}</svg>
+      <div>
+        <div class="v10-hero-title" style="color:${shape.color};">Bentuk ${shape.name}</div>
+        <div class="v10-hero-sub" style="color:#475569;">🔊 Sentuh bentuk atau benda-benda di bawah!</div>
+      </div>
+    `;
+    hero.onclick = () => {
+      paudAudio.playPop();
+      paudAudio.speak(shape.speech);
+    };
+    arena.appendChild(hero);
+
+    const gallery = document.createElement('div');
+    gallery.className = 'v10-example-grid';
+
+    shape.examples.forEach(ex => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'v10-example-card';
+      card.style.borderColor = shape.color;
+      card.innerHTML = `
+        <span class="v10-ex-emoji">${ex.emoji}</span>
+        <span class="v10-ex-label">${ex.label}</span>
+        <span class="v10-ex-sound">🔊</span>
+      `;
+      card.onclick = () => {
+        document.querySelectorAll('.v10-example-card').forEach(c => c.classList.remove('active-pop'));
+        card.classList.add('active-pop');
+        paudAudio.playPop();
+        document.getElementById('promptText').textContent = `🔊 ${ex.speech}`;
+        paudAudio.speak(ex.speech);
+      };
+      gallery.appendChild(card);
+    });
+
+    arena.appendChild(gallery);
+  }
+
+  // =========================================================
+  // 5. DUNIA HEWAN & SUARANYA (4 HABITAT)
+  // =========================================================
+  renderHewanExplore(arena, world) {
+    const hab = world.habitats[this.currentItemIdx];
+    this.markExplored('hewan', hab.id);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${hab.name}`;
+    document.getElementById('promptText').textContent = hab.speech;
+    paudAudio.speak(hab.speech);
+
+    const gallery = document.createElement('div');
+    gallery.className = 'v10-animal-grid';
+
+    hab.animals.forEach(an => {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'v10-animal-card';
+      card.innerHTML = `
+        <span class="v10-animal-emoji">${an.emoji}</span>
+        <div class="v10-animal-name">${an.name}</div>
+        <div class="v10-animal-sound">🔊 "${an.sound}"</div>
+      `;
+      card.onclick = () => {
+        document.querySelectorAll('.v10-animal-card').forEach(c => c.classList.remove('active-pop'));
+        card.classList.add('active-pop');
+        paudAudio.playPop();
+        document.getElementById('promptText').textContent = `🔊 ${an.speech}`;
+        paudAudio.speak(an.speech);
+      };
+      gallery.appendChild(card);
+    });
+
+    arena.appendChild(gallery);
+  }
+
+  // =========================================================
+  // 6. DUNIA BESAR & KECIL (KARTU PERBANDINGAN SENTUH)
+  // =========================================================
+  renderUkuranExplore(arena, world) {
+    const pair = world.pairs[this.currentItemIdx];
+    this.markExplored('ukuran', this.currentItemIdx);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${pair.title}`;
+    document.getElementById('promptText').textContent = pair.speech;
+    paudAudio.speak(pair.speech);
+
+    const row = document.createElement('div');
+    row.className = 'size-compare-row';
+
+    const bigBtn = document.createElement('button');
+    bigBtn.type = 'button';
+    bigBtn.className = 'size-item-btn v10-size-card';
+    bigBtn.innerHTML = `
+      <span style="font-size:6.2rem; line-height:1.1;">${pair.big.emoji}</span>
+      <span class="v10-size-tag big">BESAR</span>
+      <span style="font-weight:900; font-size:1.2rem; color:#1e293b;">${pair.big.label}</span>
+      <span style="font-size:0.85rem; color:#0284c7; font-weight:800;">🔊 Sentuh Suara</span>
+    `;
+    bigBtn.onclick = () => {
+      paudAudio.playPop();
+      document.getElementById('promptText').textContent = `🔊 ${pair.big.speech}`;
+      paudAudio.speak(pair.big.speech);
+    };
+
+    const smallBtn = document.createElement('button');
+    smallBtn.type = 'button';
+    smallBtn.className = 'size-item-btn v10-size-card';
+    smallBtn.innerHTML = `
+      <span style="font-size:2.6rem; line-height:1.1; margin:1.8rem 0;">${pair.small.emoji}</span>
+      <span class="v10-size-tag small">KECIL</span>
+      <span style="font-weight:900; font-size:1.2rem; color:#1e293b;">${pair.small.label}</span>
+      <span style="font-size:0.85rem; color:#0284c7; font-weight:800;">🔊 Sentuh Suara</span>
+    `;
+    smallBtn.onclick = () => {
+      paudAudio.playPop();
+      document.getElementById('promptText').textContent = `🔊 ${pair.small.speech}`;
+      paudAudio.speak(pair.small.speech);
+    };
+
+    row.appendChild(bigBtn);
+    row.appendChild(smallBtn);
+    arena.appendChild(row);
+  }
+
+  // =========================================================
+  // 7. DUNIA KEBIASAAN BAIK (KARTU CERITA SENTUH)
+  // =========================================================
+  renderKebiasaanExplore(arena, world) {
+    const habit = world.items[this.currentItemIdx];
+    this.markExplored('kebiasaan', this.currentItemIdx);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${this.currentItemIdx + 1}/${world.items.length}`;
+    document.getElementById('promptText').textContent = habit.speech;
+    paudAudio.speak(habit.speech);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'v10-habit-hero';
+    card.innerHTML = `
+      <span style="font-size:5.2rem;">${habit.emoji}</span>
+      <div class="v10-hero-title" style="color:#15803d;">${habit.title}</div>
+      <div class="v10-hero-sub" style="color:#166534;">${habit.subtitle}</div>
+      <span class="chunky-btn green small" style="margin-top:8px;">🔊 Dengarkan Cerita Kebiasaan Baik</span>
+    `;
+    card.onclick = () => {
+      paudAudio.playPop();
+      paudAudio.speak(habit.speech);
+    };
+    arena.appendChild(card);
+  }
+
+  // =========================================================
+  // 8. DUNIA HURUF HIJAIYAH (28 HURUF BESAR BERSUARA)
+  // =========================================================
+  renderHijaiyahExplore(arena, world) {
+    const item = world.items[this.currentItemIdx];
+    this.markExplored('hijaiyah', item.num);
+
+    document.getElementById('stageBadge').textContent = `${world.title} • ${item.name} (${item.num}/28)`;
+    document.getElementById('promptText').textContent = `${item.speech} — Sentuh huruf di bawah untuk mendengarnya!`;
+    paudAudio.speak(item.speech);
+
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'hijaiyah-stage-card v10-hijaiyah-btn';
+    card.innerHTML = `
+      <div class="hijaiyah-arabic-glyph">${item.arabic}</div>
+      <div class="color-intro-title" style="color:#3730a3;">${item.name}</div>
+      <div class="color-intro-sub">🔊 Sentuh Kartu Huruf</div>
+    `;
+    card.onclick = () => {
+      paudAudio.playPop();
+      paudAudio.speak(item.speech);
+    };
+    arena.appendChild(card);
+
+    // Quick touch grid for all 28 Hijaiyah letters
+    const miniGrid = document.createElement('div');
+    miniGrid.className = 'v10-hijaiyah-grid';
+    world.items.forEach((h, idx) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'v10-hijaiyah-tile' + (idx === this.currentItemIdx ? ' active' : '');
+      b.innerHTML = `<span class="ar">${h.arabic}</span><span class="nm">${h.name}</span>`;
+      b.onclick = () => {
+        this.currentItemIdx = idx;
+        this.loadStage();
+      };
+      miniGrid.appendChild(b);
+    });
+    arena.appendChild(miniGrid);
+  }
+
+  // =========================================================
+  // 9. PUZZLE POTONG HEWAN SVG (TANPA INDIKATOR SALAH)
   // =========================================================
   shuffleArray(arr) {
     const copy = [...arr];
@@ -608,19 +948,16 @@ class TumbuhPaudApp {
       this.svgPieceRotations['p0'] = 90;
     }
 
-    document.getElementById('stageBadge').textContent = `🧩 Puzzle Hewan • Level ${lvlNum} (${animal.name})`;
+    document.getElementById('stageBadge').textContent = `🧩 Puzzle Hewan • Gambar ${lvlNum} (${animal.name})`;
     const diffBadge = document.getElementById('diffBadge');
     diffBadge.style.display = 'inline-flex';
-    diffBadge.textContent = `${levelData.tierName} • ${cutDef.label}`;
-    diffBadge.className = 'diff-pill ' + (lvlNum <= 12 ? 'diff-easy' : lvlNum <= 30 ? 'diff-medium' : 'diff-hard');
+    diffBadge.textContent = `${cutDef.label}`;
+    diffBadge.className = 'diff-pill diff-intro';
 
-    const promptStr = levelData.allowRotation
-      ? `Putar (↻) potongan gambar ${animal.name} sampai tegak, lalu pasang ke papan!`
-      : `Susun potongan puzzle menjadi gambar ${animal.name} yang utuh!`;
-
+    const promptStr = `Ayo susun potongan gambar ${animal.name} yang lucu!`;
     document.getElementById('promptBox').style.display = 'flex';
     document.getElementById('promptText').textContent = promptStr;
-    document.getElementById('btnNextLevel').textContent = `Level ${lvlNum + 1} ➡️`;
+    document.getElementById('btnNextLevel').textContent = `Gambar ${lvlNum + 1} ➡️`;
     paudAudio.speak(promptStr);
 
     const arena = document.getElementById('stageArena');
@@ -629,23 +966,19 @@ class TumbuhPaudApp {
     const workspace = document.createElement('div');
     workspace.className = 'svg-puzzle-workspace';
 
-    // Left: Wood-Framed Board
     const boardCard = document.createElement('div');
     boardCard.className = 'svg-board-card';
     boardCard.innerHTML = `
-      <div style="font-weight:900; color:#6E4224; font-size:1rem;">🖼️ Papan Puzzle — ${animal.name}</div>
+      <div style="font-weight:900; color:#6E4224; font-size:1rem;">🖼️ Papan Gambar — ${animal.name}</div>
       <div id="svg-puzzle-board" class="svg-puzzle-board wood-frame"></div>
     `;
 
-    // Right: Tray
     const trayCard = document.createElement('div');
     trayCard.className = 'svg-tray-card';
     trayCard.innerHTML = `
       <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <span style="font-weight:800; font-size:0.9rem; color:#475569;">
-          ${levelData.allowRotation ? 'Putar (↻) lalu ketuk/geser:' : 'Ketuk atau geser potongan:'}
-        </span>
-        <button id="btnShowSvgHint" class="chunky-btn orange small">💡 Contoh Utuh</button>
+        <span style="font-weight:800; font-size:0.9rem; color:#475569;">Sentuh atau geser potongan:</span>
+        <button id="btnShowSvgHint" class="chunky-btn orange small">💡 Lihat Gambar Utuh</button>
       </div>
       <div id="svg-puzzle-tray" class="svg-puzzle-tray"></div>
     `;
@@ -662,14 +995,14 @@ class TumbuhPaudApp {
 
     const boardEl = document.getElementById('svg-puzzle-board');
     const clipDefsHtml = cutDef.pieces
-      .map(p => `<clipPath id="v8-clip-${p.id}"><polygon points="${p.points}" /></clipPath>`)
+      .map(p => `<clipPath id="v10-clip-${p.id}"><polygon points="${p.points}" /></clipPath>`)
       .join('');
 
     const slotsHtml = cutDef.pieces
       .map(p => `
-        <g id="v8-slot-${p.id}" class="drop-half" data-piece="${p.id}">
+        <g id="v10-slot-${p.id}" class="drop-half" data-piece="${p.id}">
           <polygon points="${p.points}" fill="transparent" />
-          <g id="v8-placed-${p.id}" clip-path="url(#v8-clip-${p.id})" opacity="0">
+          <g id="v10-placed-${p.id}" clip-path="url(#v10-clip-${p.id})" opacity="0">
             ${animal.svg}
           </g>
         </g>
@@ -683,23 +1016,21 @@ class TumbuhPaudApp {
     boardEl.innerHTML = `
       <svg viewBox="0 0 300 300">
         <defs>${clipDefsHtml}</defs>
-        <g opacity="${levelData.guideOpacity}">
-          ${animal.svg}
-        </g>
+        <g opacity="${levelData.guideOpacity}">${animal.svg}</g>
         ${slotsHtml}
         ${linesHtml}
       </svg>
     `;
 
     cutDef.pieces.forEach(p => {
-      const slotEl = document.getElementById(`v8-slot-${p.id}`);
+      const slotEl = document.getElementById(`v10-slot-${p.id}`);
       slotEl.onclick = () => {
         if (this.svgPlacedMap[p.id]) return;
         const targetPid = this.svgSelectedPieceId || p.id;
         if (targetPid === p.id) {
-          this.attemptPlaceSvgPiece(p.id, levelData, boardEl);
+          this.attemptPlaceSvgPiece(p.id, levelData);
         } else {
-          paudAudio.playGentleTryAgain();
+          paudAudio.playPop();
         }
       };
     });
@@ -710,21 +1041,15 @@ class TumbuhPaudApp {
     shuffledPieces.forEach((pDef, orderIdx) => {
       const pieceDiv = document.createElement('div');
       pieceDiv.className = `svg-piece-slot ${cutDef.sizeClass}`;
-      pieceDiv.id = `v8-tray-${pDef.id}`;
+      pieceDiv.id = `v10-tray-${pDef.id}`;
 
-      const uid = `v8-tray-clip-${lvlNum}-${pDef.id}-${orderIdx}`;
+      const uid = `v10-tray-clip-${lvlNum}-${pDef.id}-${orderIdx}`;
       const rotDeg = this.svgPieceRotations[pDef.id];
 
       pieceDiv.innerHTML = `
         <svg viewBox="0 0 300 300" style="transform: rotate(${rotDeg}deg);">
-          <defs>
-            <clipPath id="${uid}">
-              <polygon points="${pDef.points}" />
-            </clipPath>
-          </defs>
-          <g clip-path="url(#${uid})">
-            ${animal.svg}
-          </g>
+          <defs><clipPath id="${uid}"><polygon points="${pDef.points}" /></clipPath></defs>
+          <g clip-path="url(#${uid})">${animal.svg}</g>
           <polygon points="${pDef.points}" fill="none" stroke="#6E4224" stroke-width="6" />
         </svg>
         ${levelData.allowRotation ? `<button type="button" class="btn-rotate-piece" title="Putar Potongan">↻</button>` : ''}
@@ -737,8 +1062,7 @@ class TumbuhPaudApp {
           if (this.svgPlacedMap[pDef.id]) return;
           paudAudio.playPop();
           this.svgPieceRotations[pDef.id] = (this.svgPieceRotations[pDef.id] + 90) % 360;
-          const svgEl = pieceDiv.querySelector('svg');
-          svgEl.style.transform = `rotate(${this.svgPieceRotations[pDef.id]}deg)`;
+          pieceDiv.querySelector('svg').style.transform = `rotate(${this.svgPieceRotations[pDef.id]}deg)`;
         });
       }
 
@@ -746,7 +1070,6 @@ class TumbuhPaudApp {
       trayEl.appendChild(pieceDiv);
     });
 
-    // Render Bottom Quick Bar with Level Jump Dots
     this.renderSvgPuzzleBottomBar(lvlNum);
   }
 
@@ -756,11 +1079,11 @@ class TumbuhPaudApp {
     const dotsBox = document.getElementById('bottomDotsContainer');
 
     bar.style.display = 'flex';
-    btnNext.textContent = `Lanjut ke Level ${lvlNum + 1} ➡️`;
+    btnNext.textContent = `Lanjut ke Gambar ${lvlNum + 1} ➡️`;
     dotsBox.innerHTML = '';
 
-    const maxVisible = Math.max(20, this.state.svgHighestLevel + 5, lvlNum + 5);
-    const startLvl = Math.max(1, lvlNum - 8);
+    const maxVisible = Math.max(15, this.state.svgHighestLevel + 4, lvlNum + 4);
+    const startLvl = Math.max(1, lvlNum - 6);
 
     for (let l = startLvl; l <= maxVisible; l++) {
       const b = document.createElement('button');
@@ -810,7 +1133,7 @@ class TumbuhPaudApp {
       el.style.zIndex = '';
 
       const boardRect = boardEl.getBoundingClientRect();
-      const margin = 36;
+      const margin = 40;
       const insideBoard =
         e.clientX >= boardRect.left - margin &&
         e.clientX <= boardRect.right + margin &&
@@ -820,7 +1143,7 @@ class TumbuhPaudApp {
       el.style.transform = '';
 
       if (insideBoard) {
-        this.attemptPlaceSvgPiece(pid, levelData, boardEl);
+        this.attemptPlaceSvgPiece(pid, levelData);
       }
     });
   }
@@ -829,8 +1152,8 @@ class TumbuhPaudApp {
     if (this.svgPlacedMap[pid]) return;
 
     if (levelData.allowRotation && this.svgPieceRotations[pid] % 360 !== 0) {
-      paudAudio.playGentleTryAgain();
-      paudAudio.speak('Putar dulu potongannya supaya tegak ya!');
+      paudAudio.playPop();
+      paudAudio.speak('Ayo putar dulu potongannya supaya tegak ya!');
       return;
     }
 
@@ -838,10 +1161,10 @@ class TumbuhPaudApp {
     this.svgSelectedPieceId = null;
     paudAudio.playSnap();
 
-    const placedArt = document.getElementById(`v8-placed-${pid}`);
+    const placedArt = document.getElementById(`v10-placed-${pid}`);
     if (placedArt) placedArt.setAttribute('opacity', '1');
 
-    const trayPiece = document.getElementById(`v8-tray-${pid}`);
+    const trayPiece = document.getElementById(`v10-tray-${pid}`);
     if (trayPiece) {
       trayPiece.classList.remove('selected');
       trayPiece.classList.add('placed');
@@ -861,473 +1184,17 @@ class TumbuhPaudApp {
 
       paudAudio.playSuccess();
       this.launchConfetti();
-      const winMsg = `Hebat sekali! Kamu berhasil menyusun puzzle ${animal.name}!`;
+      const winMsg = `Hebat sekali! Gambar ${animal.name} sudah tersusun rapi!`;
       document.getElementById('celebrationToast').textContent = `🎉 ${winMsg} (+1 ⭐)`;
-      setTimeout(() => paudAudio.speak(winMsg, 1.0), 300);
+      setTimeout(() => paudAudio.speak(winMsg, 0.95), 300);
     }
   }
 
   // =========================================================
-  // V8 MODULE B: DUNIA WARNA TERINTEGRASI (CARDS + QUIZ + 50 LEVEL)
+  // 10. MURATTAL JUZ 30 & AL-FATIHAH
   // =========================================================
-  renderIntegratedWarnaWorld() {
-    const arena = document.getElementById('stageArena');
-    arena.innerHTML = '';
-
-    // Sub-mode switcher tabs
-    const tabs = document.createElement('div');
-    tabs.className = 'v8-mode-tabs';
-    tabs.innerHTML = `
-      <button class="v8-mode-tab ${this.warnaSubMode === 'cards' ? 'active' : ''}" data-mode="cards">
-        🔊 1. Kartu Warna Bersuara (9 Warna)
-      </button>
-      <button class="v8-mode-tab ${this.warnaSubMode === 'quiz' ? 'active' : ''}" data-mode="quiz">
-        🎯 2. Kuis Tebak Warna Bertahap
-      </button>
-      <button class="v8-mode-tab ${this.warnaSubMode === 'curriculum' ? 'active' : ''}" data-mode="curriculum">
-        📚 3. Petualangan 50 Level Warna
-      </button>
-    `;
-    arena.appendChild(tabs);
-
-    tabs.querySelectorAll('.v8-mode-tab').forEach(btn => {
-      btn.onclick = () => {
-        paudAudio.playPop();
-        this.warnaSubMode = btn.dataset.mode;
-        this.loadStage();
-      };
-    });
-
-    if (this.warnaSubMode === 'cards') {
-      document.getElementById('stageBadge').textContent = '🎨 Dunia Warna • Pengenalan 9 Warna';
-      const diffBadge = document.getElementById('diffBadge');
-      diffBadge.style.display = 'inline-flex';
-      diffBadge.textContent = 'Mejikuhibiniu + Hitam & Putih';
-      diffBadge.className = 'diff-pill diff-intro';
-
-      document.getElementById('promptBox').style.display = 'flex';
-      document.getElementById('promptText').textContent = 'Sentuh salah satu kotak warna besar di bawah untuk mendengar suaranya!';
-
-      const grid = document.createElement('div');
-      grid.className = 'color-learn-grid';
-
-      COLOR_ITEMS.forEach(item => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'color-big-card' + (item.isLight ? ' light-surface' : '');
-        card.style.backgroundColor = item.hex;
-        card.style.color = item.textColor;
-        card.innerHTML = `
-          <span class="color-emoji">${item.emoji}</span>
-          <span class="color-card-title">${item.name}</span>
-          <span class="tap-sound-hint">🔊 Klik Suara</span>
-        `;
-        card.onclick = () => {
-          document.querySelectorAll('.color-big-card').forEach(c => c.classList.remove('active-speak'));
-          card.classList.add('active-speak');
-          document.getElementById('promptText').textContent = `🔊 "${item.speech}"`;
-          paudAudio.speak(item.speech, 0.92, null, () => card.classList.remove('active-speak'));
-        };
-        grid.appendChild(card);
-      });
-
-      arena.appendChild(grid);
-
-      const toQuizBtn = document.createElement('button');
-      toQuizBtn.className = 'chunky-btn green';
-      toQuizBtn.textContent = '🎯 Lanjut ke Kuis Tebak Warna Bertahap ➡️';
-      toQuizBtn.onclick = () => {
-        paudAudio.playPop();
-        this.warnaSubMode = 'quiz';
-        this.loadStage();
-      };
-      arena.appendChild(toQuizBtn);
-      return;
-    }
-
-    if (this.warnaSubMode === 'quiz') {
-      const cfg = getColorQuizConfig(this.colorQuizLevel);
-      document.getElementById('stageBadge').textContent = `🎨 Kuis Tebak Warna • Level ${cfg.level}`;
-      const diffBadge = document.getElementById('diffBadge');
-      diffBadge.style.display = 'inline-flex';
-      diffBadge.textContent = cfg.tierLabel;
-      diffBadge.className = 'diff-pill ' + (cfg.level <= 10 ? 'diff-easy' : cfg.level <= 24 ? 'diff-medium' : 'diff-hard');
-
-      const candidates = COLOR_ITEMS.filter(c => c.id !== this.colorLastTargetId);
-      this.colorQuizTarget = candidates[Math.floor(Math.random() * candidates.length)];
-      this.colorLastTargetId = this.colorQuizTarget.id;
-
-      const qText = `Mana warna ${this.colorQuizTarget.name}?`;
-      document.getElementById('promptBox').style.display = 'flex';
-      document.getElementById('promptText').textContent = qText;
-      document.getElementById('btnNextLevel').textContent = `Level ${cfg.level + 1} ➡️`;
-      paudAudio.speak(qText);
-
-      const distractors = this.shuffleArray(COLOR_ITEMS.filter(c => c.id !== this.colorQuizTarget.id)).slice(0, cfg.optionCount - 1);
-      const options = this.shuffleArray([this.colorQuizTarget, ...distractors]);
-
-      const grid = document.createElement('div');
-      grid.className = 'color-quiz-grid' + (cfg.optionCount >= 3 && cfg.optionCount !== 4 ? ' cols-3' : '');
-
-      options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'quiz-option-card';
-        btn.style.backgroundColor = opt.hex;
-        btn.style.color = opt.textColor;
-        if (opt.isLight) btn.style.borderColor = '#cbd5e1';
-
-        const emojiHtml = cfg.showEmoji ? `<span style="font-size:2.3rem;">${opt.emoji}</span>` : '';
-        const labelHtml = cfg.showLabel ? `<span>${opt.name}</span>` : '';
-        btn.innerHTML = `${emojiHtml}${labelHtml}`;
-
-        btn.onclick = () => {
-          if (opt.id === this.colorQuizTarget.id) {
-            paudAudio.playSuccess();
-            btn.classList.add('correct-picked');
-            this.state.stars += 1;
-            this.state.colorQuizLevel = cfg.level + 1;
-            this.saveState();
-            const msg = `Benar sekali! ${opt.speech}!`;
-            document.getElementById('celebrationToast').textContent = `🎉 ${msg} (+1 ⭐)`;
-            paudAudio.speak(msg);
-          } else {
-            paudAudio.playGentleTryAgain();
-            btn.classList.remove('shake');
-            void btn.offsetWidth;
-            btn.classList.add('shake');
-            paudAudio.speak(`Bukan, ${opt.speech}. Ayo cari warna ${this.colorQuizTarget.name}!`);
-          }
-        };
-        grid.appendChild(btn);
-      });
-
-      arena.appendChild(grid);
-
-      const bar = document.getElementById('bottomQuickBar');
-      bar.style.display = 'flex';
-      document.getElementById('btnBottomNext').textContent = `Soal Berikutnya (Level ${cfg.level + 1}) ➡️`;
-      document.getElementById('bottomDotsContainer').innerHTML = '';
-      return;
-    }
-
-    // Mode 3: Classic 50 Levels Warna Curriculum
-    const world = PAUD_CURRICULUM.warna;
-    const lvl = world.levels[this.currentLevelIdx];
-    const total = world.levels.length;
-    document.getElementById('stageBadge').textContent = `${world.title} • Level ${lvl.id}/${total}`;
-    const diffBadge = document.getElementById('diffBadge');
-    diffBadge.style.display = 'inline-flex';
-    diffBadge.textContent = `Tahap: ${lvl.diff}`;
-    diffBadge.className = 'diff-pill ' + (lvl.diff === 'Perkenalan' ? 'diff-intro' : lvl.diff === 'Mudah' ? 'diff-easy' : 'diff-medium');
-    document.getElementById('promptBox').style.display = 'flex';
-    document.getElementById('promptText').textContent = lvl.prompt;
-    paudAudio.speak(lvl.prompt);
-    this.renderWarnaCurriculumStage(arena, lvl);
-  }
-
-  renderWarnaCurriculumStage(arena, lvl) {
-    const swatch = document.createElement('div');
-    swatch.className = 'color-swatch-box';
-    swatch.style.background = lvl.swatch;
-    swatch.textContent = lvl.emoji;
-    arena.appendChild(swatch);
-
-    if (lvl.introOnly) {
-      const labelCard = document.createElement('div');
-      labelCard.className = 'color-intro-card';
-      labelCard.innerHTML = `
-        <div class="color-intro-title" style="color:${lvl.swatch === '#facc15' ? '#ca8a04' : lvl.swatch};">${lvl.colorName}</div>
-        <div class="color-intro-sub">${lvl.exampleText || ''}</div>
-      `;
-      arena.appendChild(labelCard);
-
-      const actionRow = document.createElement('div');
-      actionRow.style.cssText = 'display:flex; gap:12px; flex-wrap:wrap; justify-content:center;';
-
-      const speakBtn = document.createElement('button');
-      speakBtn.className = 'chunky-btn teal';
-      speakBtn.textContent = `🔊 Sebutkan "${lvl.colorName}"`;
-      speakBtn.onclick = () => paudAudio.speak(lvl.prompt);
-      actionRow.appendChild(speakBtn);
-
-      const nextIntroBtn = document.createElement('button');
-      nextIntroBtn.className = 'chunky-btn green';
-      nextIntroBtn.textContent = this.currentLevelIdx < 5 ? '✅ Kenal! Warna Berikutnya ➡️' : '✅ Kenal! Mulai Tebak Warna ➡️';
-      nextIntroBtn.onclick = () => {
-        this.handleWin(`Pintar! Ini adalah warna ${lvl.colorName}!`);
-        setTimeout(() => {
-          const world = PAUD_CURRICULUM.warna;
-          if (this.currentLevelIdx < world.levels.length - 1) {
-            this.currentLevelIdx++;
-            this.loadStage();
-          }
-        }, 1100);
-      };
-      actionRow.appendChild(nextIntroBtn);
-
-      arena.appendChild(actionRow);
-      return;
-    }
-
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
-  }
-
-  // =========================================================
-  // CLASSIC 9 WORLDS RENDERERS (FROM v7)
-  // =========================================================
-  renderBentukStage(arena, lvl) {
-    const card = document.createElement('div');
-    card.className = 'visual-stage-card';
-    card.style.fontSize = '4.4rem';
-    card.textContent = lvl.visual;
-    arena.appendChild(card);
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
-  }
-
-  renderUkuranStage(arena, lvl) {
-    const row = document.createElement('div');
-    row.className = 'size-compare-row';
-
-    lvl.items.forEach(item => {
-      const btn = document.createElement('button');
-      btn.className = 'size-item-btn';
-      btn.innerHTML = `
-        <span style="font-size:${(2.9 * item.scale).toFixed(2)}rem; line-height:1.1;">${item.emoji}</span>
-        <span style="font-weight:900; font-size:1rem; color:#1e293b;">${item.label}</span>
-      `;
-      btn.onclick = () => {
-        if (item.label === lvl.answer) {
-          btn.style.borderColor = '#22c55e';
-          btn.style.background = '#dcfce7';
-          this.handleWin(`Pintar sekali! Jawabannya adalah ${lvl.answer}!`);
-        } else {
-          btn.style.borderColor = '#ef4444';
-          btn.style.background = '#fee2e2';
-          paudAudio.playGentleTryAgain();
-          paudAudio.speak('Ayo amati ukurannya lagi ya!');
-        }
-      };
-      row.appendChild(btn);
-    });
-
-    arena.appendChild(row);
-  }
-
-  renderAngkaStage(arena, lvl) {
-    const objRow = document.createElement('div');
-    objRow.className = 'objects-display';
-
-    for (let i = 0; i < lvl.count; i++) {
-      const item = document.createElement('div');
-      item.className = 'count-item';
-      item.textContent = lvl.emoji;
-      item.onclick = () => {
-        if (!item.classList.contains('tapped')) {
-          this.tapCount++;
-          item.classList.add('tapped');
-          const badge = document.createElement('span');
-          badge.className = 'tap-badge';
-          badge.textContent = this.tapCount;
-          item.appendChild(badge);
-          paudAudio.playPop();
-          paudAudio.speak(String(this.tapCount), 1.05);
-        }
-      };
-      objRow.appendChild(item);
-    }
-    arena.appendChild(objRow);
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
-  }
-
-  renderHurufStage(arena, lvl) {
-    const card = document.createElement('div');
-    card.className = 'visual-stage-card';
-    card.style.fontSize = '4.4rem';
-    card.textContent = lvl.emoji;
-    arena.appendChild(card);
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
-  }
-
-  renderHewanStage(arena, lvl) {
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
-  }
-
-  renderOptionsRow(arena, options, answer) {
-    const row = document.createElement('div');
-    row.className = 'options-row';
-
-    options.forEach(opt => {
-      const btn = document.createElement('button');
-      btn.className = 'answer-tile';
-      btn.textContent = opt;
-      btn.onclick = () => {
-        if (opt === answer) {
-          btn.classList.add('correct');
-          this.handleWin(`Hebat! Jawabannya benar: ${opt}!`);
-        } else {
-          btn.classList.add('wrong');
-          paudAudio.playGentleTryAgain();
-          paudAudio.speak('Hampir tepat, coba pilih yang lain ya!');
-        }
-      };
-      row.appendChild(btn);
-    });
-
-    arena.appendChild(row);
-  }
-
-  renderPuzzleStage(arena, lvl) {
-    const totalSlots = lvl.slots.length;
-    this.puzzleState = new Array(totalSlots).fill(null);
-
-    const pieces = lvl.slots.map((s, i) => ({
-      origIdx: i,
-      value: s.value,
-      sub: s.sub,
-      used: false
-    }));
-    const shuffled = [...pieces].sort(() => Math.random() - 0.5);
-    if (shuffled.every((p, i) => p.origIdx === i) && shuffled.length > 1) {
-      [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
-    }
-
-    const wrapper = document.createElement('div');
-    wrapper.className = 'puzzle-wrapper';
-
-    const hintNote = document.createElement('div');
-    hintNote.style.cssText = 'font-size:0.9rem; font-weight:800; color:#0369a1;';
-    hintNote.textContent = '💡 Sentuh keping puzzle kuning di bawah, lalu sentuh kotak kosong tujuannya!';
-    wrapper.appendChild(hintNote);
-
-    const board = document.createElement('div');
-    board.className = 'puzzle-board';
-    board.style.gridTemplateColumns = `repeat(${lvl.cols}, 1fr)`;
-
-    const renderBoardAndTray = () => {
-      board.innerHTML = '';
-      lvl.slots.forEach((slotMeta, sIdx) => {
-        const slotEl = document.createElement('div');
-        const placed = this.puzzleState[sIdx];
-        slotEl.className = 'puzzle-slot' + (placed ? ' filled' : '');
-        if (placed) {
-          slotEl.innerHTML = `<span>${placed.value}</span><span style="font-size:0.75rem; color:#15803d;">${placed.sub}</span>`;
-        } else {
-          slotEl.innerHTML = `<span style="font-size:0.85rem; color:#0284c7;">${slotMeta.hint}</span>`;
-        }
-
-        slotEl.onclick = () => {
-          if (placed && this.selectedPieceIdx === null) {
-            placed.used = false;
-            this.puzzleState[sIdx] = null;
-            paudAudio.playPop();
-            renderBoardAndTray();
-            return;
-          }
-
-          if (this.selectedPieceIdx !== null) {
-            const chosenPiece = shuffled[this.selectedPieceIdx];
-            if (chosenPiece.origIdx === sIdx) {
-              if (this.puzzleState[sIdx]) this.puzzleState[sIdx].used = false;
-              chosenPiece.used = true;
-              this.puzzleState[sIdx] = chosenPiece;
-              this.selectedPieceIdx = null;
-              paudAudio.playPop();
-              paudAudio.speak(chosenPiece.sub, 1.05);
-              renderBoardAndTray();
-
-              if (this.puzzleState.every((p, idx) => p && p.origIdx === idx)) {
-                this.handleWin('Luar biasa! Semua keping puzzle tersusun rapi!');
-              }
-            } else {
-              paudAudio.playGentleTryAgain();
-              paudAudio.speak(`Kotak ini untuk ${slotMeta.hint}, coba kotak lainnya ya!`);
-            }
-          }
-        };
-        board.appendChild(slotEl);
-      });
-
-      tray.innerHTML = '';
-      shuffled.forEach((piece, pIdx) => {
-        const pEl = document.createElement('div');
-        pEl.className = 'puzzle-piece' +
-          (piece.used ? ' used' : '') +
-          (this.selectedPieceIdx === pIdx ? ' selected' : '');
-        pEl.innerHTML = `<span>${piece.value}</span><span style="font-size:0.75rem; color:#854d0e;">${piece.sub}</span>`;
-        pEl.onclick = () => {
-          if (piece.used) return;
-          this.selectedPieceIdx = (this.selectedPieceIdx === pIdx) ? null : pIdx;
-          paudAudio.playPop();
-          renderBoardAndTray();
-        };
-        tray.appendChild(pEl);
-      });
-    };
-
-    const tray = document.createElement('div');
-    tray.className = 'puzzle-pieces-tray';
-
-    wrapper.appendChild(board);
-    wrapper.appendChild(tray);
-    arena.appendChild(wrapper);
-    renderBoardAndTray();
-  }
-
-  renderKebiasaanStage(arena, lvl) {
-    const slotBox = document.createElement('div');
-    slotBox.className = 'sequence-slots';
-    slotBox.innerHTML = '<span style="color:#64748b; font-size:0.95rem;">Sentuh langkah-langkah di bawah secara berurutan (1, 2, 3...)</span>';
-    arena.appendChild(slotBox);
-
-    const shuffled = [...lvl.steps].sort(() => Math.random() - 0.5);
-    if (shuffled.every((v, i) => v === lvl.steps[i]) && shuffled.length > 1) {
-      [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
-    }
-
-    const row = document.createElement('div');
-    row.className = 'options-row';
-
-    shuffled.forEach(stepText => {
-      const btn = document.createElement('button');
-      btn.className = 'answer-tile';
-      btn.textContent = stepText;
-      btn.onclick = () => {
-        const expected = lvl.steps[this.seqProgress.length];
-        if (stepText === expected) {
-          this.seqProgress.push(stepText);
-          btn.disabled = true;
-          btn.style.opacity = '0.45';
-          paudAudio.playPop();
-          paudAudio.speak(stepText, 1.05);
-
-          slotBox.innerHTML = '';
-          this.seqProgress.forEach((s, idx) => {
-            const tag = document.createElement('span');
-            tag.className = 'seq-step';
-            tag.textContent = `${idx + 1}. ${s}`;
-            slotBox.appendChild(tag);
-          });
-
-          if (this.seqProgress.length === lvl.steps.length) {
-            this.handleWin('Keren! Urutan kebiasaan baiknya sudah lengkap!');
-          }
-        } else {
-          paudAudio.playGentleTryAgain();
-          paudAudio.speak('Coba ingat langkah mana yang lebih dulu ya!');
-        }
-      };
-      row.appendChild(btn);
-    });
-
-    arena.appendChild(row);
-  }
-
   async getSurahAyatData(surah) {
-    if (surah.ayat && surah.ayat.length === surah.ayatCount) {
-      return surah.ayat;
-    }
-
+    if (surah.ayat && surah.ayat.length === surah.ayatCount) return surah.ayat;
     const cacheKey = `tumbuh_paud_surah_cache_${surah.surahNumber}`;
     try {
       const cached = localStorage.getItem(cacheKey);
@@ -1364,7 +1231,7 @@ class TumbuhPaudApp {
         num: i,
         arabic: `الآية ${i}`,
         latin: '',
-        arti: `Ayat ke-${i} (${surah.name}) — Klik tombol dengar untuk memutar murattal.`
+        arti: `Ayat ke-${i} (${surah.name}) — Sentuh tombol dengar untuk memutar murattal.`
       });
     }
     return fallback;
@@ -1379,7 +1246,6 @@ class TumbuhPaudApp {
     diffBadge.style.display = 'inline-flex';
     diffBadge.textContent = '🕌 Qori: Syekh Mahmoud Khalil Al-Husary';
     diffBadge.className = 'diff-pill diff-quran';
-
     document.getElementById('promptBox').style.display = 'none';
 
     const arena = document.getElementById('stageArena');
@@ -1394,17 +1260,7 @@ class TumbuhPaudApp {
       <div class="quran-controls">
         <button id="btnPlayFullSurah" class="chunky-btn emerald">▶️ Putar Satu Surat Penuh</button>
         <button id="btnStopSurah" class="chunky-btn orange">⏹️ Berhenti</button>
-        <button id="btnMarkAllAyat" class="chunky-btn blue">✅ Tandai Semua Ayat Hafal</button>
-        <button id="btnMarkHafal" class="chunky-btn purple">⭐ Tandai Surat Selesai (+1 Bintang)</button>
-      </div>
-      <div class="quran-progress-box">
-        <div class="quran-progress-header">
-          <span id="surahMemText">Hafalan Ayat: 0 / ${surah.ayatCount} ayat (0%)</span>
-          <span id="surahMemBadge">📖 Belum dimulai</span>
-        </div>
-        <div class="quran-progress-track">
-          <div id="surahMemBar" class="quran-progress-fill" style="width:0%;"></div>
-        </div>
+        <button id="btnMarkHafal" class="chunky-btn purple">⭐ Tandai Sudah Didengar (+1 Bintang)</button>
       </div>
     `;
     arena.appendChild(header);
@@ -1422,17 +1278,15 @@ class TumbuhPaudApp {
     arena.appendChild(loadingBox);
 
     const ayatData = await this.getSurahAyatData(surah);
-    if (this.currentWorldKey !== 'juz30' || this.currentLevelIdx !== idx) return;
+    if (this.currentWorldKey !== 'juz30' || this.currentItemIdx !== idx) return;
     loadingBox.remove();
 
     const list = document.createElement('div');
     list.className = 'ayat-list';
 
     ayatData.forEach((ay, aIdx) => {
-      const ayatKey = `${surah.surahNumber}_${ay.num}`;
-      const isMem = !!(this.state.ayatMemorized && this.state.ayatMemorized[ayatKey]);
       const card = document.createElement('div');
-      card.className = 'ayat-card' + (isMem ? ' memorized' : '');
+      card.className = 'ayat-card';
       card.id = `ayat-card-${aIdx}`;
       const latinHtml = ay.latin ? `<div class="ayat-latin">${ay.latin}</div>` : '';
       card.innerHTML = `
@@ -1445,13 +1299,7 @@ class TumbuhPaudApp {
             ${latinHtml}
             <div class="ayat-arti">"${ay.arti}"</div>
           </div>
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            <label class="ayat-check-label">
-              <input type="checkbox" id="chk-ayat-${aIdx}" ${isMem ? 'checked' : ''} />
-              <span>Hafal</span>
-            </label>
-            <button class="chunky-btn teal small" id="btn-ayat-${aIdx}">🔊 Ayat ${ay.num}</button>
-          </div>
+          <button class="chunky-btn teal" id="btn-ayat-${aIdx}">🔊 Dengar Ayat ${ay.num}</button>
         </div>
       `;
       list.appendChild(card);
@@ -1477,116 +1325,21 @@ class TumbuhPaudApp {
       paudAudio.stopAll();
       this.highlightAyat(-1);
     };
-
-    const refreshSurahProgress = () => {
-      if (!this.state.ayatMemorized) this.state.ayatMemorized = {};
-      let memCount = 0;
-      for (let n = 1; n <= surah.ayatCount; n++) {
-        if (this.state.ayatMemorized[`${surah.surahNumber}_${n}`]) memCount++;
-      }
-      const pct = surah.ayatCount > 0 ? Math.round((memCount / surah.ayatCount) * 100) : 0;
-      const txtEl = document.getElementById('surahMemText');
-      const barEl = document.getElementById('surahMemBar');
-      const badgeEl = document.getElementById('surahMemBadge');
-      if (txtEl) txtEl.textContent = `Hafalan Ayat: ${memCount} / ${surah.ayatCount} ayat (${pct}%)`;
-      if (barEl) barEl.style.width = `${pct}%`;
-      if (badgeEl) {
-        badgeEl.textContent = pct === 100 ? '🌟 Hafal Lengkap!' : pct > 0 ? '📗 Sedang Menghafal' : '📖 Belum dimulai';
-      }
-    };
-
-    ayatData.forEach((ay, aIdx) => {
-      setTimeout(() => {
-        const chk = document.getElementById(`chk-ayat-${aIdx}`);
-        const cardEl = document.getElementById(`ayat-card-${aIdx}`);
-        if (chk) {
-          chk.onchange = () => {
-            if (!this.state.ayatMemorized) this.state.ayatMemorized = {};
-            const k = `${surah.surahNumber}_${ay.num}`;
-            this.state.ayatMemorized[k] = chk.checked;
-            if (cardEl) cardEl.classList.toggle('memorized', chk.checked);
-            this.saveState();
-            refreshSurahProgress();
-            if (chk.checked) paudAudio.playPop();
-          };
-        }
-      }, 0);
-    });
-
-    document.getElementById('btnMarkAllAyat').onclick = () => {
-      if (!this.state.ayatMemorized) this.state.ayatMemorized = {};
-      ayatData.forEach((ay, aIdx) => {
-        this.state.ayatMemorized[`${surah.surahNumber}_${ay.num}`] = true;
-        const chk = document.getElementById(`chk-ayat-${aIdx}`);
-        const cardEl = document.getElementById(`ayat-card-${aIdx}`);
-        if (chk) chk.checked = true;
-        if (cardEl) cardEl.classList.add('memorized');
-      });
-      this.saveState();
-      refreshSurahProgress();
-      this.handleWin(`MasyaAllah! Semua ayat ${surah.name} ditandai sudah hafal!`);
-    };
-
-    refreshSurahProgress();
-
     document.getElementById('btnMarkHafal').onclick = () => {
-      this.handleWin(`MasyaAllah! Ananda sudah berlatih menghafal ${surah.name}!`);
+      this.markExplored('juz30', surah.surahNumber);
+      paudAudio.playSuccess();
+      this.launchConfetti();
+      const msg = `MasyaAllah! Ananda sudah menyimak ${surah.name}!`;
+      document.getElementById('celebrationToast').textContent = `🎉 ${msg} (+1 ⭐)`;
+      setTimeout(() => paudAudio.speak(msg, 0.95), 300);
     };
-  }
-
-  renderHijaiyahStage(arena, lvl) {
-    const card = document.createElement('div');
-    card.className = 'hijaiyah-stage-card';
-    card.innerHTML = `<div class="hijaiyah-arabic-glyph">${lvl.arabic}</div>`;
-    arena.appendChild(card);
-
-    if (lvl.introOnly) {
-      const infoCard = document.createElement('div');
-      infoCard.className = 'color-intro-card';
-      infoCard.innerHTML = `
-        <div class="color-intro-title" style="color:#3730a3;">${lvl.name}</div>
-        <div class="color-intro-sub">${lvl.exampleText || ''}</div>
-      `;
-      arena.appendChild(infoCard);
-
-      const actionRow = document.createElement('div');
-      actionRow.style.cssText = 'display:flex; gap:12px; flex-wrap:wrap; justify-content:center;';
-
-      const speakBtn = document.createElement('button');
-      speakBtn.className = 'chunky-btn teal';
-      speakBtn.textContent = `🔊 Dengarkan "${lvl.name}"`;
-      speakBtn.onclick = () => paudAudio.speak(`${lvl.name}. ${lvl.exampleText || ''}`);
-      actionRow.appendChild(speakBtn);
-
-      const nextBtn = document.createElement('button');
-      nextBtn.className = 'chunky-btn green';
-      nextBtn.textContent = '✅ Sudah Kenal! Lanjut ➡️';
-      nextBtn.onclick = () => {
-        this.handleWin(`MasyaAllah! Huruf/tanda baca ${lvl.name} sudah dikenali!`);
-        setTimeout(() => {
-          const world = PAUD_CURRICULUM[this.currentWorldKey];
-          if (this.currentLevelIdx < world.levels.length - 1) {
-            this.currentLevelIdx++;
-            this.loadStage();
-          }
-        }, 1100);
-      };
-      actionRow.appendChild(nextBtn);
-
-      arena.appendChild(actionRow);
-      return;
-    }
-
-    this.renderOptionsRow(arena, lvl.options, lvl.answer);
   }
 
   highlightAyat(aIdx) {
     document.querySelectorAll('.ayat-card').forEach((el, i) => {
       const active = i === aIdx;
       el.classList.toggle('playing', active);
-      if (active) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (active) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
   }
 
@@ -1612,70 +1365,21 @@ class TumbuhPaudApp {
       },
       () => {
         document.getElementById('celebrationToast').textContent =
-          'ℹ️ Mode offline aktif: memutar pelafalan bawaan perangkat. Hubungkan internet untuk suara Syekh Al-Husary.';
+          'ℹ️ Mode offline aktif: memutar pelafalan perangkat.';
       }
     );
-  }
-
-  handleWin(message) {
-    const world = PAUD_CURRICULUM[this.currentWorldKey];
-    const itemId = world.isQuran
-      ? world.surahs[this.currentLevelIdx].surahNumber
-      : world.levels[this.currentLevelIdx].id;
-    const key = `${this.currentWorldKey}_${itemId}`;
-
-    if (!this.state.completed[key]) {
-      this.state.completed[key] = true;
-      this.state.stars += 1;
-      this.saveState();
-      this.renderLevelStrip();
-    }
-
-    paudAudio.playSuccess();
-    this.launchConfetti();
-    document.getElementById('celebrationToast').textContent = `🎉 ${message} (+1 ⭐)`;
-    setTimeout(() => paudAudio.speak(message, 1.0), 320);
   }
 
   renderParentSummary() {
     const container = document.getElementById('parentSummaryGrid');
     container.innerHTML = '';
 
-    const streakBox = document.createElement('div');
-    streakBox.className = 'parent-item';
-    streakBox.innerHTML = `
-      <strong>🔥 Rutinitas Harian</strong>
-      <div style="font-size:0.88rem; color:#475569; margin:4px 0;">Beruntun: ${this.state.streak || 0} hari • Rekor: ${this.state.bestStreak || 0} hari</div>
-      <div style="font-size:0.8rem; color:#64748b;">Klaim Hadiah Harian tiap hari untuk menjaga rangkaian.</div>
-    `;
-    container.appendChild(streakBox);
-
-    // 1. Summary for SVG Animal Puzzle
-    const svgDone = this.state.svgPuzzlesCompleted.length;
-    const svgBox = document.createElement('div');
-    svgBox.className = 'parent-item';
-    svgBox.innerHTML = `
-      <strong>🧩 Puzzle Potong Hewan SVG</strong>
-      <div style="font-size:0.88rem; color:#475569; margin:4px 0;">Selesai: ${svgDone} level (Tertinggi: Level ${this.state.svgHighestLevel})</div>
-      <div style="background:#e2e8f0; height:10px; border-radius:99px; overflow:hidden;">
-        <div style="background:#f59e0b; width:${Math.min(100, Math.round((svgDone / Math.max(20, this.state.svgHighestLevel)) * 100))}%; height:100%;"></div>
-      </div>
-    `;
-    container.appendChild(svgBox);
-
-    // 2. Summary for 10 PAUD Worlds
-    Object.entries(PAUD_CURRICULUM).forEach(([key, world]) => {
-      const done = this.getWorldCompletedCount(key);
-      const total = world.isQuran ? world.surahs.length : world.levels.length;
-      const pct = Math.round((done / total) * 100);
+    this.getAllWorldDefinitions().forEach(w => {
       const box = document.createElement('div');
       box.className = 'parent-item';
       box.innerHTML = `
-        <strong>${world.title}</strong>
-        <div style="font-size:0.88rem; color:#475569; margin:4px 0;">Selesai: ${done} dari ${total} (${pct}%)</div>
-        <div style="background:#e2e8f0; height:10px; border-radius:99px; overflow:hidden;">
-          <div style="background:#22c55e; width:${pct}%; height:100%;"></div>
-        </div>
+        <strong>${w.title}</strong>
+        <div style="font-size:0.88rem; color:#475569; margin:4px 0;">Telah dijelajahi: ${w.totalLabel}</div>
       `;
       container.appendChild(box);
     });
