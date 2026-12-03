@@ -1,8 +1,12 @@
+### 2. `js/paud-audio.js`
+
+```javascript
 class PaudAudioEngine {
   constructor() {
     this.soundEnabled = true;
     this.ctx = null;
     this.quranPlayer = new Audio();
+    this.sfxPlayer = new Audio();
     this.isPlayingQuran = false;
 
     if ('speechSynthesis' in window) {
@@ -28,7 +32,14 @@ class PaudAudioEngine {
     }
     this.quranPlayer.pause();
     this.quranPlayer.currentTime = 0;
+    this.quranPlayer.onended = null;
+    this.quranPlayer.onerror = null;
     this.isPlayingQuran = false;
+
+    this.sfxPlayer.pause();
+    this.sfxPlayer.currentTime = 0;
+    this.sfxPlayer.onended = null;
+    this.sfxPlayer.onerror = null;
   }
 
   speak(text, rate = 0.92, onStart = null, onEnd = null) {
@@ -55,6 +66,43 @@ class PaudAudioEngine {
     } else {
       if (onStart) onStart();
       setTimeout(() => { if (onEnd) onEnd(); }, 800);
+    }
+  }
+
+  playLocalAudio(src, fallbackText = '', onEnd = null, rate = 0.88) {
+    if (!this.soundEnabled) {
+      if (onEnd) onEnd();
+      return;
+    }
+    this.stopAll();
+    if (!src) {
+      this.speak(fallbackText, rate, null, onEnd);
+      return;
+    }
+
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (onEnd) onEnd();
+    };
+
+    this.sfxPlayer.src = src;
+    this.sfxPlayer.onended = finish;
+    this.sfxPlayer.onerror = () => {
+      if (settled) return;
+      if (fallbackText) {
+        this.speak(fallbackText, rate, null, finish);
+      } else {
+        finish();
+      }
+    };
+
+    const p = this.sfxPlayer.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        if (this.sfxPlayer.onerror) this.sfxPlayer.onerror();
+      });
     }
   }
 
@@ -133,3 +181,6 @@ class PaudAudioEngine {
 }
 
 const paudAudio = new PaudAudioEngine();
+```[cite: 9]
+
+---
