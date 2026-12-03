@@ -1,0 +1,20 @@
+{
+  "name": "Tumbuh PAUD — Kenalan & Bermain",
+  "short_name": "Tumbuh PAUD",
+  "description": "Belajar anak usia dini tanpa soal: kenalan warna, bentuk, angka, huruf, hewan, buah, kendaraan, dan banyak lagi.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#bceeff",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
