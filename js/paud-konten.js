@@ -1,18 +1,15 @@
-```javascript
 /* =========================================================
    TUMBUH PAUD v11 — ISI MATERI "KENALAN & BERMAIN"
    Tanpa soal. Setiap kartu: nama + contoh + fakta singkat + suara.
    Skema kartu: { id, name, chip, visual (html), line, say, ex:[[emoji,teks]], facts:[[ikon,judul,teks]], audio? }
    ========================================================= */
 
-/* ---------- Pembantu kecil ---------- */
 const listKata = (arr) => {
   if (arr.length <= 1) return arr.join('');
   return arr.slice(0, -1).join(', ') + ' dan ' + arr[arr.length - 1];
 };
 const emojiVisual = (e) => `<div class="vis-emoji">${e}</div>`;
 
-/* ---------- Angka dalam kata (Bahasa Indonesia) ---------- */
 function terbilang(n) {
   n = Math.floor(Math.abs(n));
   const sat = ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'delapan', 'sembilan', 'sepuluh', 'sebelas'];
@@ -29,9 +26,6 @@ function terbilang(n) {
   return f(n);
 }
 
-/* =========================================================
-   1. WARNA
-   ========================================================= */
 const WARNA_DATA = [
   { name: 'Merah', hex: '#ef4444', ex: [['🍎', 'Apel'], ['🍓', 'Stroberi'], ['🍅', 'Tomat']] },
   { name: 'Jingga', alias: 'Oranye', hex: '#f97316', ex: [['🍊', 'Jeruk'], ['🥕', 'Wortel'], ['🎃', 'Labu']], mix: 'Merah + Kuning' },
@@ -80,7 +74,6 @@ const warnaCards = (() => {
   return [pelangi].concat(lain);
 })();
 
-/* Pencampur warna: 5 warna dasar → 15 pasangan */
 const POT_WARNA = [
   { id: 'merah', name: 'Merah', hex: '#ef4444' },
   { id: 'kuning', name: 'Kuning', hex: '#facc15' },
@@ -101,9 +94,6 @@ const CAMPUR_WARNA = {
   'biru+hitam': ['Biru Tua', '#1e3a8a', '🌌']
 };
 
-/* =========================================================
-   2. BENTUK
-   ========================================================= */
 const BENTUK_DATA = [
   { name: 'Lingkaran', svg: '<circle cx="50" cy="50" r="40"/>', color: '#ef4444', ex: [['⚽', 'Bola'], ['🛞', 'Roda'], ['🕒', 'Jam dinding']], facts: [['📐', 'Sisi & sudut', 'Lingkaran tidak punya sudut. Bulat sempurna!'], ['🛞', 'Bisa menggelinding', 'Karena bulat, lingkaran bisa menggelinding.']] },
   { name: 'Persegi', svg: '<rect x="12" y="12" width="76" height="76" rx="5"/>', color: '#3b82f6', ex: [['🪟', 'Jendela'], ['🎁', 'Kotak kado'], ['🧇', 'Wafel']], facts: [['📐', 'Sisi & sudut', 'Persegi punya 4 sisi yang sama panjang dan 4 sudut.']] },
@@ -127,9 +117,6 @@ const bentukCards = BENTUK_DATA.map((b) => ({
   facts: b.facts
 }));
 
-/* =========================================================
-   3. BESAR & KECIL (dan lawan kata lainnya)
-   ========================================================= */
 const UKURAN_DATA = [
   { id: 'besar-kecil', title: 'Besar & Kecil', chip: '🐘', line: 'Gajah itu besar. Tikus itu kecil.', a: { label: 'Besar', emoji: '🐘', note: 'Gajah', scale: 1.45 }, b: { label: 'Kecil', emoji: '🐭', note: 'Tikus', scale: 0.7 } },
   { id: 'tinggi-rendah', title: 'Tinggi & Rendah', chip: '🦒', line: 'Jerapah itu tinggi. Kura-kura itu rendah.', a: { label: 'Tinggi', emoji: '🦒', note: 'Jerapah', scale: 1.45 }, b: { label: 'Rendah', emoji: '🐢', note: 'Kura-kura', scale: 0.7 } },
@@ -142,9 +129,6 @@ const UKURAN_DATA = [
   { id: 'atas-bawah', title: 'Atas & Bawah', chip: '🚁', line: 'Helikopter terbang di atas. Ikan berenang di bawah.', a: { label: 'Atas', emoji: '🚁', note: 'Helikopter', scale: 1.2 }, b: { label: 'Bawah', emoji: '🐟', note: 'Ikan', scale: 1.2 } }
 ];
 
-/* =========================================================
-   4. HURUF A–Z
-   ========================================================= */
 const HURUF_DATA = [
   ['A', 'Ayam', '🐔'], ['B', 'Bola', '⚽'], ['C', 'Cacing', '🪱'], ['D', 'Domba', '🐑'], ['E', 'Es krim', '🍦'],
   ['F', 'Flamingo', '🦩'], ['G', 'Gajah', '🐘'], ['H', 'Harimau', '🐅'], ['I', 'Ikan', '🐟'], ['J', 'Jeruk', '🍊'],
@@ -172,9 +156,6 @@ const hurufCards = HURUF_DATA.map(([h, kata, emo], i) => {
   };
 });
 
-/* =========================================================
-   5. HEWAN
-   ========================================================= */
 const HEWAN_DATA = [
   ['Kucing', '🐱', 'Meong... meong...', 'Ikan dan makanan kucing', 'Di rumah', 'Kucing punya kumis dan suka mengeong.'],
   ['Anjing', '🐶', 'Guk... guk...', 'Daging dan makanan anjing', 'Di rumah', 'Anjing setia dan suka menjaga rumah.'],
@@ -216,9 +197,6 @@ const hewanCards = HEWAN_DATA.map(([nama, emo, suara, makan, tinggal, ciri]) => 
   ]
 }));
 
-/* =========================================================
-   6. BUAH & SAYUR
-   ========================================================= */
 const BUAH_DATA = [
   ['Apel', '🍎', 'Merah atau hijau', 'Manis dan renyah', 'Tumbuh di pohon', 'buah'],
   ['Pisang', '🍌', 'Kuning', 'Manis dan lembut', 'Tumbuh di pohon pisang', 'buah'],
@@ -256,9 +234,6 @@ const buahCards = BUAH_DATA.map(([nama, emo, warna, rasa, tumbuh, jenis, emoGant
   };
 });
 
-/* =========================================================
-   7. KENDARAAN
-   ========================================================= */
 const KENDARAAN_DATA = [
   ['Mobil', '🚗', 'Jalan raya', 'Tin tin!', 'Membawa kita bepergian bersama keluarga.'],
   ['Bus', '🚌', 'Jalan raya', 'Tiiin!', 'Membawa banyak penumpang sekaligus.'],
@@ -292,9 +267,6 @@ const kendaraanCards = KENDARAAN_DATA.map(([nama, emo, jalan, suara, guna]) => {
   };
 });
 
-/* =========================================================
-   8. TUBUHKU
-   ========================================================= */
 const TUBUH_DATA = [
   ['Mata', '👀', 'Untuk melihat warna dan gambar.', 'Jangan menggosok mata dengan tangan kotor.'],
   ['Telinga', '👂', 'Untuk mendengar suara.', 'Jangan memasukkan benda ke dalam telinga.'],
@@ -323,9 +295,6 @@ const tubuhCards = TUBUH_DATA.map(([nama, emo, fungsi, jaga]) => ({
   ]
 }));
 
-/* =========================================================
-   9. PERASAANKU
-   ========================================================= */
 const PERASAAN_DATA = [
   ['Senang', '😀', 'Kita senang saat bermain bersama teman atau mendapat pelukan.', 'Tersenyum dan berbagi kebahagiaan dengan orang lain.'],
   ['Sedih', '😢', 'Kita sedih saat kehilangan mainan atau rindu seseorang.', 'Boleh menangis. Peluk orang yang kamu sayang dan ceritakan perasaanmu.'],
@@ -350,9 +319,6 @@ const perasaanCards = PERASAAN_DATA.map(([nama, emo, kapan, lakukan]) => ({
   ]
 }));
 
-/* =========================================================
-   10. KEBIASAAN BAIK (cerita langkah demi langkah)
-   ========================================================= */
 const KEBIASAAN_DATA = [
   { id: 'cuci-tangan', title: 'Cuci Tangan', emoji: '🧼', line: 'Cuci tangan membuat kuman pergi dan badan sehat.', steps: [['💧', 'Basahi tangan dengan air'], ['🧼', 'Ambil sabun dan gosok telapak tangan'], ['🙌', 'Gosok punggung tangan dan sela-sela jari'], ['🚿', 'Bilas sampai bersih'], ['🧻', 'Keringkan dengan lap bersih']] },
   { id: 'sikat-gigi', title: 'Sikat Gigi', emoji: '🪥', line: 'Gigi bersih membuat senyum cerah.', steps: [['🪥', 'Beri pasta gigi sedikit saja'], ['😁', 'Sikat gigi bagian depan'], ['🦷', 'Sikat gigi bagian belakang dan atas'], ['💧', 'Berkumur dengan air'], ['😄', 'Gigi bersih, ayo tersenyum!']] },
@@ -367,9 +333,6 @@ const KEBIASAAN_DATA = [
   { id: 'buang-sampah', title: 'Buang Sampah', emoji: '🗑️', line: 'Bumi bersih membuat kita sehat.', steps: [['🍬', 'Kumpulkan bungkus atau sampah'], ['🗑️', 'Cari tempat sampah'], ['⬇️', 'Masukkan sampah ke dalamnya'], ['🧼', 'Cuci tangan setelahnya']] }
 ];
 
-/* =========================================================
-   11. HURUF HIJAIYAH, HARAKAT, SUKU KATA
-   ========================================================= */
 const HIJAIYAH_DATA = [
   ['ا', 'Alif', 'a', 'sounds/1_alif.mp3'],
   ['ب', 'Ba', 'ba', 'sounds/2_baa.mp3'],
@@ -455,10 +418,6 @@ const SUKUKATA_CARDS = (() => {
   });
 })();
 
-/* =========================================================
-   DAFTAR DUNIA (urutan di halaman utama)
-   Tipe bagian: cards | pairs | story | mixer | angka | puzzle | quran
-   ========================================================= */
 const PAUD_WORLDS = [
   {
     key: 'warna', title: 'Dunia Warna', emoji: '🎨', btn: 'red', cat: 'kenalan',
@@ -538,6 +497,3 @@ const PAUD_WORLDS = [
     sections: [{ key: 'quran', label: '📗 Murattal', type: 'quran' }]
   }
 ];
-```[cite: 10]
-
----
